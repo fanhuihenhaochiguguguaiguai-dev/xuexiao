@@ -55,3 +55,4 @@ const engineDir = path.join(project, 'node_modules/playcanvas');
 await copyFile(path.join(engineDir, 'build/playcanvas.min.mjs'), path.join(project, 'public/engine/playcanvas.min.mjs'));
 await copyFile(path.join(engineDir, 'LICENSE'), path.join(project, 'public/engine/LICENSE'));
 console.log('Verified original archive assets and staged the complete PlayCanvas release.');
+await import('./stage-ui.mjs');

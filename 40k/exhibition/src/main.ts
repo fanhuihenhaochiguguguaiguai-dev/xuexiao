@@ -1,7 +1,7 @@
 import {
   ADDRESS_CLAMP_TO_EDGE, AmmoPhysicsWorld, Application, BoundingBox, CameraFrame, Color, Entity,
-  createGraphicsDevice, DEVICETYPE_WEBGL2, DEVICETYPE_WEBGPU, FILLMODE_FILL_WINDOW,
-  GamePads, Keyboard, Mouse, PIXELFORMAT_RGBA8, RESOLUTION_AUTO, SHADOW_PCF3_32F, SHADOW_PCF5_32F,
+  createGraphicsDevice, DEVICETYPE_WEBGL2, DEVICETYPE_WEBGPU, ElementInput, FILLMODE_FILL_WINDOW,
+  GamePads, Keyboard, KeyboardMouseSource, LAYERID_UI, Mouse, PIXELFORMAT_RGBA8, RESOLUTION_AUTO, SHADOW_PCF3_32F, SHADOW_PCF5_32F,
   SSAOTYPE_COMBINE, SSAOTYPE_NONE, Texture, TEXTUREPROJECTION_EQUIRECT, TEXTURETYPE_RGBP, TONEMAP_ACES2, TouchDevice, Vec3, WasmModule
 } from 'playcanvas';
 import type { AssetResource, AssetType } from 'playcanvas';
@@ -9,23 +9,26 @@ import { ThirdPersonController } from 'playcanvas/scripts/esm/third-person-contr
 import { addAvatar, loadMotion } from './avatars';
 import type { Motion } from './avatars';
 import { buildWorld, currentZone, landmarks } from './world';
+import { createInterface, interfaceText } from './interface';
 import './style.css';
-
-function get<T extends HTMLElement>(id: string) {
-  return document.getElementById(id) as T;
-}
 
 const base = new URL(import.meta.env.BASE_URL, document.baseURI);
 const path = (file: string) => new URL(file, base).href;
-const status = get('entry-status');
-const canvas = get<HTMLCanvasElement>('world');
-const enter = get<HTMLButtonElement>('enter');
+const status = document.querySelector<HTMLElement>('#startup-status')!;
+const canvas = document.querySelector<HTMLCanvasElement>('#world')!;
 const url = new URL(location.href);
 const touch = matchMedia('(pointer: coarse)').matches;
+let ui: Awaited<ReturnType<typeof createInterface>> | undefined;
+
+class ExhibitionController extends ThirdPersonController {
+  // The official drag input keeps the cursor available for the canvas HUD.
+  protected override _desktopInput = new KeyboardMouseSource({ pointerLock: false });
+}
 
 function useCompatibleRenderer() {
   if (url.searchParams.get('renderer') === 'webgl2') return;
   status.textContent = 'WebGPU 设备不可用，正在切换至 WebGL 2';
+  ui?.status(interfaceText.reroute);
   url.searchParams.set('renderer', 'webgl2');
   if (!url.searchParams.has('quality')) url.searchParams.set('quality', 'balanced');
   location.replace(url.href);
@@ -36,9 +39,22 @@ function isWebGPUDriverError(message: string) {
     message.includes("copyExternalImageToTexture' on 'GPUQueue'");
 }
 
+async function preferWebGPU() {
+  if (url.searchParams.get('renderer') === 'webgl2') return false;
+  type RenderAdapter = { info?: { isFallbackAdapter?: boolean; vendor?: string; architecture?: string } };
+  const gpu = (navigator as Navigator & {
+    gpu?: { requestAdapter(options: { powerPreference: string }): Promise<RenderAdapter | null> }
+  }).gpu;
+  const adapter = await gpu?.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null);
+  if (!adapter) return false;
+  const info = adapter.info;
+  return !info?.isFallbackAdapter && !/swiftshader|llvmpipe|software/i.test((info?.vendor ?? '') + ' ' + (info?.architecture ?? ''));
+}
+
 async function start() {
+  const useWebGPU = await preferWebGPU();
   const graphicsDevice = await createGraphicsDevice(canvas, {
-    deviceTypes: url.searchParams.get('renderer') === 'webgl2' ? [DEVICETYPE_WEBGL2] : [DEVICETYPE_WEBGPU],
+    deviceTypes: [useWebGPU ? DEVICETYPE_WEBGPU : DEVICETYPE_WEBGL2],
     glslangUrl: path('engine/glslang/glslang.js'),
     twgslUrl: path('engine/twgsl/twgsl.js'),
     antialias: false,
@@ -68,6 +84,7 @@ async function start() {
 
   const app = new Application(canvas, {
     graphicsDevice,
+    elementInput: new ElementInput(canvas),
     physicsWorld: new AmmoPhysicsWorld(),
     keyboard: new Keyboard(window),
     mouse: new Mouse(canvas),
@@ -78,6 +95,10 @@ async function start() {
   app.setCanvasResolution(RESOLUTION_AUTO);
   app.systems.rigidbody!.gravity.set(0, -9.81, 0);
   app.maxDeltaTime = 0.1;
+  ui = await createInterface(app, canvas, path, touch);
+  status.hidden = true;
+  ui.status(interfaceText.loadingWorld);
+  app.start();
 
   function resource<T extends AssetType>(file: string, type: T) {
     return new Promise<NonNullable<AssetResource<T>>>((resolve, reject) => {
@@ -122,7 +143,7 @@ async function start() {
   const dustMap = new Texture(graphicsDevice, { name: 'Soft dust mask', mipmaps: true });
   dustMap.setSource(dustCanvas);
 
-  status.textContent = '正在准备光照和阴影';
+  ui.status(interfaceText.lighting);
   // PlayCanvas' native RGBP sky and prefiltered IBL. Offline baking
   // avoids running the expensive reflection convolution on each device.
   const atlasSize = 512;
@@ -149,6 +170,7 @@ async function start() {
   camera.addComponent('camera', {
     clearColor: new Color(0.36, 0.43, 0.46), fov: 57, nearClip: 0.12, farClip: 145, toneMapping: TONEMAP_ACES2
   });
+  camera.camera!.layers = camera.camera!.layers.filter(layer => layer !== LAYERID_UI);
   app.root.addChild(camera);
   const frame = new CameraFrame(app, camera.camera!);
   frame.rendering.toneMapping = TONEMAP_ACES2;
@@ -180,7 +202,7 @@ async function start() {
   avatars.warrior.setLocalScale(1.17, 1.17, 1.17);
 
   player.addComponent('script');
-  const controller = player.script!.create(ThirdPersonController, {
+  const controller = player.script!.create(ExhibitionController, {
     properties: {
       camera, characterModel: model, initialPitch: 12, pitchMin: -45,
       cameraHeight: 0.6, cameraDistance: 5.15, cameraDistanceMin: 2.2, cameraDistanceMax: 10,
@@ -190,6 +212,8 @@ async function start() {
     }
   }) as ThirdPersonController | null;
   if (!controller) throw new Error('Official controller could not start');
+  camera.setPosition(2.3, 2.95, 24.6);
+  camera.lookAt(0, 1.9, 12);
 
   type Avatar = keyof typeof avatars;
   let active: Avatar = 'marine';
@@ -210,9 +234,6 @@ async function start() {
       entity.enabled = id === name;
     }
     avatars[name].anim!.baseLayer!.play(motion);
-    for (const button of document.querySelectorAll('button[data-avatar]')) {
-      button.setAttribute('aria-pressed', String((button as HTMLElement).dataset.avatar === name));
-    }
   }
   select(active);
   controller.on('speed', (bucket: 0 | 1 | 2) => {
@@ -224,30 +245,33 @@ async function start() {
     play('Jump');
   });
 
-  const quality = get<HTMLButtonElement>('quality');
-  let high = !touch && url.searchParams.get('quality') !== 'balanced';
+  const requestedQuality = url.searchParams.get('quality');
+  let high = requestedQuality === 'high' || (!requestedQuality && !touch && graphicsDevice.isWebGPU);
   let scale = 1;
   function renderQuality() {
-    graphicsDevice.maxPixelRatio = Math.min(devicePixelRatio, high ? 1.5 : 1) * scale;
-    frame.enabled = high;
+    // Keep the UI camera at display resolution while scaling the world pass.
+    graphicsDevice.maxPixelRatio = Math.min(devicePixelRatio, 1.5);
+    frame.enabled = true;
     frame.rendering.samples = high ? 4 : 1;
-    frame.rendering.renderTargetScale = high ? 1 : 0.88;
+    frame.rendering.renderTargetScale = scale * (high ? 1 : 0.88);
     frame.ssao.type = high ? SSAOTYPE_COMBINE : SSAOTYPE_NONE;
     frame.ssao.samples = 10;
+    frame.bloom.intensity = high ? 0.014 : 0;
+    frame.vignette.intensity = high ? 0.24 : 0;
     world.sun.light!.shadowResolution = high ? 2048 : 768;
     world.sun.light!.numCascades = high ? 3 : 1;
     world.sun.light!.shadowDistance = high ? 53 : 31;
     world.sun.light!.shadowType = high ? SHADOW_PCF5_32F : SHADOW_PCF3_32F;
-    quality.textContent = high ? '高画质' : '流畅';
     frame.update();
     app.resizeCanvas();
   }
   renderQuality();
-  quality.addEventListener('click', () => {
+  function toggleQuality() {
     high = !high;
     scale = 1;
     renderQuality();
-  });
+    return high;
+  }
 
   const exhibitEntities: Entity[] = [];
   const exhibitBatch = app.batcher.addGroup('Original display models', false, 8).id;
@@ -285,62 +309,8 @@ async function start() {
     play('Idle');
   }
 
-  document.querySelectorAll<HTMLButtonElement>('button[data-avatar]').forEach(button => {
-    button.addEventListener('click', () => select(button.dataset.avatar as Avatar));
-  });
-  document.querySelectorAll<HTMLButtonElement>('button[data-spawn]').forEach(button => {
-    button.addEventListener('click', () => restartAt(button.dataset.spawn as keyof typeof landmarks));
-  });
-
-  const lock = () => {
-    if (touch) return;
-    try {
-      const request = canvas.requestPointerLock();
-      request?.catch(() => undefined);
-    } catch {
-      // The native controller also accepts keyboard input without capture.
-    }
-  };
-  enter.addEventListener('click', () => {
-    entered = true;
-    get('entry').hidden = true;
-    for (const id of ['hud', 'footer', 'top-controls']) get(id).hidden = false;
-    lock();
-  });
-  get('fullscreen').addEventListener('click', () => {
-    const request = document.fullscreenElement
-      ? document.exitFullscreen()
-      : document.documentElement.requestFullscreen();
-    request.catch(() => undefined);
-  });
-
-  const credits = get<HTMLDialogElement>('credits');
-  get('credits-button').addEventListener('click', () => credits.showModal());
-  get('close-credits').addEventListener('click', () => credits.close());
-  window.addEventListener('keydown', event => {
-    if (!entered || credits.open) return;
-    if (event.code === 'Digit1') select('marine');
-    if (event.code === 'Digit2') select('warrior');
-    if (document.pointerLockElement === canvas && ['Space', 'ArrowUp', 'ArrowDown'].includes(event.code)) {
-      event.preventDefault();
-    }
-  });
-
-  for (const side of ['left', 'right']) {
-    const joystick = get(side);
-    const stick = joystick.querySelector('i')!;
-    app.on('joystick:' + side, (bx: number, by: number, sx: number, sy: number) => {
-      joystick.hidden = !entered || bx < 0 || by < 0 || !touch;
-      joystick.style.left = bx + 'px';
-      joystick.style.top = by + 'px';
-      stick.style.transform = 'translate(' + (sx - bx) + 'px,' + (sy - by) + 'px)';
-    });
-  }
-
   const backend = graphicsDevice.isWebGPU ? 'WebGPU' : 'WebGL 2';
-  get('backend').textContent = backend;
-  const zone = get('zone');
-  const notice = get('interact');
+  let zone = '';
   let fps = 0;
   let performanceTime = performance.now();
   let frames = 0;
@@ -365,24 +335,23 @@ async function start() {
     if (y < -7) restartAt('court');
     for (const entity of exhibitEntities) entity.enabled = z < -13 && Math.abs(x) < 6.5;
     const locationName = currentZone(x, z);
-    if (zone.textContent !== locationName) zone.textContent = locationName;
+    zone = locationName;
     const nearby = exhibits.find(exhibit => Math.hypot(x - exhibit.x, z - exhibit.z) < 3);
-    notice.hidden = !entered || (!nearby && locationName !== '圣堂入口');
-    if (!notice.hidden) notice.textContent = nearby?.name ?? '沿着地毯进入圣堂';
+    const notice = nearby?.name.split(' · ').at(-1) ?? (locationName === '圣堂入口' ? interfaceText.welcome : '');
+    ui?.updateZone(locationName, notice);
 
     frames++;
     const now = performance.now();
     const elapsed = now - performanceTime;
     if (elapsed >= 1000) {
       fps = Math.round(1000 * frames / elapsed);
-      get('fps').textContent = fps + ' FPS';
       frames = 0;
       samples++;
       performanceTime = now;
       if (entered && samples > 3 && fps < 35 && scale > (high ? 0.72 : 0.55)) {
         scale = Math.max(high ? 0.72 : 0.55, scale - 0.09);
-        graphicsDevice.maxPixelRatio = Math.min(devicePixelRatio, high ? 1.5 : 1) * scale;
-        app.resizeCanvas();
+        frame.rendering.renderTargetScale = scale * (high ? 1 : 0.88);
+        frame.update();
       }
     }
   });
@@ -390,7 +359,7 @@ async function start() {
   Object.defineProperty(window, 'exhibitionStatus', {
     value: () => ({
       backend, fps, active, motion, exhibitsReady,
-      zone: zone.textContent,
+      zone, ui: ui?.diagnostics(),
       position: player.getPosition().toArray(),
       camera: camera.getPosition().toArray(),
       heading: model.getEulerAngles().toArray(),
@@ -401,11 +370,19 @@ async function start() {
     })
   });
 
-  app.once('frameend', () => {
-    status.textContent = '沿石板路进入圣堂，或绕到建筑外侧探索。';
-    enter.disabled = false;
-  });
-  app.start();
+  ui.bind({
+    enter(save) { select(save.avatar); restartAt(save.landmark); },
+    pause(paused) {
+      entered = !paused;
+      app.timeScale = paused ? 0 : 1;
+      controller.enabled = !paused;
+      app.autoRender = !paused;
+      app.renderNextFrame = true;
+    },
+    select,
+    teleport: restartAt,
+    quality: toggleQuality
+  }, high);
   app.batcher.generate();
 }
 
@@ -415,5 +392,6 @@ start().catch(error => {
     return;
   }
   console.error(error);
+  if (ui) ui.status(interfaceText.failed);
   status.textContent = '场景加载失败。请确认浏览器支持 WebGPU 或 WebGL 2，然后刷新重试。';
 });

@@ -5,53 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111614">
   <link rel="icon" href="data:,">
-  <title>余烬圣堂 · 40K 自由探索</title>
+  <title>余烬圣堂 · 自由探索</title>
   <script type="importmap">{"imports":{"playcanvas":"./engine/playcanvas.min.mjs"}}</script>
 </head>
 <body>
-  <canvas id="world" aria-label="余烬圣堂 3D 场景"></canvas>
-  <header class="masthead">
-    <div class="title-row"><span class="monogram" aria-hidden="true">◆</span><h1>余烬圣堂</h1></div>
-    <div class="location"><span aria-hidden="true"></span><b id="zone">外庭</b></div>
-  </header>
-  <div class="top-controls" hidden id="top-controls">
-    <button id="quality" title="切换渲染质量">高画质</button>
-    <button id="fullscreen" title="切换全屏" aria-label="切换全屏">⛶</button>
-  </div>
-  <aside id="hud" hidden>
-    <section class="characters" aria-label="角色切换">
-      <p class="eyebrow">探索角色</p>
-      <button class="character" data-avatar="marine" aria-pressed="true"><kbd>1</kbd><span>星际战士</span></button>
-      <button class="character" data-avatar="warrior" aria-pressed="false"><kbd>2</kbd><span>人类战士</span></button>
-    </section>
-    <section class="waypoints" aria-label="快速前往">
-      <p class="eyebrow">快速前往</p>
-      <div><button data-spawn="court">外庭</button><button data-spawn="hall">圣堂</button></div>
-    </section>
-  </aside>
-  <div id="interact" role="status" hidden></div>
-  <div class="joystick" id="left" aria-hidden="true" hidden><i></i></div>
-  <div class="joystick" id="right" aria-hidden="true" hidden><i></i></div>
-  <footer id="footer" hidden>
-    <div class="key-guide" id="desktop-guide"><kbd>W A S D</kbd> 移动 <kbd>Shift</kbd> 疾跑 <kbd>Space</kbd> 跳跃 <kbd>Esc</kbd> 释放鼠标</div>
-    <div class="key-guide" id="touch-guide">左摇杆移动 · 右侧转向 · 双击跳跃</div>
-    <div class="performance"><span id="backend"></span><span id="fps"></span><button id="credits-button">素材署名</button></div>
-  </footer>
-  <div class="entry" id="entry">
-    <div class="entry-card">
-      <p class="eyebrow">战锤 40K · 自由探索</p>
-      <h2>步入圣堂</h2>
-      <p id="entry-status" role="status">正在加载场景与角色</p>
-      <button id="enter" disabled>进入世界 <span aria-hidden="true">↗</span></button>
-    </div>
-  </div>
-  <dialog id="credits">
-    <div class="dialog-heading"><h2>素材署名</h2><button id="close-credits" aria-label="关闭">×</button></div>
-    <p>星际战士模型由 Janovich 创作，CC BY 4.0。网页角色版重新绑定骨骼并添加动作。</p>
-    <p>圣堂建筑、彩窗与地毯来自 Astartes 项目。人类战士与锁子甲来自 Holokat 资产库，动作来自 Quaternius。</p>
-    <p>天空环境与外庭石材由 Poly Haven 提供，CC0。本站为非官方粉丝项目。</p>
-    <a href="./exhibits/space-marine-credits.md" target="_blank" rel="noreferrer">原始署名与许可</a>
-  </dialog>
+  <canvas id="world" aria-label="余烬圣堂游戏与菜单"></canvas>
+  <p id="startup-status" role="status">正在启动渲染器</p>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

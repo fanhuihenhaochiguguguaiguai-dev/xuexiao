@@ -12,17 +12,23 @@ npm run build
 npm run preview
 ```
 
-打开终端显示的本地地址。首次加载包含 GLB 模型、HDR 环境贴图和物理 WASM，请等待「进入世界」按钮可用。部署时以 HTTP 或 HTTPS 提供 `dist/` 中的静态文件。WebGPU 需要 HTTPS 或 localhost。
+打开终端显示的本地地址。首次加载包含 GLB 模型、HDR 环境贴图和物理 WASM。出现主菜单后选择「新游戏」，浏览器将保存在外庭或中殿的探索进度和当前角色。部署时以 HTTP 或 HTTPS 提供 `dist/` 中的静态文件。WebGPU 需要 HTTPS 或 localhost。
 
 | 操作 | 按键 |
 | --- | --- |
 | 移动 | WASD 或方向键 |
-| 环绕视角和拉近镜头 | 移动鼠标和滚轮 |
+| 环绕视角和拉近镜头 | 按住鼠标拖动和滚轮 |
 | 疾跑、跳跃 | Shift、空格 |
 | 切换角色 | 1、2，或点击角色按钮 |
-| 释放鼠标 | Esc |
+| 暂停、继续 | Esc，或点击暂停和继续按钮 |
 
-触屏使用左右虚拟摇杆，双击右侧区域跳跃。可以手动切换「高画质」和「流畅」。网址参数 `?renderer=webgl2` 可指定兼容后端，`?quality=balanced` 可初始选择流畅档。
+触屏用左侧虚拟摇杆移动，在右侧拖动转向，双击跳跃。两侧可以同时使用。点击左上角状态栏切换角色，右上角可暂停和前往外庭或圣堂。设置里可以调节音乐、音效、全屏和画质。网址参数 `?renderer=webgl2` 可指定兼容后端，`?quality=balanced` 可初始选择流畅档。
+
+## 界面移植
+
+`tools/stage-ui.mjs` 校验 `../ui-upstream/` 中的原始文件，通过导入记录解析场景与预制件的贴图、锚点、偏移和图层。为首屏无损导出羊皮纸和徽标的图集单帧。原始贴图随构建保留，运行时按需上传可见资源。印在原图中的非标题文字在运行时局部处理，再由 PlayCanvas 文本元素绘制中文。
+
+`src/interface.ts` 使用 PlayCanvas Screen Space、Element 与 ElementInput，移植了菜单选择动画、设置、继续游戏、暂停操作、区域通告和探索提示。独立 UI 相机以画布分辨率渲染，动态降采样只作用于 3D 场景。探索版的人物、传送和触屏输入接到同一套界面。
 
 ## 引擎与资产
 
@@ -34,7 +40,7 @@ npm run preview
 
 ## 浏览器验证
 
-使用 Chromium 156 打开生产构建，走测了从外庭穿过大门进入中殿、切换角色、跳跃落地、侧墙碰撞及返回外庭。测试记录了角色坐标、骨骼姿态和渲染数据。云端使用 SwiftShader 软件渲染，流畅档走测约 1–3 FPS。该环境的 WebGPU 在最小画布测试中也出现驱动错误，应用已验证可自动切换到 WebGL 2。硬件加速下的帧率仍需实机测量。
+使用 Chromium 打开生产构建，验证了菜单、设置、继续游戏、人物切换、暂停、传送和手机模拟器双指操控。场景走测覆盖进出圣堂、跳跃落地和侧墙碰撞。云端默认通过 WebGL 2 在 SwiftShader 上运行，触屏模拟走测在 820 × 462 时抽样约 8–11 FPS。硬件加速与实机性能需要在目标设备上测量。
 
 ## 重新导出
 
@@ -48,3 +54,5 @@ npm run preview
 - 人类战士、锁子甲和动作重定向数据来自 Holokat 资产库。原始动作来自 Quaternius Universal Animation Library。 [Holokat](../upstream/generic-assets/LICENSE) · [Quaternius](../upstream/generic-assets/licenses/UAL1-License.txt)
 - HDR 天空及外庭石材来自 Poly Haven，使用 CC0。 [天空](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) · [墙砖](https://polyhaven.com/a/castle_brick_02_white) · [铺地](https://polyhaven.com/a/cobblestone_floor_07)
 - PlayCanvas 使用 MIT 许可。Ammo、glslang 和 TWGSL 运行文件取自同一官方版本，出处列于辅助库清单。 [PlayCanvas v2.24.3](https://github.com/playcanvas/engine/tree/v2.24.3) · [辅助库清单](public/engine/SOURCES.json)
+- 原版 UI、菜单音效和音乐来自 Burned Games 的 Gold 版本。两段 WAV 背景音乐以 AAC 编码供网页播放。 [源提交](https://github.com/Burned-Games/W40K-TLM/tree/d78a98b3c06891b161398a053e99c3fc1c6fabab) · [原项目许可](../ui-upstream/LICENSE)
+- 中文界面使用 Noto Serif CJK SC 字体子集。 [字体许可](public/ui-font/LICENSE.txt)
