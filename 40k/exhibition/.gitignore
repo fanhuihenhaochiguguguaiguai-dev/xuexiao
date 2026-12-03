@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/exhibits/
+public/engine/playcanvas.min.mjs
+public/engine/LICENSE

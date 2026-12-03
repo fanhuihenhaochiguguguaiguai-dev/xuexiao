@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bake PlayCanvas environment textures</title>
+<button id="bake">Download baked lighting</button> <output></output>
+<canvas width="512" height="512"></canvas>
+<script type="module">
+  import {
+    Application, createGraphicsDevice, DEVICETYPE_WEBGL2, EnvLighting, PIXELFORMAT_RGBA8,
+    reprojectTexture, Texture, TEXTURETYPE_RGBP
+  } from './engine/playcanvas.min.mjs';
+
+  const canvas = document.querySelector('canvas');
+  window.bakeEnvironment = async () => {
+    const device = await createGraphicsDevice(canvas, { deviceTypes: [DEVICETYPE_WEBGL2] });
+    const app = new Application(canvas, { graphicsDevice: device });
+    const sky = await new Promise((resolve, reject) => {
+      app.assets.loadFromUrl('./exhibits/courtyard-sky.hdr', 'texture', (error, asset) => {
+        if (error) reject(error);
+        else resolve(asset.resource);
+      });
+    });
+    const environment = EnvLighting.generateLightingSource(sky);
+    const atlas = EnvLighting.generateAtlas(environment);
+    const cube = new Texture(device, {
+      cubemap: true, width: 256, height: 256, format: PIXELFORMAT_RGBA8,
+      type: TEXTURETYPE_RGBP, mipmaps: false
+    });
+    reprojectTexture(sky, cube, { numSamples: 8 });
+    const layers = [await atlas.read(0, 0, 512, 512)];
+    for (let face = 0; face < 6; face++) {
+      layers.push(await cube.read(0, 0, 256, 256, { face }));
+    }
+    return layers;
+  };
+  document.querySelector('#bake').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const status = document.querySelector('output');
+    button.disabled = true;
+    status.textContent = 'Baking environment maps…';
+    try {
+      const bytes = await window.bakeEnvironment();
+      const url = URL.createObjectURL(new Blob(bytes, { type: 'application/octet-stream' }));
+      const download = document.createElement('a');
+      download.href = url;
+      download.download = 'courtyard-ibl.bin';
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Environment maps saved.';
+    } catch (error) {
+      status.textContent = String(error);
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

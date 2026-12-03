@@ -1,0 +1,37 @@
+[
+  {
+    "file": "ammo/ammo.js",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/ammo/ammo.js",
+    "sha256": "bf10f059738327768007d380eb6257f38f52b21ae6455c0550e583ee71667550"
+  },
+  {
+    "file": "ammo/ammo.wasm.js",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/ammo/ammo.wasm.js",
+    "sha256": "8481c5250507d3f2c0cecff7cc55a34727f52f96590a2304556a43ca4cf4e0b3"
+  },
+  {
+    "file": "ammo/ammo.wasm.wasm",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/ammo/ammo.wasm.wasm",
+    "sha256": "de36b300b25d244a79ae56ef0e7fee5efe2a3281f346a134945eef0b2fbaa5d8"
+  },
+  {
+    "file": "glslang/glslang.js",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/glslang/glslang.js",
+    "sha256": "c4d874b63615e4ed03a739eb01506282c25e03954d97f13dfd9a2c9e06138120"
+  },
+  {
+    "file": "glslang/glslang.wasm",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/glslang/glslang.wasm",
+    "sha256": "d79453e0803ebcdf3753c6b1d8d51543b52fed96f7f0d4aec94acd847e225169"
+  },
+  {
+    "file": "twgsl/twgsl.js",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/twgsl/twgsl.js",
+    "sha256": "b4f1f66263b801210f955f74aa71f1939be647ce0fd80ea5befd12a78499d5ff"
+  },
+  {
+    "file": "twgsl/twgsl.wasm",
+    "source": "https://raw.githubusercontent.com/playcanvas/engine/2e89103f489f54078202535e498b5eefc7e261cc/examples/assets/wasm/twgsl/twgsl.wasm",
+    "sha256": "a434c2decdbb38caadf5f486d806384a1543554828c983c77922b2d92579914c"
+  }
+]

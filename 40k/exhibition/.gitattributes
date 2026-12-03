@@ -1,0 +1,3 @@
+assets/*.bin binary
+public/engine/**/*.js -text
+public/engine/**/*.wasm binary

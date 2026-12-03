@@ -1,0 +1,42 @@
+[
+  {
+    "file": "cathedral.glb",
+    "sha256": "96045b7c342916a081ff052252ddfef5b3fae60b627e9ba8f6d3477596657d3d"
+  },
+  {
+    "file": "courtyard-ibl.bin",
+    "sha256": "75a439ad3d6c970487495d9c8cf85018270994bf3222112286dd2d0593016f18"
+  },
+  {
+    "file": "courtyard-sky.hdr",
+    "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+  },
+  {
+    "file": "marine-playable.glb",
+    "sha256": "1534666daa8bbe8192955ad97aea6f30150748d9508763ce59fdf7cd826cfc96"
+  },
+  {
+    "file": "masonry-diff.jpg",
+    "sha256": "e7d91c459ad18fcf3fc15f8157707300af4ca0cd399157f8d202cca756457c9f"
+  },
+  {
+    "file": "masonry-nor_gl.jpg",
+    "sha256": "fcac21e315979201ecaa9df6d5f82ca0c6a237d814e2dd7a84b429a7f1ce8700"
+  },
+  {
+    "file": "masonry-rough.jpg",
+    "sha256": "b45aa47a2a9717e383732c3499e59d2570ec9197ce498ec3a863f9b1239a0b40"
+  },
+  {
+    "file": "paving-diff.jpg",
+    "sha256": "adb4ba710f8e74375d7057713820346b162be72c9eb2a9348740a31043b476a8"
+  },
+  {
+    "file": "paving-nor_gl.jpg",
+    "sha256": "ea5978cf277d1fc6b41c8eb30f5635b465b2101173920ff768f9dd975fdd2138"
+  },
+  {
+    "file": "paving-rough.jpg",
+    "sha256": "c838c6393babff70f53db9b4735bdc8447664e0f1eef2399753150267959c1aa"
+  }
+]
