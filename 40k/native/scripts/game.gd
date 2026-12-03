@@ -54,7 +54,7 @@ func _ready() -> void:
 	player = Player.new()
 	player.name = "Explorer"
 	add_child(player)
-	player.position = Vector3(0, 1, 16)
+	player.position = Vector3(0, 0.02, 16)
 	var cathedral := (load("res://assets/models/cathedral.glb") as PackedScene).instantiate() as Node3D
 	add_child(cathedral)
 	add_collisions(cathedral)
@@ -382,7 +382,7 @@ func focus_menu(index: int) -> void:
 func apply_menu_action(slot: int) -> void:
 	match slot:
 		0:
-			player.position = Vector3(0, 1, 16)
+			player.position = Vector3(0, 0.05, 16)
 			show_page("game")
 		1:
 			player.position = config.get_value("save", "position", Vector3(0, 1, 16))
