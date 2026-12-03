@@ -141,7 +141,7 @@ jobs:
             @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();immersive();}
           }
           JAVA
-          "$BT/aapt2" link -I "$PLATFORM" --manifest "$WORK/AndroidManifest.xml" -A "$WORK/assets" -o "$WORK/raw.apk" --no-compress glb --no-compress wasm --no-compress bin --no-compress m4a
+          "$BT/aapt2" link -I "$PLATFORM" --manifest "$WORK/AndroidManifest.xml" -A "$WORK/assets" -o "$WORK/raw.apk" -0 glb -0 wasm -0 bin -0 m4a
           javac -source 8 -target 8 -bootclasspath "$PLATFORM" -d "$WORK/classes" "$WORK/MainActivity.java"
           "$BT/d8" --min-api 26 --lib "$PLATFORM" --output "$WORK/dex" $(find "$WORK/classes" -name '*.class')
           (cd "$WORK/dex"; zip -0 "$WORK/raw.apk" classes.dex)
