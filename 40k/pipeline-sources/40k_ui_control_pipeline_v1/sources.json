@@ -1,0 +1,123 @@
+[
+  {
+    "id": "last-marine-ui-control",
+    "repo": "Burned-Games/W40K-TLM",
+    "branch": "Gold",
+    "commit": "d78a98b3c06891b161398a053e99c3fc1c6fabab",
+    "mode": "fetch",
+    "paths": [
+      "LICENSE",
+      "README.md",
+      "W40K-TLM/ui",
+      "W40K-TLM/scripts/UI",
+      "W40K-TLM/scripts/player",
+      "W40K-TLM/scripts/utils",
+      "W40K-TLM/scripts/cameraScript.lua",
+      "W40K-TLM/scripts/DialogScript",
+      "W40K-TLM/scripts/MisionScript",
+      "W40K-TLM/scripts/PopUpScript",
+      "W40K-TLM/scripts/enemies/EnemyAlertUI.lua",
+      "W40K-TLM/scripts/misc/FadeToBlack.lua",
+      "W40K-TLM/scripts/misc/LoadingScreenManager.lua",
+      "W40K-TLM/scripts/workbench",
+      "W40K-TLM/scripts/interactables",
+      "W40K-TLM/scenes/mainMenu.TeaScene",
+      "W40K-TLM/scenes/settings.TeaScene",
+      "W40K-TLM/scenes/loading.TeaScene",
+      "W40K-TLM/scenes/credits.TeaScene",
+      "W40K-TLM/prefabs/DialogManager.prefab",
+      "W40K-TLM/prefabs/Enemies/EnemyAlertedUI.prefab",
+      "W40K-TLM/prefabs/Misc/FadeToBlack.prefab",
+      "W40K-TLM/prefabs/MisionManager.prefab",
+      "W40K-TLM/prefabs/PopUpManager.prefab",
+      "W40K-TLM/prefabs/TankBar.prefab",
+      "W40K-TLM/prefabs/WorkbenchUIGood.prefab",
+      "W40K-TLM/prefabs/Ultramarine.prefab",
+      "W40K-TLM/prefabs/PlayerFinal.prefab"
+    ],
+    "required": [
+      "LICENSE",
+      "W40K-TLM/ui/New_HUD/Barra.png",
+      "W40K-TLM/ui/New_HUD/BarraVida.png",
+      "W40K-TLM/scripts/UI/hud.lua",
+      "W40K-TLM/scripts/UI/menuprincipal.lua",
+      "W40K-TLM/scripts/player/JugadorScript.lua",
+      "W40K-TLM/scripts/cameraScript.lua",
+      "W40K-TLM/prefabs/Ultramarine.prefab",
+      "W40K-TLM/scenes/mainMenu.TeaScene"
+    ],
+    "roles": [
+      "original-40k-ui-art",
+      "hud",
+      "menu",
+      "layout",
+      "character-control",
+      "layered-animation-reference",
+      "camera",
+      "interaction"
+    ],
+    "license": "MIT repository; third-party art, fonts, music and IP rights separately review"
+  },
+  {
+    "id": "native-third-person",
+    "repo": "gdquest-demos/godot-4-3d-third-person-controller",
+    "branch": "main",
+    "commit": "b3bd6e81084f568be8aa44a69a0c2b1e52e806b3",
+    "mode": "review",
+    "required": [
+      "project.godot",
+      "player/player.gd",
+      "player/camera_controller.gd",
+      "player/player.tscn"
+    ],
+    "roles": [
+      "native-third-person-controller",
+      "movement",
+      "jump",
+      "camera",
+      "physics"
+    ],
+    "license": "MIT code; CC BY 4.0 assets, see upstream notices"
+  },
+  {
+    "id": "native-touch-joystick",
+    "repo": "MarcoFazioRandom/Virtual-Joystick-Godot",
+    "branch": "Main",
+    "commit": "b90891ee990881757105883677adbb619f4c319c",
+    "mode": "review",
+    "required": [
+      "LICENSE",
+      "addons/virtual_joystick/virtual_joystick.gd"
+    ],
+    "roles": [
+      "touch-movement",
+      "virtual-joystick",
+      "dead-zone",
+      "touch-input"
+    ],
+    "license": "MIT; retain upstream license"
+  },
+  {
+    "id": "native-camera",
+    "repo": "ramokz/phantom-camera",
+    "branch": "main",
+    "commit": "eca3b05b2124e6936b284b170eacd981b57da414",
+    "mode": "review",
+    "paths": [
+      "LICENSE",
+      "README.md",
+      "addons/phantom_camera"
+    ],
+    "required": [
+      "LICENSE",
+      "addons/phantom_camera/plugin.gd"
+    ],
+    "roles": [
+      "third-person-camera",
+      "follow",
+      "camera-transitions",
+      "camera-shake"
+    ],
+    "license": "MIT; review third-party examples separately"
+  }
+]

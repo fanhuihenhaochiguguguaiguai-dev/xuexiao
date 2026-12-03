@@ -1,0 +1,157 @@
+{
+  "source_build": "Ember Cathedral v0.1; repository commit 1b426a5e94bfcba469770170f598b0c6125850b8",
+  "upstream_commit": "d78a98b3c06891b161398a053e99c3fc1c6fabab",
+  "files": [
+    {
+      "file": "assets/ui/Default/spritesheet_purityseal.png",
+      "origin": "interface/ui/Default/spritesheet_purityseal.png",
+      "bytes": 25894953,
+      "sha256": "8d03e6ca6d040135774bd316f5972fddeb1f8f4a68a624142441713ade64799d",
+      "role": "lobby_source",
+      "width": 5790,
+      "height": 6480
+    },
+    {
+      "file": "assets/ui/Default/spritesheetPuritysealOut.png",
+      "origin": "interface/ui/Default/spritesheetPuritysealOut.png",
+      "bytes": 17788956,
+      "sha256": "ddf5d2fcdb15a3e97bf1651e51b14859684d9f472505f3e41584a7d2cd3d1996",
+      "role": "lobby_source",
+      "width": 6948,
+      "height": 5400
+    },
+    {
+      "file": "assets/ui/Default/spritesheet_Title_in_out.png",
+      "origin": "interface/ui/Default/spritesheet_Title_in_out.png",
+      "bytes": 12045483,
+      "sha256": "fdcbbea352e8268f761792a06cfd6717d1ca1bd5b1ca196d21685e827bdf2317",
+      "role": "reference_only",
+      "width": 9232,
+      "height": 3048
+    },
+    {
+      "file": "assets/ui/Default/spritesheet_ButtonSelectedInOut2.png",
+      "origin": "interface/ui/Default/spritesheet_ButtonSelectedInOut2.png",
+      "bytes": 849797,
+      "sha256": "7e2bf241f2f16bde6d1570e029870b5d47f3395d476fc14d7fe1579a2aa462fa",
+      "role": "lobby_source",
+      "width": 3474,
+      "height": 736
+    },
+    {
+      "file": "assets/ui/Default/Boton_seleccionado2.png",
+      "origin": "interface/ui/Default/Boton_seleccionado2.png",
+      "bytes": 50698,
+      "sha256": "432f80a38a47c45ca5ea08983cf0905cbfe145a2122a36708028999015621093",
+      "role": "lobby_source",
+      "width": 579,
+      "height": 368
+    },
+    {
+      "file": "assets/ui/Settings default/Screen_Settings (1).png",
+      "origin": "interface/ui/Settings default/Screen_Settings (1).png",
+      "bytes": 129969,
+      "sha256": "5a6ac7ee10696db7d3c95920bbf7ea5f6958a8d78cfd3ac37d83110fcbdc71ed",
+      "role": "lobby_source",
+      "width": 351,
+      "height": 412
+    },
+    {
+      "file": "assets/ui/Settings default/Thumb_Settings.png",
+      "origin": "interface/ui/Settings default/Thumb_Settings.png",
+      "bytes": 358,
+      "sha256": "a38ad38ea4b91d110acffc21608d22f6e4cee985ff54772e026359c6def18d7d",
+      "role": "lobby_source",
+      "width": 23,
+      "height": 23
+    },
+    {
+      "file": "assets/ui/Settings default/Thumb_Selected_Settings.png",
+      "origin": "interface/ui/Settings default/Thumb_Selected_Settings.png",
+      "bytes": 1197,
+      "sha256": "7e66eef1220e6a54b2f5e8df5b6a5398bcb27488dff5e2aa55df5a369e9c9f75",
+      "role": "lobby_source",
+      "width": 37,
+      "height": 34
+    },
+    {
+      "file": "assets/ui/Settings default/Fullscreen_False.png",
+      "origin": "interface/ui/Settings default/Fullscreen_False.png",
+      "bytes": 409,
+      "sha256": "24182a90a88aa8d1b637d679631e147e32a92927f5a74c7a9e501f092758577f",
+      "role": "lobby_source",
+      "width": 37,
+      "height": 34
+    },
+    {
+      "file": "assets/ui/Settings default/Fullscreen_True.png",
+      "origin": "interface/ui/Settings default/Fullscreen_True.png",
+      "bytes": 415,
+      "sha256": "ec6cbdbc293aca3c3d275c6769efef380170b596a638918730fe433c02b4dc09",
+      "role": "lobby_source",
+      "width": 34,
+      "height": 33
+    },
+    {
+      "file": "assets/ui/Settings default/Fullscreen_Selected_False.png",
+      "origin": "interface/ui/Settings default/Fullscreen_Selected_False.png",
+      "bytes": 1027,
+      "sha256": "97d95200956b6c2dddceb9e24f60b33a1eb3f442e873269a6715ec43ca8d1705",
+      "role": "lobby_source",
+      "width": 37,
+      "height": 34
+    },
+    {
+      "file": "assets/ui/Settings default/Fullscreen_Selected_True.png",
+      "origin": "interface/ui/Settings default/Fullscreen_Selected_True.png",
+      "bytes": 1069,
+      "sha256": "00659ad82f372ac43994e60cdbdc2ad5b88d6e7e867ab0e1d585c9f82087b765",
+      "role": "lobby_source",
+      "width": 37,
+      "height": 34
+    },
+    {
+      "file": "assets/ui/Settings default/Return_Icon.png",
+      "origin": "interface/ui/Settings default/Return_Icon.png",
+      "bytes": 1755,
+      "sha256": "b9760291b035c0f7a5ca1946248e8988fc6a6e902ead44f41ef1c04c37fcf641",
+      "role": "lobby_source",
+      "width": 63,
+      "height": 37
+    },
+    {
+      "file": "assets/ui/Settings default/transparente.png",
+      "origin": "interface/ui/Settings default/transparente.png",
+      "bytes": 138,
+      "sha256": "237848acbc5297eef683f743731705eaad9b7e8aefd8b7fde19fd17d5a367d60",
+      "role": "lobby_source",
+      "width": 204,
+      "height": 22
+    },
+    {
+      "file": "assets/cells/Base.png",
+      "origin": "interface/cells/Base.png",
+      "bytes": 489560,
+      "sha256": "09db5274c04c9d8c0b8e506460635df3948fafcc0550e025d62aa4457dd35dc6",
+      "role": "lobby_source",
+      "width": 579,
+      "height": 1080
+    },
+    {
+      "file": "assets/cells/Logo.png",
+      "origin": "interface/cells/Logo.png",
+      "bytes": 356820,
+      "sha256": "add771c8a0f6900e94aaf8348ea28d203cdda20a107f72e7610aaa3cf068c50e",
+      "role": "reference_only",
+      "width": 1154,
+      "height": 508
+    },
+    {
+      "file": "assets/LICENSE.txt",
+      "origin": "interface/LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "1d02d970561c4bc42d00be0427c12a354aa0148d98cfd1f8ee431915633c130e",
+      "role": "lobby_source"
+    }
+  ]
+}

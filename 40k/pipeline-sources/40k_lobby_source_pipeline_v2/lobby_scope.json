@@ -1,0 +1,49 @@
+{
+  "reference_resolution": [
+    1920,
+    1080
+  ],
+  "layout": "original layout slots; no independent lobby renderer",
+  "slot_actions": {
+    "NuevoJuego": "enter_world",
+    "Continuar": "resume_world",
+    "Ajuste": "open_shared_settings",
+    "Crdts": "open_required_credits",
+    "Salir": "quit_app"
+  },
+  "labels_zh": {
+    "NuevoJuego": "进入世界",
+    "Continuar": "继续探索",
+    "Ajuste": "设置",
+    "Crdts": "制作与署名",
+    "Salir": "退出"
+  },
+  "shared_services": [
+    "world_character_models",
+    "world_animation_library",
+    "world_building_models_and_materials",
+    "game_render_engine",
+    "game_resource_manager",
+    "game_save_service",
+    "game_ui_input",
+    "game_font_service",
+    "game_audio_service"
+  ],
+  "character_select_and_world_map": "remain accessible through existing exploration UI; do not add new lobby systems",
+  "exclude": [
+    "level_selection",
+    "mission_progress",
+    "level_rewards",
+    "shop",
+    "gacha",
+    "combat_hud",
+    "independent_engine",
+    "duplicate_models",
+    "duplicate_materials",
+    "duplicate_control_system"
+  ],
+  "title": "Use existing game title in original Logo slot. Upstream logo atlas retained only as reference, not required for release.",
+  "font": "Reuse existing project font service. Original upstream standalone font has not been verified.",
+  "runtime_assets": "Use only referenced visible textures or exact cropped animation frames; retain atlases as source, not additional duplicate release resources.",
+  "source_text": "Original art unchanged; localize baked button text on a derived display surface using the existing UI approach."
+}

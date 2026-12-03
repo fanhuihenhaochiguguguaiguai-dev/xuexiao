@@ -1,0 +1,26 @@
+name: Acquire original 40K animation sources
+on:
+  workflow_dispatch:
+    inputs:
+      review:
+        description: Also fetch candidate native Godot controllers for review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python fetch.py ${{ inputs.review && '--review' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: animation-acquisition-report
+          path: workspace/report.json
+          if-no-files-found: warn

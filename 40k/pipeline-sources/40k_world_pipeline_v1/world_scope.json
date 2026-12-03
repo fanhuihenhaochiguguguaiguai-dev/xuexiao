@@ -1,0 +1,83 @@
+{
+  "mode": "free_exploration_world_showcase",
+  "platform": "native_android",
+  "engine": "undecided",
+  "scope": "original environment geometry, materials, architecture, spatial arrangement, exploration only",
+  "excluded_runtime": [
+    "mission gates",
+    "level progression",
+    "wave spawning",
+    "boss locks",
+    "forced combat",
+    "victory/defeat screens",
+    "loot progression",
+    "original engine"
+  ],
+  "regions": [
+    {
+      "name": "余烬圣堂与帝国宗教区",
+      "sources": [
+        "astartes",
+        "gothic-like",
+        "architecture"
+      ],
+      "status": "existing cathedral; expansion planned"
+    },
+    {
+      "name": "巢都街区与建筑内部",
+      "sources": [
+        "last-marine-world",
+        "architecture",
+        "interiors"
+      ],
+      "status": "source models acquired; world layout planned"
+    },
+    {
+      "name": "铸造工厂与地下工业区",
+      "sources": [
+        "last-marine-world",
+        "industrial-scifi",
+        "industrial-props"
+      ],
+      "status": "candidate; specific industrial kits not downloaded"
+    },
+    {
+      "name": "堡垒与帝国宫殿建筑群",
+      "sources": [
+        "castle",
+        "architecture",
+        "gothic-like",
+        "gothic-scifi-mega"
+      ],
+      "status": "planned; exact palace model not acquired"
+    },
+    {
+      "name": "废墟与荒原",
+      "sources": [
+        "ruins",
+        "world",
+        "castle"
+      ],
+      "status": "existing authoring source; export required"
+    },
+    {
+      "name": "战舰停泊港与大型交通空间",
+      "sources": [
+        "last-marine-world",
+        "industrial-scifi",
+        "architecture"
+      ],
+      "status": "planned; no verified complete ship port model"
+    }
+  ],
+  "integration_rules": [
+    "原始资产与运行时版本分离",
+    "按实际尺度和材质统一组合，不把三个原关卡照搬为三个任务",
+    "只保留空间、建筑、门、楼梯及可选交互；所有区域双向自由通行",
+    "原始关卡命名只用于溯源",
+    "场景分区按需载入，远景LOD与近景原精度分开",
+    "不把设计目标当成已经取得的模型",
+    "排除手雷、拾取品等无关道具进入运行时，原始归档可保留",
+    "不执行上游脚本，不绑定引擎，不直接公开第三方素材"
+  ]
+}

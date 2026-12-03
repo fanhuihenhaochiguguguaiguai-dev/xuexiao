@@ -1,0 +1,393 @@
+{
+  "menu": {
+    "Base": {
+      "texture": "ui/Default/spritesheet_purityseal.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        204,
+        -5403.5,
+        5994,
+        1081.5
+      ],
+      "layer": 0,
+      "rect": [
+        0.6000000238418579,
+        0,
+        0.10000000149011612,
+        0.1666666716337204
+      ],
+      "cell": "cells/Base.png"
+    },
+    "Settings": {
+      "texture": "ui/Settings default/Screen_Settings (1).png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        680.5,
+        668.5,
+        1031.5,
+        1080.5
+      ],
+      "layer": 0,
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "Logo": {
+      "texture": "ui/Default/spritesheet_Title_in_out.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        -97,
+        -2606,
+        9135,
+        442
+      ],
+      "layer": 1,
+      "rect": [
+        0,
+        0.8333333134651184,
+        0.125,
+        0.1666666716337204
+      ],
+      "cell": "cells/Logo.png"
+    },
+    "Botones": {
+      "texture": "ui/Default/spritesheet_ButtonSelectedInOut2.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        201,
+        -89,
+        3675,
+        647
+      ],
+      "layer": 2,
+      "rect": [
+        0,
+        0.5,
+        0.1666666716337204,
+        0.5
+      ]
+    },
+    "Salida": {
+      "texture": "ui/Default/spritesheetPuritysealOut.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        207,
+        -4323,
+        7155,
+        1077
+      ],
+      "layer": 0,
+      "rect": [
+        0.9166666865348816,
+        0,
+        0.0833333358168602,
+        0.20000000298023224
+      ]
+    },
+    "LogoSalida": {
+      "texture": "ui/Default/spritesheet_Title_in_out.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        -97,
+        -2606,
+        9135,
+        442
+      ],
+      "layer": 1,
+      "rect": [
+        0.875,
+        0,
+        0.125,
+        0.1666666716337204
+      ]
+    },
+    "Salir": {
+      "texture": "ui/Default/Boton_seleccionado2.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        200.5,
+        676,
+        779.5,
+        1044
+      ],
+      "layer": 3
+    },
+    "Crdts": {
+      "texture": "ui/Default/Boton_seleccionado2.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        200.5,
+        579,
+        779.5,
+        947
+      ],
+      "layer": 3
+    },
+    "Ajuste": {
+      "texture": "ui/Default/Boton_seleccionado2.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        200.5,
+        485,
+        779.5,
+        853
+      ],
+      "layer": 3
+    },
+    "Continuar": {
+      "texture": "ui/Default/Boton_seleccionado2.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        200.5,
+        380,
+        779.5,
+        748
+      ],
+      "layer": 3
+    },
+    "NuevoJuego": {
+      "texture": "ui/Default/Boton_seleccionado2.png",
+      "anchor": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "offsets": [
+        200.5,
+        279,
+        779.5,
+        647
+      ],
+      "layer": 3
+    },
+    "FullScreen": {
+      "texture": "ui/Settings default/Fullscreen_Selected_False.png",
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        84.5,
+        81,
+        121.5,
+        115
+      ],
+      "layer": 0
+    },
+    "Volume": {
+      "texture": "ui/Settings default/transparente.png",
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -100,
+        -75,
+        104,
+        -53
+      ],
+      "layer": 5
+    },
+    "FX": {
+      "texture": "ui/Settings default/transparente.png",
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -100,
+        24,
+        104,
+        46
+      ],
+      "layer": 5
+    }
+  },
+  "settings": {
+    "Settings": {
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -493,
+        -333,
+        -393,
+        -233
+      ],
+      "layer": 0,
+      "fontSize": 45
+    },
+    "VolumeText": {
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -503,
+        -41,
+        -403,
+        59
+      ],
+      "layer": 0,
+      "fontSize": 38.20000076293945
+    },
+    "FXText": {
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -459,
+        -41,
+        -359,
+        59
+      ],
+      "layer": 0,
+      "fontSize": 38.20000076293945
+    },
+    "Volume": {
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -263,
+        -11,
+        263,
+        11
+      ],
+      "layer": 0
+    },
+    "FX": {
+      "anchor": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        -263,
+        69,
+        263,
+        91
+      ],
+      "layer": 0
+    }
+  },
+  "credits": {
+    "mode": "use_shared_credits_panel",
+    "original_nodes_reference": {
+      "EntityCredits": {
+        "anchor": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "offsets": [
+          -723,
+          -1976,
+          723,
+          1976
+        ],
+        "layer": 1,
+        "rect": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "Fondo": {
+        "anchor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "offsets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "layer": 0,
+        "rect": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

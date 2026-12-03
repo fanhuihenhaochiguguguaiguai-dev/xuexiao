@@ -1,0 +1,11 @@
+{
+  "verified_last_marine_clips": ["Aim","Aim_Cover","Aim_Cover_Enter","Attack","Attack_Cover","cinematicaFinal","Dash","Destroyed_Cover","Die","Drop","Enter_Cover","Exit_Cover","H1_Bolter","H1_Shotgun_Aim","H1_Shotgun_Attack","H1_Shotgun_Enter","Heal","Hit","Idle","MainMenu","Melee","Reload_Bolter","Reload_Bolter_Cover","Reload_Shotgun","Reload_Shotgun_Cover","Run","RunB","RunL","RunR","Shotgun_Pump","Stun","Walk"],
+  "target_categories": {
+    "locomotion": ["待机","八方向行走与奔跑","疾跑","起步","急停","转身"],
+    "vertical": ["起跳","滞空","落地","跌落","翻越","攀爬","楼梯"],
+    "combat": ["瞄准","近战连招","格挡","闪避","武器动作"],
+    "reaction": ["受击","硬直","倒地","起身","死亡"],
+    "interaction": ["拾取","开门","操作设施","坐下","站起"]
+  },
+  "note": "仅 verified_last_marine_clips 为已读取源文件的真实名称；target_categories 为目标，不是现有库存。"
+}

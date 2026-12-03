@@ -1,0 +1,33 @@
+name: Acquire original 40K UI and controls
+on:
+  workflow_dispatch:
+    inputs:
+      review:
+        description: Also archive the optional Godot native controller, joystick and camera candidates
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire pinned source files
+        run: python fetch.py --output workspace ${{ inputs.review && '--review' || '' }}
+      - name: Package verified sources
+        if: always()
+        run: python pack.py --workspace workspace --output 40k_ui_control_sources.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 40k-ui-control-source-files
+          path: |
+            workspace/report.json
+            40k_ui_control_sources.zip
+          if-no-files-found: error
+          compression-level: 0

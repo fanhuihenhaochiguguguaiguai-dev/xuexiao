@@ -1,0 +1,135 @@
+[
+  {
+    "id": "last-marine-world",
+    "repo": "Burned-Games/W40K-TLM",
+    "branch": "Gold",
+    "commit": "d78a98b3c06891b161398a053e99c3fc1c6fabab",
+    "mode": "fetch",
+    "paths": [
+      "LICENSE",
+      "README.md",
+      "W40K-TLM/assetDressing",
+      "W40K-TLM/models/mapa",
+      "W40K-TLM/models/props"
+    ],
+    "required": [
+      "W40K-TLM/assetDressing/nivel1/cleanGLTF_final/LEVEL1GLTF.gltf",
+      "W40K-TLM/assetDressing/nivel2/cleanGLTF_final_final/AssetDressingLevel2GLTFPREPPED.gltf",
+      "W40K-TLM/assetDressing/nivel3/cleanGLTF_final/LEVEL3_FINAL_GLTF.gltf"
+    ],
+    "roles": [
+      "original-40k-architecture",
+      "connected-exploration",
+      "environment-props"
+    ],
+    "license": "MIT repository; asset/IP rights separate review"
+  },
+  {
+    "id": "astartes",
+    "repo": "letsgetfun/ai-procedural-cinema",
+    "mode": "fetch",
+    "roles": [
+      "character",
+      "cathedral",
+      "rig",
+      "animation"
+    ],
+    "license": "MIT code; Janovich mesh CC-BY-4.0; separate IP rights",
+    "model": "model/SM_tex270k.glb",
+    "notes": "Existing archive source; reuse local original archive if available. Online fallback records resolved commit. Authoring generators are never run automatically."
+  },
+  {
+    "id": "castle",
+    "repo": "Leonxlnx/castle-cinematic",
+    "mode": "fetch",
+    "roles": [
+      "castle-detail"
+    ],
+    "license": "MIT code; audio separate",
+    "notes": "Existing archive source; reuse local original archive if available. Online fallback records resolved commit. Authoring generators are never run automatically."
+  },
+  {
+    "id": "ruins",
+    "repo": "H9Lelouch/terrain40k",
+    "mode": "fetch",
+    "roles": [
+      "gothic-ruin-modules"
+    ],
+    "license": "MIT; tabletop-scale geometry",
+    "notes": "Existing archive source; reuse local original archive if available. Online fallback records resolved commit. Authoring generators are never run automatically."
+  },
+  {
+    "id": "architecture",
+    "repo": "alexderbin/sketch3d-blender-architecture",
+    "mode": "fetch",
+    "roles": [
+      "building-plans",
+      "gothic-structure"
+    ],
+    "license": "MIT",
+    "notes": "Existing archive source; reuse local original archive if available. Online fallback records resolved commit. Authoring generators are never run automatically."
+  },
+  {
+    "id": "interiors",
+    "repo": "dottyboy/BlenderLevelArchitect",
+    "mode": "fetch",
+    "roles": [
+      "walkable-interiors",
+      "collision",
+      "level-export"
+    ],
+    "license": "GPL-3.0",
+    "notes": "Existing archive source; reuse local original archive if available. Online fallback records resolved commit. Authoring generators are never run automatically."
+  },
+  {
+    "id": "world",
+    "repo": "Beneking102/bene-proggen-maps",
+    "mode": "fetch",
+    "roles": [
+      "terrain",
+      "city-layout",
+      "dungeon"
+    ],
+    "license": "GPL-3.0-or-later",
+    "notes": "Existing archive source; reuse local original archive if available. Online fallback records resolved commit. Authoring generators are never run automatically."
+  },
+  {
+    "id": "gothic-like",
+    "url": "https://loafbrr.itch.io/gothic-like-structures",
+    "mode": "manual",
+    "roles": [
+      "gothic buildings",
+      "modular architecture"
+    ],
+    "license": "CC0 as previously listed; check current author terms and archive contents"
+  },
+  {
+    "id": "industrial-scifi",
+    "url": "https://sector-07-studio.itch.io/industrial-scifi-station",
+    "mode": "manual",
+    "roles": [
+      "industrial interior",
+      "factory modules"
+    ],
+    "license": "Check author download tier and terms"
+  },
+  {
+    "id": "industrial-props",
+    "url": "https://nasc.gumroad.com/l/industrial_props_library",
+    "mode": "manual",
+    "roles": [
+      "pipes",
+      "industrial facilities"
+    ],
+    "license": "Check author terms"
+  },
+  {
+    "id": "gothic-scifi-mega",
+    "url": "https://www.fab.com/listings/84e990da-4acc-409b-ba0e-02d3d7336eaa",
+    "mode": "manual",
+    "roles": [
+      "monumental gothic architecture"
+    ],
+    "license": "Paid; legitimate purchase and author terms required"
+  }
+]
