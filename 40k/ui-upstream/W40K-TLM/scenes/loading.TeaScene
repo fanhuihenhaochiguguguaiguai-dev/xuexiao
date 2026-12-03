@@ -1,0 +1,518 @@
+{
+    "value0": {
+        "cereal_class_version": 3,
+        "value0": 8,
+        "value1": 8,
+        "value2": 0,
+        "value3": 1,
+        "value4": 2,
+        "value5": 3,
+        "value6": 4,
+        "value7": 5,
+        "value8": 6,
+        "value9": 7,
+        "value10": 8,
+        "value11": 0,
+        "value12": {
+            "cereal_class_version": 0,
+            "Tag": "Background"
+        },
+        "value13": 1,
+        "value14": {
+            "Tag": "LoadingGif"
+        },
+        "value15": 2,
+        "value16": {
+            "Tag": "LoadingScreenManager"
+        },
+        "value17": 3,
+        "value18": {
+            "Tag": "FadeToBlack"
+        },
+        "value19": 4,
+        "value20": {
+            "Tag": "TextLoading"
+        },
+        "value21": 5,
+        "value22": {
+            "Tag": "Camera"
+        },
+        "value23": 6,
+        "value24": {
+            "Tag": "Images"
+        },
+        "value25": 7,
+        "value26": {
+            "Tag": "TextImage"
+        },
+        "value27": 8,
+        "value28": 0,
+        "value29": {
+            "cereal_class_version": 0,
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            }
+        },
+        "value30": 1,
+        "value31": {
+            "Position": {
+                "x": -37.0,
+                "y": 20.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 100.0,
+                "y": 100.0,
+                "z": 1.0
+            }
+        },
+        "value32": 2,
+        "value33": {
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        "value34": 3,
+        "value35": {
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            }
+        },
+        "value36": 4,
+        "value37": {
+            "Position": {
+                "x": 0.0,
+                "y": -38.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 100.0,
+                "y": 100.0,
+                "z": 1.0
+            }
+        },
+        "value38": 5,
+        "value39": {
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        "value40": 6,
+        "value41": {
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        "value42": 7,
+        "value43": {
+            "Position": {
+                "x": -188.0,
+                "y": 56.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 211.0,
+                "y": 76.0,
+                "z": 1.0
+            }
+        },
+        "value44": 8,
+        "value45": 0,
+        "value46": {
+            "cereal_class_version": 0,
+            "Parent": 4294967295,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value47": 1,
+        "value48": {
+            "Parent": 6,
+            "First": 4294967295,
+            "Next": 7,
+            "Prev": 4294967295
+        },
+        "value49": 2,
+        "value50": {
+            "Parent": 4294967295,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value51": 3,
+        "value52": {
+            "Parent": 4294967295,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value53": 4,
+        "value54": {
+            "Parent": 4294967295,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value55": 5,
+        "value56": {
+            "Parent": 4294967295,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value57": 6,
+        "value58": {
+            "Parent": 4294967295,
+            "First": 1,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value59": 7,
+        "value60": {
+            "Parent": 6,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 1
+        },
+        "value61": 1,
+        "value62": 5,
+        "value63": {
+            "cereal_class_version": 0,
+            "Camera": {
+                "cereal_class_version": 0,
+                "FOV": 45.0,
+                "AspectRatio": 1.7777777910232545,
+                "NearClip": 0.10000000149011612,
+                "FarClip": 1000.0,
+                "ProjectionType": 0,
+                "ViewportWidth": 1280.0,
+                "ViewportHeight": 720.0
+            }
+        },
+        "value64": 0,
+        "value65": 0,
+        "value66": 0,
+        "value67": 0,
+        "value68": 0,
+        "value69": 2,
+        "value70": 3,
+        "value71": {
+            "cereal_class_version": 0,
+            "ScriptPath": "scripts/misc/FadeToBlack.lua",
+            "Language": 0
+        },
+        "value72": 2,
+        "value73": {
+            "ScriptPath": "scripts/misc/LoadingScreenManager.lua",
+            "Language": 0
+        },
+        "value74": 0,
+        "value75": 0,
+        "value76": 0,
+        "value77": 0,
+        "value78": 0,
+        "value79": 0,
+        "value80": 0,
+        "value81": 8,
+        "value82": 0,
+        "value83": 5,
+        "value84": 2,
+        "value85": 3,
+        "value86": 4,
+        "value87": 1,
+        "value88": 6,
+        "value89": 7,
+        "value90": 0,
+        "value91": 0,
+        "value92": 4,
+        "value93": 0,
+        "value94": {
+            "cereal_class_version": 1,
+            "TextureUUID": {
+                "cereal_class_version": 0,
+                "value0": 4212480953315590252
+            },
+            "Color": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "UVRect": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "Anchor": {
+                "cereal_class_version": 0,
+                "AnchorMin": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "AnchorMax": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "OffsetMin": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "OffsetMax": {
+                    "x": 0.0,
+                    "y": 0.0
+                }
+            },
+            "Layer": 0
+        },
+        "value95": 1,
+        "value96": {
+            "TextureUUID": {
+                "value0": 7007679982425309919
+            },
+            "Color": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "UVRect": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.25,
+                "w": 0.1599999964237213
+            },
+            "Anchor": {
+                "AnchorMin": {
+                    "x": 1.0,
+                    "y": 0.0
+                },
+                "AnchorMax": {
+                    "x": 1.0,
+                    "y": 0.0
+                },
+                "OffsetMin": {
+                    "x": -87.0,
+                    "y": -30.0
+                },
+                "OffsetMax": {
+                    "x": 13.0,
+                    "y": 70.0
+                }
+            },
+            "Layer": 2
+        },
+        "value97": 3,
+        "value98": {
+            "TextureUUID": {
+                "value0": 6711820436760903955
+            },
+            "Color": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 0.0
+            },
+            "UVRect": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "Anchor": {
+                "AnchorMin": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "AnchorMax": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "OffsetMin": {
+                    "x": 0.0,
+                    "y": 0.0
+                },
+                "OffsetMax": {
+                    "x": 0.0,
+                    "y": 0.0
+                }
+            },
+            "Layer": 25
+        },
+        "value99": 7,
+        "value100": {
+            "TextureUUID": {
+                "value0": 10901077981094521228
+            },
+            "Color": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "UVRect": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "Anchor": {
+                "AnchorMin": {
+                    "x": 1.0,
+                    "y": 0.0
+                },
+                "AnchorMax": {
+                    "x": 1.0,
+                    "y": 0.0
+                },
+                "OffsetMin": {
+                    "x": -293.5,
+                    "y": 18.0
+                },
+                "OffsetMax": {
+                    "x": -82.5,
+                    "y": 94.0
+                }
+            },
+            "Layer": 0
+        },
+        "value101": 1,
+        "value102": 4,
+        "value103": {
+            "cereal_class_version": 0,
+            "Text": "Textdwadawdwaa",
+            "FontPath": "",
+            "Color": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0,
+                "w": 1.0
+            },
+            "Kerning": 0.0,
+            "LineSpacing": 0.0,
+            "FontSize": 71.30000305175781,
+            "Alignment": 1,
+            "Anchor": {
+                "AnchorMin": {
+                    "x": 0.5,
+                    "y": 1.0
+                },
+                "AnchorMax": {
+                    "x": 0.5,
+                    "y": 1.0
+                },
+                "OffsetMin": {
+                    "x": -50.0,
+                    "y": -88.0
+                },
+                "OffsetMax": {
+                    "x": 50.0,
+                    "y": 12.0
+                }
+            },
+            "Layer": 3
+        },
+        "value104": 0,
+        "value105": 0,
+        "value106": 0,
+        "value107": 1,
+        "value108": 6,
+        "value109": {
+            "cereal_class_version": 0,
+            "Anchor": {
+                "AnchorMin": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "AnchorMax": {
+                    "x": 0.5,
+                    "y": 0.5
+                },
+                "OffsetMin": {
+                    "x": -50.0,
+                    "y": -50.0
+                },
+                "OffsetMax": {
+                    "x": 50.0,
+                    "y": 50.0
+                }
+            },
+            "Layer": 0
+        }
+    }
+}

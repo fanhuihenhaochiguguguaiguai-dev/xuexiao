@@ -1,0 +1,1255 @@
+{
+  "repository": "https://github.com/Burned-Games/W40K-TLM",
+  "branch": "Gold",
+  "commit": "d78a98b3c06891b161398a053e99c3fc1c6fabab",
+  "files": [
+    {
+      "path": "LICENSE",
+      "gitBlob": "1955297a4bd284ce3fc6c1cce74bcccf17514a47",
+      "sha256": "1d02d970561c4bc42d00be0427c12a354aa0148d98cfd1f8ee431915633c130e",
+      "bytes": 1069
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "6f2d0a68fe54f09f9376436087d99655c43461c7",
+      "sha256": "05616dbb7e65d332ad8620e154ca5d533b87f1a077b9feb59407f945709ec82c",
+      "bytes": 8824
+    },
+    {
+      "path": "W40K-TLM/prefabs/DialogManager.prefab",
+      "gitBlob": "18b5f1354f9f97bee46f0a2510f3962148c23292",
+      "sha256": "62c7a87b1c5b0999e9b05f6d624e6ae91735f95de5e90b1bf476be8a258143fe",
+      "bytes": 7708
+    },
+    {
+      "path": "W40K-TLM/prefabs/Enemies/EnemyAlertedUI.prefab",
+      "gitBlob": "8bc510c4f612f075206953c0c744b6cca949d280",
+      "sha256": "374f202ff02d636309764b8c9115e3dd3e3b0154fa4829f400a4e85846da5cbd",
+      "bytes": 2577
+    },
+    {
+      "path": "W40K-TLM/prefabs/Misc/FadeToBlack.prefab",
+      "gitBlob": "1f655eaa6df9950a697515f4a62c3fffeae302d9",
+      "sha256": "6a3e087207324c2fec189ad6f0156825adfd310c6b7c2c88b3578c8f21945ed7",
+      "bytes": 2986
+    },
+    {
+      "path": "W40K-TLM/prefabs/MisionManager.prefab",
+      "gitBlob": "e02e68177525ad1c283d7a70775da66955afef61",
+      "sha256": "ff7db17e07cd53ad4071b539b4373170b78a94757bbd407a68653bd9a09194a4",
+      "bytes": 12635
+    },
+    {
+      "path": "W40K-TLM/prefabs/PopUpManager.prefab",
+      "gitBlob": "632fd805c4144616d52320a106f809ba25f4dcb5",
+      "sha256": "b41cd0ffcfd2275f726af471d7b19a264da783709775501b0b97968529a8af52",
+      "bytes": 7706
+    },
+    {
+      "path": "W40K-TLM/prefabs/TankBar.prefab",
+      "gitBlob": "29d13baf60766884b9ce559bf8629c4d790539aa",
+      "sha256": "9ed723b36c0b8f18702b2a5d926954b992f3dc75f5b073877caf12b315e0c4c7",
+      "bytes": 7427
+    },
+    {
+      "path": "W40K-TLM/prefabs/WorkbenchUIGood.prefab",
+      "gitBlob": "6d678d0b8f446f8afbaeb87d7d84951854425e6c",
+      "sha256": "85e6970146919624f908c25bed050e2f31d1c280e720eb01dde8ebed156c36e9",
+      "bytes": 86532
+    },
+    {
+      "path": "W40K-TLM/scenes/credits.TeaScene",
+      "gitBlob": "11e1365b562f04641a8c43695e2ccd647af0dc65",
+      "sha256": "fa1a95aa0f698328ed80e749f9e51e6aea95e96d79a10e65f5411f303c6193bc",
+      "bytes": 9818
+    },
+    {
+      "path": "W40K-TLM/scenes/loading.TeaScene",
+      "gitBlob": "0671f032d8006276955495878026ce982d86b164",
+      "sha256": "a71e029c396857f17a5bd37d33266b54809dfec22f49a4b84f3956bfcfd66a19",
+      "bytes": 12676
+    },
+    {
+      "path": "W40K-TLM/scenes/mainMenu.TeaScene",
+      "gitBlob": "75090ee5efc111963e253ed9d5be2875ee40c5f0",
+      "sha256": "29bc8617e7252ddc267d3409dbb809c52f018aec53fcbe54682fa78918869131",
+      "bytes": 353166
+    },
+    {
+      "path": "W40K-TLM/scenes/settings.TeaScene",
+      "gitBlob": "020dfc641aefa20ced0ccdf1a803a45481cf5cd0",
+      "sha256": "ab3df3b559f1c65d3dabb8ea60a099b49e6f7bd95adc9aea7c814fcd1f12c8f8",
+      "bytes": 12487
+    },
+    {
+      "path": "W40K-TLM/scripts/DialogScript/dialogManager.lua",
+      "gitBlob": "7c4a46054100ecf61fbe0bfcebb06383e2a62bc4",
+      "sha256": "0424ada75c50f55a5bfb8fec7e2d89b5acef5d936615b32f85b320accd1fbb7b",
+      "bytes": 10686
+    },
+    {
+      "path": "W40K-TLM/scripts/DialogScript/dialogoSystem.lua",
+      "gitBlob": "c3e49ef4eb10f5fc3e8e0150cb5d55e95052e5fa",
+      "sha256": "a0c4a0dd702db8cca3b48d2681023aaca7bebeb7068490111cf9b66d34c5e513",
+      "bytes": 12438
+    },
+    {
+      "path": "W40K-TLM/scripts/MisionScript/misionManager.lua",
+      "gitBlob": "55382361bcca603e815c69242dbee2394f53ccc8",
+      "sha256": "194943b74bbc7534d0f4d45a4e835bfc6d3945934053505736ae61c2891f4484",
+      "bytes": 13454
+    },
+    {
+      "path": "W40K-TLM/scripts/MisionScript/misionSystem.lua",
+      "gitBlob": "436d023db14bf18e1ca03c551c0ff261067f8239",
+      "sha256": "acde2bd18a979ec2754233dc97e8f948fc54be1719f4b7454a1644006fcf3d7e",
+      "bytes": 2097
+    },
+    {
+      "path": "W40K-TLM/scripts/PopUpScript/popupManager.lua",
+      "gitBlob": "a22df415b05cb7ac44c5278b3f1a33c57b06daf0",
+      "sha256": "9d8ad1899ccf53212554129f679a17386fb71eba75e4896afe1c8569fe6da530",
+      "bytes": 3202
+    },
+    {
+      "path": "W40K-TLM/scripts/PopUpScript/popupSystem.lua",
+      "gitBlob": "8b9952c763ef687916b755b755b8f3c4b9c62cbb",
+      "sha256": "4d9840a72f0566c9cd702f8bb7a5dade937ac044aebc1a7517884e73a1e618a1",
+      "bytes": 5687
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/PauseSettingsOnGame.lua",
+      "gitBlob": "a528a71efd13d8c17e91792da9770bfe2b02c6c2",
+      "sha256": "dde0387f2d3424772112dc74d04e04c98c61978d81ee9bbad7d500552be4ddac",
+      "bytes": 12923
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionBoton.lua",
+      "gitBlob": "2a2a42a76e8fa502e21b21ef3223aa92b942961e",
+      "sha256": "cec6264e5ff89b319683e1daba14fa006c720e39c1e375a98f530dd05d9b80a7",
+      "bytes": 1527
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionBotonSalida1.lua",
+      "gitBlob": "71f1a8e44b19fc48c1084463242f7e100869b196",
+      "sha256": "27e19178c52c3fd83eab03abdb74f7e8055e303471c4f0eab9fe00ed36fcae0e",
+      "bytes": 1654
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionBotonSalida2.lua",
+      "gitBlob": "9b1a3dd800b206db289e63f8dfa95be554be79a0",
+      "sha256": "c9c91eac1aefaa69f48b6ff35fc3f0289accbb926a98636f386e8b8529c90647",
+      "bytes": 1655
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionEntrada.lua",
+      "gitBlob": "f314f3b0609fe0656baa76cd0c9057aa28d81920",
+      "sha256": "78182a05f43ef815525bc5455b32b08c059e052bbd38f9ce45b24484b1eea3a0",
+      "bytes": 4691
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionLogo.lua",
+      "gitBlob": "4fb271aa2c5eab5f91ba33acde6b5c9ab908f503",
+      "sha256": "ee08fd231fc472cd015332ff52073235e3b193b60787e90006e2e6744b882306",
+      "bytes": 1453
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionLogoSalida.lua",
+      "gitBlob": "e92056a1a10cafbe9389377878a4fb1b61296022",
+      "sha256": "a47739efafdaa1d7383866d84dd29bd62a8c323739ab2e60e86bfeb7135ff498",
+      "bytes": 1295
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/animacionSalida.lua",
+      "gitBlob": "de91611fc6637c72003e4a33c04fa1a9bd9803e4",
+      "sha256": "cd1cb26f929b48e7393a5937b22bec179aa090a7122c035ca2550d46d3a53cd5",
+      "bytes": 1346
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/bossBar.lua",
+      "gitBlob": "d4c99e220a277ef4d893978cdd694e7d851edc0b",
+      "sha256": "ecb5d5f867f7459b4064339a786f009252029f789495a595b598c61abaa084f1",
+      "bytes": 2220
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/creditsMainMenu.lua",
+      "gitBlob": "4e1f10f8133bbaad272da690702cd976457cf01e",
+      "sha256": "6473269d758b2aade9e0a0325a0f0bf80af592dfd68bf357aa87446b59dda6b2",
+      "bytes": 1400
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/creditsVictory.lua",
+      "gitBlob": "e4cc12cf7f3e49f647f17fdddaeeafc382b42b3c",
+      "sha256": "488a875c1a22adde58fee5817a6409e3c9a6177d7caef069a3f9da05de7d3b6b",
+      "bytes": 792
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/hud.lua",
+      "gitBlob": "9a927e708ea170765829e27a684302d1795ef373",
+      "sha256": "debd81d7d464ad42ccbc92b28043cf13116b46be1b21a516aae4c456a6350239",
+      "bytes": 29030
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/menuprincipal.lua",
+      "gitBlob": "abb87707be7c66593808723cee0b058f7d323d4d",
+      "sha256": "35bf0a4da30908b8258146b57a87de638f5e17e15f4a69d7cb425507619c2369",
+      "bytes": 9020
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/settingsMainMenu.lua",
+      "gitBlob": "0f05ab14c0e95bf43fa037d9fb80d495c647a29b",
+      "sha256": "78a4060c1e5f6b8268d3d6c90eaf751a2a13f73990df11cd534b2f5ffa7ea561",
+      "bytes": 5910
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/tankBar.lua",
+      "gitBlob": "8c38e9cb2b8c9f353443439eca33755dff456025",
+      "sha256": "0f0a3f3d9e849a1a020d779ca58ef8a6725f3e73728c250f84948f75485f1784",
+      "bytes": 4016
+    },
+    {
+      "path": "W40K-TLM/scripts/UI/test.lua",
+      "gitBlob": "cd8c8d41500bbc536e4a7bf76e962249c21c876e",
+      "sha256": "7bc553e0b23b0f2ee9d81eb56eca6ab6276dc0400181e2c3a6f6297272e0bcef",
+      "bytes": 1131
+    },
+    {
+      "path": "W40K-TLM/scripts/enemies/EnemyAlertUI.lua",
+      "gitBlob": "c24fd3b3e6577f6532deda6f261c81e93791b1d1",
+      "sha256": "dd6e67e48d3e0c3cfd1daef487c6c74ee8a71b66a84b168bf6b524c274ab857e",
+      "bytes": 1460
+    },
+    {
+      "path": "W40K-TLM/scripts/misc/FadeToBlack.lua",
+      "gitBlob": "b0703ee475bda5022516cc537e07376788bfe446",
+      "sha256": "bd21423b950d6e9ad511c2545d669e4c45df16f51d009389061677c9acf0f7e4",
+      "bytes": 3577
+    },
+    {
+      "path": "W40K-TLM/scripts/misc/LoadingScreenManager.lua",
+      "gitBlob": "70f98d414f5f88ba6ea344dc56f61158e99baf3b",
+      "sha256": "83a17a54d202a14ee2cf6fd260acfd50c64aed63b7a6158000c22a1123ecbec8",
+      "bytes": 5169
+    },
+    {
+      "path": "W40K-TLM/ui/Default/Boton_seleccionado2.png",
+      "gitBlob": "f7e5d140a3f53ad0b318bc7880919cc89858e611",
+      "sha256": "432f80a38a47c45ca5ea08983cf0905cbfe145a2122a36708028999015621093",
+      "bytes": 50698
+    },
+    {
+      "path": "W40K-TLM/ui/Default/Boton_seleccionado2.png.import",
+      "gitBlob": "482d986b8fafc8c614395031398a8a6306276a71",
+      "sha256": "f7d081142a3efbb56ba8e4677f8957b5e632e17faf73f8c2de378085710892e3",
+      "bytes": 922
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheetPuritysealOut.png",
+      "gitBlob": "3ac384ca0fef0a7e7ad925ce1b120e267227ef67",
+      "sha256": "ddf5d2fcdb15a3e97bf1651e51b14859684d9f472505f3e41584a7d2cd3d1996",
+      "bytes": 17788956
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheetPuritysealOut.png.import",
+      "gitBlob": "e4b96d30cf33cfd6e93e841d918913d5818ab56f",
+      "sha256": "78c699a3aafbd101372e09c6f550480fb3279909c6dc62a312847c99b80fac95",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_ButtonSelectedInOut.png",
+      "gitBlob": "f8347c098cb1b45385f51e67f7dec464c4240212",
+      "sha256": "7d4f48bee6fd9a1d101f1fb1175821d75a0ac859d1ed6b3f1562774c5749da99",
+      "bytes": 1202965
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_ButtonSelectedInOut.png.import",
+      "gitBlob": "c1f8e21caef30f1cfbd74b26cda8b9b3afe88984",
+      "sha256": "227fd1800212eff8770efccf7ddec69769f94b59cc3c82d4aa473cb46625a549",
+      "bytes": 934
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_ButtonSelectedInOut2.png",
+      "gitBlob": "9860ee2850760069c8cff822ad5b3662a36ae39a",
+      "sha256": "7e2bf241f2f16bde6d1570e029870b5d47f3395d476fc14d7fe1579a2aa462fa",
+      "bytes": 849797
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_ButtonSelectedInOut2.png.import",
+      "gitBlob": "74352e31c9aae6233a62190ee2310e3b27d94161",
+      "sha256": "7875053225609346501a56a3bf3c86b070647c2d53a424399c7e73a4646ade36",
+      "bytes": 933
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_Title_in_out.png",
+      "gitBlob": "89c24651f836a1d5ec2089f0979eed43575609af",
+      "sha256": "fdcbbea352e8268f761792a06cfd6717d1ca1bd5b1ca196d21685e827bdf2317",
+      "bytes": 12045483
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_Title_in_out.png.import",
+      "gitBlob": "39f327793a3fb912897e17fd3a495a2182f2b6f1",
+      "sha256": "6ff88aa0387b8555ab1fb9bec40fc06c839281ec2230b728c47d45782e20c933",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_purityseal.png",
+      "gitBlob": "bab920c75a84869eecee5cf698a5f96e647586e2",
+      "sha256": "8d03e6ca6d040135774bd316f5972fddeb1f8f4a68a624142441713ade64799d",
+      "bytes": 25894953
+    },
+    {
+      "path": "W40K-TLM/ui/Default/spritesheet_purityseal.png.import",
+      "gitBlob": "d759a714a416107e0a62a7b7af24e098f2901a42",
+      "sha256": "f3a4fa3d24b6330ae80cc9812597b21cdf1708a3c749bd3cac52c4e1f7990f69",
+      "bytes": 923
+    },
+    {
+      "path": "W40K-TLM/ui/Loading/loadingScreen.png",
+      "gitBlob": "38d6367d0e47c5f120fe852262689278fef20ed4",
+      "sha256": "477d14c06afc59e546e2f4995894ec03ba455f9ff92987e99b148a3f8458efa9",
+      "bytes": 1124166
+    },
+    {
+      "path": "W40K-TLM/ui/Loading/loadingScreen.png.import",
+      "gitBlob": "d44a7b2dd427062b1684071184166faf433acb69",
+      "sha256": "729596ed8c0eda9a4e020783cac4e6aaf3474f1e09d92c627c0358e01f068475",
+      "bytes": 914
+    },
+    {
+      "path": "W40K-TLM/ui/Loading/loadingText.png",
+      "gitBlob": "d4c3a49328b6da2994f4fb9673dbbf0173c300ec",
+      "sha256": "82cc98d6bc1c23b72e04a9abc7f6a9c2f21a76df7f3a09a9a33950bf2171b62c",
+      "bytes": 1337
+    },
+    {
+      "path": "W40K-TLM/ui/Loading/loadingText.png.import",
+      "gitBlob": "d0a3e093669d72fd27e8209089bae216280859b0",
+      "sha256": "8a19b9a92fa30761f673d21673af670493d810b12444991a33d929627713e4ba",
+      "bytes": 914
+    },
+    {
+      "path": "W40K-TLM/ui/Loading/spritesheetloadingpuntos.png",
+      "gitBlob": "ef56b794bc65e99a1d2d22ab2a9235ec7aa77d86",
+      "sha256": "0dc95d02942a6df92ae20595b2f9702576d61f9170d53d10ee855143825c7029",
+      "bytes": 3164
+    },
+    {
+      "path": "W40K-TLM/ui/Loading/spritesheetloadingpuntos.png.import",
+      "gitBlob": "620db56dd1ced6d2dda4aeade5f53dc6ea6e7995",
+      "sha256": "519d54f8f56e746c0f8bb8faa8b6e1ab8ac1a5d45573a45fb1871fa3bb5421cd",
+      "bytes": 925
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Defeat_Scene.png",
+      "gitBlob": "f2292dbd38aeb62d0adbbec5f930f03f735e9ca5",
+      "sha256": "12443c299d238000772779dceb8993aac47396f7a9973ac6885420b9023c366d",
+      "bytes": 427280
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Defeat_Scene.png.import",
+      "gitBlob": "c69d59f6019f3b636191519d264c9a39ef3ea543",
+      "sha256": "051b882ece734b8d38acc96b2782cad9c663b85a45c4d6d58aefe82f52768ab1",
+      "bytes": 917
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Pixelblack.jpg",
+      "gitBlob": "bd68ae9765425758684795534883544f991c6637",
+      "sha256": "9845faf907d9fb3a01987a112cd3bcef5d24f2689bf7d7f42cb629d752a8917b",
+      "bytes": 285
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Pixelblack.jpg.import",
+      "gitBlob": "8f415b309edd40b47019df2aa76dd06c5987fe43",
+      "sha256": "e85b45c02cbcbb63b6916e82ab75d5847b72aefe92fab7e93faf887dc55fcd80",
+      "bytes": 913
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Pixelwhite.jpg",
+      "gitBlob": "844ed5d63a1b3ccd210b12109593b11687d4fe44",
+      "sha256": "4157031c8268793040f52e6542cf707057e18920a6c8cd877c0fcfe5959b8f98",
+      "bytes": 285
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Pixelwhite.jpg.import",
+      "gitBlob": "d14f196acae606364e84052968f0a9faebbf48df",
+      "sha256": "a9edd7edbfc2a730ee482922e7e9659a4e9a910e48bde1d1a3598b2342471f28",
+      "bytes": 915
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Select_Icon2.png",
+      "gitBlob": "a1a750ed15f83d74c624624164c58b7f9a48dedb",
+      "sha256": "712bd8076880c76ca171c9bcc9ccec946bcaa5129b5f6d069abdb3bec4539892",
+      "bytes": 24061
+    },
+    {
+      "path": "W40K-TLM/ui/LoseScene/Select_Icon2.png.import",
+      "gitBlob": "63e1e80eac70044bae8f23fd307106bd153197da",
+      "sha256": "1e20bff301745aa8bf2b1dfb03161a427bf0c2b107d5c2464feb7bb992863cd9",
+      "bytes": 915
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Cadenas.png",
+      "gitBlob": "c890732931f0fe41f01f761277bd332d029587d2",
+      "sha256": "64c0e492d8421eb9b633c54619c23fbb907ce21d3016910c34316524460a720e",
+      "bytes": 9177
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Cadenas.png.import",
+      "gitBlob": "642881343a91448f485d4358b08a6bfa46ac6ee4",
+      "sha256": "e61fca09e11e905631b7575f5ec8c43dc1bda2c2c4945663e07300bc9545a27d",
+      "bytes": 926
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Dash.png",
+      "gitBlob": "9bee2ea042e13808c50a5cc461e8dd9a600311cf",
+      "sha256": "ab0f4625fc19d2ba910b980c19456481f80dc1a9f405ae89c271541e30155d2f",
+      "bytes": 9638
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Dash.png.import",
+      "gitBlob": "873db62dc24d929070b6636fb8bf30591984c1eb",
+      "sha256": "15df9a49ddcd201ce151eedb6a3be9711edd71dffbb52a0ef73e2fa2913115a1",
+      "bytes": 925
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Estandarte.png",
+      "gitBlob": "84495cb51e88a9346770765fc6c26afecdad6351",
+      "sha256": "6284a9c925e6795e35d0a0483ac466b906d05414624686fa03e3e01e6e139c01",
+      "bytes": 8641
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Estandarte.png.import",
+      "gitBlob": "0f59e8d8f802e795476e26afb57a602c62a36801",
+      "sha256": "e6f95edc64fbb1cd113485b1196291995c6bc2da51cd690a05017c2f0dcb56fe",
+      "bytes": 931
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Granede.png",
+      "gitBlob": "6134dd17ad768d6c46326b75f10cb6c3f0d8e9a1",
+      "sha256": "c664867841fdb79a3f6b4fb8a126cdee7152e5e43893470480daf58178ab1ed1",
+      "bytes": 7781
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Granede.png.import",
+      "gitBlob": "4c59b616566f4b5877e11e5c0f585b8397e775fb",
+      "sha256": "67dbe94d4ca167d12b54e6de2a17df4d4a802aaa292290460e19b317c8112f07",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Mele.png",
+      "gitBlob": "c15e94af2095f137b1c9cd427ee2905d7edb4b50",
+      "sha256": "ffedda04e87d4ba604532f2dd87516a478fd99510a467aee6d0c10d0f4df373e",
+      "bytes": 7962
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Mele.png.import",
+      "gitBlob": "7659ca3a0c1d55f0f21d389c297c58e61d028340",
+      "sha256": "04a10b04e30ea780a54095f74eabdec8d85749dfa9adb2b89332c297d5ec2dde",
+      "bytes": 923
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Weapon.png",
+      "gitBlob": "edf69632e8bbf0db5a44efed7e256aaca0c6e70a",
+      "sha256": "d65fa642b5103d3fc73e4e18ec7b44b0eb7c3334f006702cf9b323ff6956b15d",
+      "bytes": 8360
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Abilities/Ability_Weapon.png.import",
+      "gitBlob": "0c93540766734e9338ef4d3b36bf35cd8cf753ef",
+      "sha256": "3a073954430a10b9526c4515e79bce3e55005aa8d2098d4c726771b6bfccd07f",
+      "bytes": 925
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/AbilityCooldown.png",
+      "gitBlob": "0877332e7752034988ee60922b960899a03f4228",
+      "sha256": "f594314d95aa70a27218edf2a82b45bcf7a3c74d6eb6859c515101592a7fc635",
+      "bytes": 1008
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/AbilityCooldown.png.import",
+      "gitBlob": "858224eb4709f3ab90d38912186d98e982327031",
+      "sha256": "7d14e6451343c7816ad745884d4e608410d3ce5a38c35d96566774ad7118805b",
+      "bytes": 916
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Barra.png",
+      "gitBlob": "d6c9806a7edd3c69e9d98a7e73286e3b4ade94bc",
+      "sha256": "d19bdfdd2751ed06ef359c7615fbec09153bd6f13772d35b9ef7d1c19d272749",
+      "bytes": 61246
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Barra.png.import",
+      "gitBlob": "37a03a05a7075c962f2041aec34a799f7fbe0082",
+      "sha256": "80e694cfd18fec35d120b6bf2f57d849bc971c5c6223072b00b1f48f56ce4a70",
+      "bytes": 906
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BarraBoss.png",
+      "gitBlob": "702837a71f49ae920333465c54b549d9cc555bbb",
+      "sha256": "2866ed1eca079a91fd950ccd33811bb929a81bfd75a4dce69a3c44c940e16110",
+      "bytes": 3487
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BarraBoss.png.import",
+      "gitBlob": "52190804ada5ec51dfde569bf85e3d1b934c4b1d",
+      "sha256": "01ab62dc498321b98e49fba3233c3b7c584042f8341f286dd96107dc61702863",
+      "bytes": 910
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BarraBossVida.png",
+      "gitBlob": "46f0c141996bfd1276ba31ec8c8c19c55f709915",
+      "sha256": "23bfc275e7f6296f230877f9fe00b56619b0d30b602e4f59499aba566e668c2b",
+      "bytes": 2806
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BarraBossVida.png.import",
+      "gitBlob": "b1a71251e4a6a0652dc7e7d01630b1dd84a76229",
+      "sha256": "c8c52de21594f5800e9966519dd550b763a94cbd51cb9887b604b711a203fa0e",
+      "bytes": 916
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BarraVida.png",
+      "gitBlob": "e7aaf77afd1f1b09a616b4764dd546192a887956",
+      "sha256": "0430d94383ce34fdbbf05365395d9830b3331a891d53985ece4c090da37b3eb7",
+      "bytes": 21700
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BarraVida.png.import",
+      "gitBlob": "4648d33059a142f1530e89be0c42e2512620c000",
+      "sha256": "23df18366da031ff0764818af3e34766007485cbf598937259e22e56885d91aa",
+      "bytes": 912
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BleedingVignette.png",
+      "gitBlob": "3f52a1528db468efe2396c7a4aeb8718395bc634",
+      "sha256": "30e8351b37683f4a2c163aa0980ddde36a77789540160bd9428735d592a7b960",
+      "bytes": 489053
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BleedingVignette.png.import",
+      "gitBlob": "e62a0e1e0cad631e5198df0d1a8c842129e5c0b8",
+      "sha256": "f35d1f072c119c33f42cb65a7d6b5bae626b6ef25c0b988b1f67d84a45d64cbb",
+      "bytes": 919
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BossName_Garrosh.png",
+      "gitBlob": "3445954dc23b5855ce113bbbe0d17370bccc332a",
+      "sha256": "f5da61effc9f09fb23d9c824b945f5f36cd71e7541ec5796806f57edad5dbba4",
+      "bytes": 16870
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BossName_Garrosh.png.import",
+      "gitBlob": "9f61c698dcf315ef5e0dbe4923f3a9cdb6f62dde",
+      "sha256": "1c60a21766da3cc366fec49efbe58a1808d1a43ece6b71fdc332c9f2b01c0340",
+      "bytes": 917
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BossName_WildBoyz.png",
+      "gitBlob": "1f7289a45bee0149a6e959891349300952a616dd",
+      "sha256": "83eeaf84b5e927886efe5957ca49016766e0ca10bdd6b18f92c1018ad9789ac6",
+      "bytes": 10973
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/BossName_WildBoyz.png.import",
+      "gitBlob": "1cfeaeb49cb5fbbddc1026409ae21bff06d08281",
+      "sha256": "60b4f56430845d6ce893ca383da85a8f7f603e3ffd5ae21a76dfecbc01507485",
+      "bytes": 918
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Buff_AttackSpeed.png",
+      "gitBlob": "2b4900135791efef698fba5eb660612ce4665c6a",
+      "sha256": "fd1cd551873d8ce298e127d4c2f9ffbe5e2c9ba1bd8792fb1d2bb0b663b0de35",
+      "bytes": 2410
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Buff_AttackSpeed.png.import",
+      "gitBlob": "cd68c05a4da82a49d991f569ab515b79d144ffbf",
+      "sha256": "03d86e6d02f6e14e7f431597c93e3bedc40ecedd58fff6aad10bc331b541601f",
+      "bytes": 931
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Buff_Protection.png",
+      "gitBlob": "4a3cf466f420a6d05388d373215fd8c00972a60a",
+      "sha256": "d4e83eb9d5ab258ab476865a16c053435ae4393c0256de0765ba0f7effad5c6c",
+      "bytes": 2422
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Buff_Protection.png.import",
+      "gitBlob": "ec47508a4ec24382c5d154131c169d264ff3363d",
+      "sha256": "a0831204b2f702451e8fbce18b596a0d23de02dca3da6b5ef05be659003a75ad",
+      "bytes": 930
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Buff_ReloadSpeed.png",
+      "gitBlob": "fd56eb3ff217d101027e433d14ca90d9a034e44e",
+      "sha256": "208aa19006d789f6725ff61ea878e27776ce83d4b55fbc1a381ec3030f32fffd",
+      "bytes": 2947
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Buff_ReloadSpeed.png.import",
+      "gitBlob": "423caf221070b27013ff2ab35b1a0fecabee06ce",
+      "sha256": "c15646c7e961dd5432d5f943b7639ccded0063299242fdc2e9fb136db06befe6",
+      "bytes": 933
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debudd_Bleeding.png",
+      "gitBlob": "87bee827f358760e72d56f32ee9368b392daccb1",
+      "sha256": "a5a70c05c89c59e742f3c9b41a99ec1c8ea2a51c99cd3f9d26ce76a2f485a41c",
+      "bytes": 1706
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debudd_Bleeding.png.import",
+      "gitBlob": "8788b096576c36db926d13e4a9acd96a433ebabe",
+      "sha256": "115488847a85a1431b1e9fe7d23e0044387a68e5491146651968a1a5f7881be7",
+      "bytes": 932
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Burned.png",
+      "gitBlob": "c7506031a37377704b1cd1373401cfdc554a3542",
+      "sha256": "dcbd17597b808e96fbe3944a5198c8ffb083f55ff503b792101efbb5fdbd8d79",
+      "bytes": 1901
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Burned.png.import",
+      "gitBlob": "51aa3cc96f64ecea9e419276e47c31a8fa804fd3",
+      "sha256": "99c159a0b56f4b184c37362d5f193294441bd05397fcd1cf85c383f874c8e859",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Silence.png",
+      "gitBlob": "9adc484ea8a909c8fd7a1db71d50e2b368c9d06b",
+      "sha256": "1b92d14f9f31355d99f5f7479f210498a9bc0206391553ef39966b2ea57e1328",
+      "bytes": 2202
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Silence.png.import",
+      "gitBlob": "72f91a823df9b69a4baccc1029b53aee3f3ab4f5",
+      "sha256": "20dc2890beb6e6f8a2134653a010d8f36086b52e24e402e0579e03bbf5035ee7",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Slowness.png",
+      "gitBlob": "eb68898780f6459f239323a507bba2af90b9faa2",
+      "sha256": "1359109b0a5ad5b3bd887a9e93447b41033e16c41614e7b555c4c3a5e6294e6c",
+      "bytes": 2369
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Slowness.png.import",
+      "gitBlob": "5dc8e246f7557b94b8359d7f3b1511148e1f0bcd",
+      "sha256": "fc715d24454e20bb9f5d9b7daf5d2638b256e7c306ffc95437f33823db818c85",
+      "bytes": 930
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Stun.png",
+      "gitBlob": "d665dd158e8ff55a491853d8879752164decd409",
+      "sha256": "823dd82d13eb37a69572b42fa2fbb2317e55f45adeda8e4af0939ac927a1d5d1",
+      "bytes": 2251
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buffs&Debuffs/Debuff_Stun.png.import",
+      "gitBlob": "1e911f02c1ca8477b1bc4314b7eea06ccdd56b5d",
+      "sha256": "74b3a134dabbcab938af16c014b36671b1f03cec86b7b25e7728cb0b2a329329",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_A.png",
+      "gitBlob": "3b6a10ec1e465fe10f8a125a916acd3f3b0acf2e",
+      "sha256": "7a7c1cabcf60b75bb822b7e948a2e43afd1e576a7b6257f5bb6105f6b39e2696",
+      "bytes": 2439
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_A.png.import",
+      "gitBlob": "e02324efd8bab3595d64a24ea551197db20e1b2b",
+      "sha256": "3e15b79839eeca9bbcd8f4b355c0313a66dcbceb7c5b7a452f49051e80d3d6fe",
+      "bytes": 923
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_A_Crossed.png",
+      "gitBlob": "12bef0eeafc299525598ba46363ac4aa1e245789",
+      "sha256": "d2bd624c91a64450e8f6e8d5ea3e3bdf20f547f1237c845270fe421e167ff404",
+      "bytes": 1944
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_A_Crossed.png.import",
+      "gitBlob": "70a6514612b7db25b577afe62c23454850565094",
+      "sha256": "b081a3ddf5961d9c5bda1941463d22a68f47eda3ddd22df53196166aad30d056",
+      "bytes": 929
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_B.png",
+      "gitBlob": "2c79b63234eee6af5a970087a424719bc979f425",
+      "sha256": "d969b6c1e435a67879fa5489be2a4a658ff8f801447301b4bb5f17c45f9ce3e2",
+      "bytes": 2395
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_B.png.import",
+      "gitBlob": "14f0907ae64df7e267ecb6c14b0ea418f552da3f",
+      "sha256": "51196a9adb53e23a2db2d0a53bf0f53677657022759b96581e72155b48590bdf",
+      "bytes": 923
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_LB.png",
+      "gitBlob": "10ef19bc83265c0f9109032799f694ce99c91039",
+      "sha256": "990b8f66a066185de8d60dabdfd1c1af1e4c1ca8bb581c3d8d0d49e2ab57a5af",
+      "bytes": 2343
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_LB.png.import",
+      "gitBlob": "9c9bea0351d9444be2a15defb96af746956eb136",
+      "sha256": "cab17c2df8603eb9f90e0e87c0808a9fb8469ab12650a77558b6474868b4fdc1",
+      "bytes": 922
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_LT.png",
+      "gitBlob": "38a2911806ccfdc2813a0f1d21fda2cf8aec4cbd",
+      "sha256": "8fcac2e972789945249085ef6cf738d6d07d8568cbbeb1a33c3c3c574fdb268e",
+      "bytes": 2299
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_LT.png.import",
+      "gitBlob": "acf9ab1f239ad282aaee85ed6feafe3d5d534124",
+      "sha256": "bc32a9d002d3c5d5aeed1a26109861cff0596101241cc201d64492355b599586",
+      "bytes": 924
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_RB.png",
+      "gitBlob": "18e6228e52210a19522ced86e048a53f0c199553",
+      "sha256": "6d6ef935fa616d8112f7ba314f1c9f518b7c8c006b6b570ca3a1a48feb18b17b",
+      "bytes": 2451
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_RB.png.import",
+      "gitBlob": "058bbce21483e1cb5c459ef7058d94a151f8cde1",
+      "sha256": "4ad75900e803dcb0c9a897bdcda0f7dd7e050fbba28de63a78c5ebf9bceeff5c",
+      "bytes": 922
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_RIGHT_Round.png",
+      "gitBlob": "9c2c0f212f2bf14515be352899eecdd7b98cfeed",
+      "sha256": "9b8961f6f9127f2ddbd2166515e667522269083ee445695d3d9d28537b9d5f69",
+      "bytes": 1837
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_RIGHT_Round.png.import",
+      "gitBlob": "419a043d2fe19a4d003a3fb1f22468e2376c5ec7",
+      "sha256": "668ebd9a82148c6bab63b09030d9ed54235c74a2dbbc3d91378d4ed5f0a138c0",
+      "bytes": 931
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_RT_Round.png",
+      "gitBlob": "831f4de830808a5577b6518cce8ac8768f81b25a",
+      "sha256": "b72189dce1f0e421c5aadcd6414f50373014d3315b67d703e9dd2e814518766b",
+      "bytes": 1879
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_RT_Round.png.import",
+      "gitBlob": "0d6e449e018305d02d68bbe4b3f52de7ce970240",
+      "sha256": "41c0618eec795d77d4e229db7cd4177786d88da56e622633d64a7e2d84ba9a6a",
+      "bytes": 930
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_X_Reload.png",
+      "gitBlob": "fda1e9c66cfd7617bcbea50380975efde6fec4a3",
+      "sha256": "1f64563b99cf1e69862693c2675f301506f2eb96e288d9285ae1cd98d022241e",
+      "bytes": 2630
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_X_Reload.png.import",
+      "gitBlob": "f8ddbe3ee5004c3e3f936e8d215a45eee1e74fff",
+      "sha256": "a66bb2b77618631d570092780d1f2ef28d6e14da89b55573122c4a96321f7da9",
+      "bytes": 930
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_Y_Weapon1.png",
+      "gitBlob": "432d2cec33c1ac4d48cfab7e8a6fac70bea51e85",
+      "sha256": "0207746d760df64ea7f7cf3abc9ae6377ba1c5e4ebe75d6a63dc06587ec60456",
+      "bytes": 2246
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_Y_Weapon1.png.import",
+      "gitBlob": "7c21a37d49258b812b40f1c0738f5f6e23359764",
+      "sha256": "d1f211203ceab166b9d5abc219600c6663b76e3bf3609754f57fdcdbfd886628",
+      "bytes": 929
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_Y_Weapon2.png",
+      "gitBlob": "24fbe02e435bf51a324a0a6991a6136332365310",
+      "sha256": "3e7aa9498866d75ad2b67ad284992914d092885559ebc4ef8203dd7b7d6e8409",
+      "bytes": 2319
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Buttons/New/Button_Y_Weapon2.png.import",
+      "gitBlob": "5f16c5d4567f799f6b0a76c33afed154c1f4b239",
+      "sha256": "69610e81fc484d1d8df240f6e360f431124d4b42210ac8a34751f8f1f8fe002d",
+      "bytes": 931
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Chatarra.png",
+      "gitBlob": "f811c29c06daf92993f5005f31fc373e1951416d",
+      "sha256": "417e569043dea760c651f8f2f10dc33cf76dcbe2c90b78123f415e88dce91fc6",
+      "bytes": 11233
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Chatarra.png.import",
+      "gitBlob": "48f83dc68206aa11639fec4805cffb2db4e8decc",
+      "sha256": "e6021674550d6ff4abb5b33e3791129a8d5462ace5c9f41cc47f3938af2e4262",
+      "bytes": 911
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Consumible.png",
+      "gitBlob": "09bce6db76d7e9af0d92c1e75b236a2779848459",
+      "sha256": "1dfa424646fd12a5ad3e416c56d717eee97242b4444bb6091f05fdcaae5aaa79",
+      "bytes": 5547
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Consumible.png.import",
+      "gitBlob": "4b1ae52bd6d3f6c7c91519a6d5a58e749034317a",
+      "sha256": "4d0bb18da138bbea0422c58695a65cb242dc9606212c319eb6deefaca2be8351",
+      "bytes": 911
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/DamageVignette.png",
+      "gitBlob": "19b033246d1b51a7d3bb92602f1f734f77502094",
+      "sha256": "36cec7901d76271c3284ee22b3b8b92fe56778816423c8964d24ee20028697ab",
+      "bytes": 1576059
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/DamageVignette.png.import",
+      "gitBlob": "5cbdb6f1590ca78f6d5012bf126f6213e44de1b4",
+      "sha256": "31b3745b2597f5268661bd3c6973acc1219755e6fb7ef1eba9dcf608ae238d0a",
+      "bytes": 917
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Dialog.png",
+      "gitBlob": "dad15cb37748d657a70bf150a52efaf6bcb1dee6",
+      "sha256": "09c6109d7c882251e5940003f88ff14d3f7dfe386f218b8aa828c0f8734388a7",
+      "bytes": 26166
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Dialog.png.import",
+      "gitBlob": "1632032a60beae8bf4d14da158a059ba57a651a5",
+      "sha256": "bf4fada57dc26087ef26fc4f555126ba7a0b4853d19a6d9f9628ed052369e87d",
+      "bytes": 909
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Enemy_Exclamation.png",
+      "gitBlob": "97251450cec1996de6c90b926b76a551e98734f4",
+      "sha256": "15328e4ed34230cd32e8388d049499ddd21614bb846990d0f96c34ff0f5cdfdd",
+      "bytes": 5311
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Enemy_Exclamation.png.import",
+      "gitBlob": "4923ca86ddd3ea94be3ea7c093c9f0bf70dabff8",
+      "sha256": "3ba0bef876784ca6b7f40cb3f5ffb7732700f1242b3386f507262e0185fd1af8",
+      "bytes": 920
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Habilidades.png",
+      "gitBlob": "7d04572c245605c79b1aadda3860c0a33a7e4940",
+      "sha256": "e695cbe867a303d1a26a739e229cd31e3ae242ec36488a78c491b54807347c36",
+      "bytes": 1734
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Habilidades.png.import",
+      "gitBlob": "cb79c25043c4bc8da6216bbd08984e631cdbb511",
+      "sha256": "24c1cbfaab1f893ed88ac7e5881189b55b201e42c0faccd5814686213673359d",
+      "bytes": 912
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Icon_Weapon_1.png",
+      "gitBlob": "ff63647f9da21149436f939c75d56ab543e741b3",
+      "sha256": "ee24ab8486c54754b4d3e8e117679b8faed7b0c3613bf7d08642c200532e04cc",
+      "bytes": 1316
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Icon_Weapon_1.png.import",
+      "gitBlob": "04c163398f6d005d2543304aa7ed7565121cda48",
+      "sha256": "bc855c02f623884b0d2a5775bfb1aea21c82debb9d207823c9e061e541b32b54",
+      "bytes": 914
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Icon_Weapon_2.png",
+      "gitBlob": "51ea85deedad706bd7648427e242fcd001c7011e",
+      "sha256": "2be6c85090b5890cf891aee5eca1b39fa48d2f5b793c9db3a8a4b87b3fc9216a",
+      "bytes": 1018
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Icon_Weapon_2.png.import",
+      "gitBlob": "7b21dc7f69f6c6dbbaddee415e052aab25b36dd5",
+      "sha256": "a5b1dfe24f085b8f6e9184199ffae11cbb0e47f3a31dc475e8eab1d50c59786c",
+      "bytes": 914
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/MisionBlue.png",
+      "gitBlob": "a01251b2c2fa6df8876fdc36d832cc91285584c2",
+      "sha256": "4376682c763cca4eefc4bb29e6a6d7b03b6ea1db904bb6eabafd1c93bf4af87b",
+      "bytes": 2406
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/MisionBlue.png.import",
+      "gitBlob": "87a59819880faf43502bfca8f2343aeff226b245",
+      "sha256": "7221bbf76776b239099714137bb063861e67fb4b51377ab461ab6513e31999c7",
+      "bytes": 913
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/MisionRed.png",
+      "gitBlob": "ef9ab97f83be9d80306ca8313d8cafbcda428a60",
+      "sha256": "200ae9dd71e5b4bf2b0232ec7e59c126204a88f101c20fdd1d0ae6e27839e7d8",
+      "bytes": 2293
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/MisionRed.png.import",
+      "gitBlob": "c216df9491981633f724442cbd5dabcfc7498350",
+      "sha256": "a62f4bb036f67e469818c086b877d72c57b299da91924f3c2052d5693630f232",
+      "bytes": 910
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/NotificationBoss.png",
+      "gitBlob": "e2d0b1d7462448780241c6a034d9e2530a71bb56",
+      "sha256": "4793664b8834e8da74786d2e350c1986f92ff822e910c5914b3ddc237f25beb3",
+      "bytes": 39724
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/NotificationBoss.png.import",
+      "gitBlob": "a874e2df34cae30169d2b82ca569881131b9f81d",
+      "sha256": "aa56a4adbd5675bf678ec0f4e6d07b3e28dc33547be4d723478c74740eb62840",
+      "bytes": 915
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/NotificationNewZone.png",
+      "gitBlob": "164162f7c5dc24579bac0f7a096eb2df738569a2",
+      "sha256": "ee9787f151d6ecf52b3fb768a916b6b375b14a5ad7bf997d70c0e918859e5acb",
+      "bytes": 39975
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/NotificationNewZone.png.import",
+      "gitBlob": "35b195cddd4f4481d12e7c55a6318c2855a178ac",
+      "sha256": "e61e306cb2232ae109be44ef507edecf68e07e8ba1249500ebdfee8fa81c8d8b",
+      "bytes": 922
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Vignette.png",
+      "gitBlob": "caf215b793ab03bb10f97a3adb31615c64775d35",
+      "sha256": "ce765a9ec7c4e20eafb4e2ec9c5f7047d020de359d252e3a45587f7840ab8c8a",
+      "bytes": 19413
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Vignette.png.import",
+      "gitBlob": "93962cc76cb3715be90d7258d9b80caf8ae68157",
+      "sha256": "3f6f5ef4633e3f9e0d2679d0bc10a95d801bdc95b4376d818730aab43f52453c",
+      "bytes": 909
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Weapon_Box.png",
+      "gitBlob": "0f314b9a82e0b065d3d382a9ddbce8ff9cc75cb6",
+      "sha256": "1c2918a381acaf3320a9908dcecb28c67c46f3084db073e60b0deee080b01204",
+      "bytes": 7597
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/Weapon_Box.png.import",
+      "gitBlob": "eb25fea3f436082b11e4983ee47b6ccad2400f73",
+      "sha256": "b54c28c2fb1bd6ad6fb98db236d69d97ef9264b92d1a51aa01d405fd38eeeb95",
+      "bytes": 913
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/WhitePixel.png",
+      "gitBlob": "621b075f0760841c3af8bea4daae4c403acc0eca",
+      "sha256": "822aad6c0fbce81c47105f964143a2f7c3be066f6c581fb7bf93b7fa3f4ea693",
+      "bytes": 116
+    },
+    {
+      "path": "W40K-TLM/ui/New_HUD/WhitePixel.png.import",
+      "gitBlob": "6751251f5c3e99387334a542e2b66ae4e3a24f20",
+      "sha256": "f16547c022809e64cc6183a0973755f4fc81e92d2128a3ceaeccf3932e061225",
+      "bytes": 912
+    },
+    {
+      "path": "W40K-TLM/ui/Pause/Controls(1).png",
+      "gitBlob": "27c823153e20e95b61dd333e6fee50d5361feacd",
+      "sha256": "d8f232ad68104acdb1c4552ab2658d54d98c5849401fdeb9094ac03562539a3b",
+      "bytes": 278051
+    },
+    {
+      "path": "W40K-TLM/ui/Pause/Controls(1).png.import",
+      "gitBlob": "51194627dda2765f5c7cfe9e92f944dc8aac00a6",
+      "sha256": "564de1aaf2ea9cc107e523eba38b57063fc838253e34d3a6eb8d31fc4d6e7f3a",
+      "bytes": 910
+    },
+    {
+      "path": "W40K-TLM/ui/Pause/Pause_Scene.png",
+      "gitBlob": "d163bba8d55ad34522ad49b3619192678e0816a2",
+      "sha256": "087d7aef9014d234d87f38f874f72d40828fdcd15ae7ec770b06c32153d8f42a",
+      "bytes": 297350
+    },
+    {
+      "path": "W40K-TLM/ui/Pause/Pause_Scene.png.import",
+      "gitBlob": "6a473f085bc4b43deffeeaf5b8e9a5c6f609dd42",
+      "sha256": "4b97045d5376bc231451111a51f65e32a824ab400a09c7900b8e78b9ab7f431a",
+      "bytes": 910
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_False.png",
+      "gitBlob": "e587ed60d48d878e5d0bc12c7718d257b83e57d6",
+      "sha256": "24182a90a88aa8d1b637d679631e147e32a92927f5a74c7a9e501f092758577f",
+      "bytes": 409
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_False.png.import",
+      "gitBlob": "ee568be403becd34f90a9c101e750060399b6ed1",
+      "sha256": "646f0b7db1c5578d4b48770062164b081f7dd3734740ba373389322163dc73e0",
+      "bytes": 926
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_Selected_False.png",
+      "gitBlob": "c04f5a16a6277a3bb42d5dd82c85aa027a720b28",
+      "sha256": "97d95200956b6c2dddceb9e24f60b33a1eb3f442e873269a6715ec43ca8d1705",
+      "bytes": 1027
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_Selected_False.png.import",
+      "gitBlob": "17cc554d1117b666c9b85b685b99073a1076a2e6",
+      "sha256": "59c5ec9c8822436e1bbbafffa09b4185c1104d0a96da032fc4f9d926eb06b695",
+      "bytes": 935
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_Selected_True.png",
+      "gitBlob": "25af6a541dd20217512dd7941a2a06f4b3de755f",
+      "sha256": "00659ad82f372ac43994e60cdbdc2ad5b88d6e7e867ab0e1d585c9f82087b765",
+      "bytes": 1069
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_Selected_True.png.import",
+      "gitBlob": "9464e8eab06e1c68816a8de8b711c2466210a027",
+      "sha256": "e9a731e05ccecd7957f6c12faa39af5929ce4771c328ad3a540db6dcdc329cdd",
+      "bytes": 936
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_True.png",
+      "gitBlob": "f05640c559c7c19d38fdfeda948389ef830c9471",
+      "sha256": "ec6cbdbc293aca3c3d275c6769efef380170b596a638918730fe433c02b4dc09",
+      "bytes": 415
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Fullscreen_True.png.import",
+      "gitBlob": "81c5eae524c86272ee090d9c31ee051af977818d",
+      "sha256": "b945b3f2934731d5f1ae5d020fbd98714662bbd0f7f5aebbf2b0d697d22e75ea",
+      "bytes": 925
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Return_Icon.png",
+      "gitBlob": "19c07306995f230a0600da5bd2606d1cea83de53",
+      "sha256": "b9760291b035c0f7a5ca1946248e8988fc6a6e902ead44f41ef1c04c37fcf641",
+      "bytes": 1755
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Return_Icon.png.import",
+      "gitBlob": "08b37c58611f9c2ae350e2cfee1e6743e1d8d4ff",
+      "sha256": "860d106a15f9767b7fadbfda30813b781b01296820d31cf4cf7806d074138ead",
+      "bytes": 921
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Screen_Settings (1).png",
+      "gitBlob": "deec61efce27a1c7a71f0bf71f0bf669a6a7d51a",
+      "sha256": "5a6ac7ee10696db7d3c95920bbf7ea5f6958a8d78cfd3ac37d83110fcbdc71ed",
+      "bytes": 129969
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Screen_Settings (1).png.import",
+      "gitBlob": "ac3de9f910e30e21349cfae551ee920d66e79532",
+      "sha256": "a466aa899a5cb7f949cc70b030d8883124317581a1919211c35694abe7a4c6e3",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Screen_Settings.png",
+      "gitBlob": "8ffcad43b99a9cf6ac35e1e212b02b9ce6e4fc40",
+      "sha256": "612db5d6ab0da5694daf4d0924b186da13548f4e74d8ea2762ef0d21b905d7da",
+      "bytes": 69705
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Screen_Settings.png.import",
+      "gitBlob": "6f11450f4ade7cfd85f6eb440d3bdb4e639177f0",
+      "sha256": "95ce5e8dc6f04683102088f12c7a8aed2ce5ec100fb495c7cd25c178f8bad790",
+      "bytes": 925
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Thumb_Selected_Settings.png",
+      "gitBlob": "70463855d497e87f0ae57f3db82cb6f07de39e87",
+      "sha256": "7e66eef1220e6a54b2f5e8df5b6a5398bcb27488dff5e2aa55df5a369e9c9f75",
+      "bytes": 1197
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Thumb_Selected_Settings.png.import",
+      "gitBlob": "dc22f6cb9e6c6b3ac163422aa488b269e16aaeb0",
+      "sha256": "0dd79a71d5480c388f3f62bb55373820da0a8c8ac6be4943a4d82bf7ff52f884",
+      "bytes": 933
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Thumb_Settings.png",
+      "gitBlob": "e5ba43fdce3308aba1f8df725972fd89fca08684",
+      "sha256": "a38ad38ea4b91d110acffc21608d22f6e4cee985ff54772e026359c6def18d7d",
+      "bytes": 358
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/Thumb_Settings.png.import",
+      "gitBlob": "a6b0ef6bb7301923d3db24d0ec67b12b402d76b9",
+      "sha256": "377816c0d45dfff66b6eae90ff5471c38cc23d9ea9afe6bc99cbc00801fd5248",
+      "bytes": 924
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/transparente.png",
+      "gitBlob": "2ea999671e7ddb7cca664f02921dc8aeba20b3d6",
+      "sha256": "237848acbc5297eef683f743731705eaad9b7e8aefd8b7fde19fd17d5a367d60",
+      "bytes": 138
+    },
+    {
+      "path": "W40K-TLM/ui/Settings default/transparente.png.import",
+      "gitBlob": "17601db33ba3e20410cd5c022e5cd09baa68cd8d",
+      "sha256": "7e8afa2ff6447f93dba1cd7079a6e9431a83ed1f3cbe412cc68d5eb18f20336a",
+      "bytes": 924
+    },
+    {
+      "path": "W40K-TLM/ui/SplashScreen/LogoBurnedGames.png",
+      "gitBlob": "7738740fe6609d7112fdedb7e6669720ea890db5",
+      "sha256": "d6cebf2bfc6b3670dd4fe0fab3ae24c6a3440ab3a6c3d3eb0a2b975f15ccffba",
+      "bytes": 89738
+    },
+    {
+      "path": "W40K-TLM/ui/SplashScreen/LogoBurnedGames.png.import",
+      "gitBlob": "605b4969c86f771f25ecc13be69dc2b39fc6ea55",
+      "sha256": "3a60e9e563347bc7b7091967ff225e92977368c94ae2c390cf55b3e93947d3e4",
+      "bytes": 919
+    },
+    {
+      "path": "W40K-TLM/ui/SplashScreen/SplashScreen_Background.png",
+      "gitBlob": "3c0b657419d91b1c2727124da7f858296b1c655b",
+      "sha256": "ec6a71ba8c0e7079269c0eb91c5a4ab560b0a14c007a73a3f4fd28029ee2447e",
+      "bytes": 116
+    },
+    {
+      "path": "W40K-TLM/ui/SplashScreen/SplashScreen_Background.png.import",
+      "gitBlob": "2bcef356ac3cb1ccc96b8129b0ecdb059b2cabe5",
+      "sha256": "b84b119e0b7ccaa17411b39afb3eea8d4921320301625d8d3d4e73197bf145df",
+      "bytes": 929
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_B_tutorial.png",
+      "gitBlob": "797b4c6d4735979adf9f2033a0c7b4f57e1103b4",
+      "sha256": "774ee945ef9b488fb8bdbb2c676cca288885326b94331bc273e4bb321c8f2413",
+      "bytes": 13796
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_B_tutorial.png.import",
+      "gitBlob": "9dc0b2986c4a0956915f3eb9540eb4ead7a1083a",
+      "sha256": "0f908bcde3131ca6023f667fef3f27dbf56ce3b49f38442ae50c4b5c76abd278",
+      "bytes": 929
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_LB_tutorial.png",
+      "gitBlob": "afb04f1404469ae0e1b76c6b06725370a53d1976",
+      "sha256": "ae7ab41682b000d538b469761b7452ba5b2d703af83f166281778172bc199b32",
+      "bytes": 9709
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_LB_tutorial.png.import",
+      "gitBlob": "29f41f156bc2dbc90e874ef5003865240f9e3659",
+      "sha256": "cafcb2dcb525772029d58725482a8a2185eed5fd711c791b3f713be8ce9fc8ac",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_LT_tutorial.png",
+      "gitBlob": "e8959d112750e45831e093305467237e451747a9",
+      "sha256": "124ba577d1cbfde6ecd4c65ea7795f2bbea2b0e266f9f9c4fd56907fbb424e6b",
+      "bytes": 11654
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_LT_tutorial.png.import",
+      "gitBlob": "795640ddf97950b3d9c41b5294725ced1e4fa5ec",
+      "sha256": "303d5e8bcf857d154817a204124cc4e91f2a0ba0c7ebcbdd4139c9531515008c",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_L_tutorial.png",
+      "gitBlob": "47143f7084dbbefa14b31bd7bab46c663539b279",
+      "sha256": "0ea73336497c1a022de35c44e63a76c518bd4b111e7c652ea24d9eddd682af15",
+      "bytes": 13210
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_L_tutorial.png.import",
+      "gitBlob": "7a2ee0bd1988f26d3237ec2b2fe5d2d55b0b74cb",
+      "sha256": "1b2f7d1a8638b774e22ee4d39890f7e437f18eb348e1b8eb01a91dd1573d8edc",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_RB_tutorial.png",
+      "gitBlob": "ca53213171ed72ee18db3912b35107e2fd562bcc",
+      "sha256": "f63708f92873b1dc444a00c8ac77cd717ec1a63fbf88b37d23562ffb0296e59e",
+      "bytes": 10336
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_RB_tutorial.png.import",
+      "gitBlob": "98b26f606e3e7356ab64e36c7604a1b516a740e6",
+      "sha256": "513606fd86fe8a00160fd0caa3d9bec6c4838671d0f9322acef8c1c5f5b2d88d",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_RIGHT_tutorial.png",
+      "gitBlob": "1966b8af17289d07fd03e92aa17f04df23a6d9c4",
+      "sha256": "6ee807e54325ae065592670eabc4f5e6f1552ee759987d245b9d2e83bab3fcc0",
+      "bytes": 10863
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_RIGHT_tutorial.png.import",
+      "gitBlob": "b2bd8c7ccb1104fe3be9876e6c2cbf8d0573367a",
+      "sha256": "69f06bf88d1e710e2069f28244b2c7980851706e9f4e5770dccb93638dec4ad0",
+      "bytes": 931
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_RT_tutorial.png",
+      "gitBlob": "92e5d5fcb6260ed733714e7bd2ac53b357e22182",
+      "sha256": "c1b7c1fd1e70fc1fa8e177fc7320c6c1bdd887e6b36a9b07a54081015ed4e2ce",
+      "bytes": 11852
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_RT_tutorial.png.import",
+      "gitBlob": "334ff019af76ff6c6385065cd0c2fba4e49adea6",
+      "sha256": "1fbd59dbe5006de47132eb10a95a7628ff3f5198ba6e4702f9679e1d90193c14",
+      "bytes": 928
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_R_tutorial.png",
+      "gitBlob": "4d644ba5a34d87e788018cbc102bea0252862449",
+      "sha256": "b1524a73f8901039b68436ec5ef03884854a785da25c663a55adcfc6dba1ff6b",
+      "bytes": 13725
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_R_tutorial.png.import",
+      "gitBlob": "1e7ea5bccf3b5d550abcf3b5cbb7c5e6070a6521",
+      "sha256": "309c5bd8c6415ca813d558d0c548f63849b7545f21d75e6a1f90d739e513d97e",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_Y_tutorial.png",
+      "gitBlob": "e951c12d3a5502a25ffba07faf86160dde3723b9",
+      "sha256": "97d7a39836fd837974be2c68d3608b0320c63813fc697cfd592e2212dc9628b6",
+      "bytes": 13997
+    },
+    {
+      "path": "W40K-TLM/ui/Tutorial_Buttons/Button_Y_tutorial.png.import",
+      "gitBlob": "859f45e6400d548e9112f7710fa8e162c18e22c1",
+      "sha256": "385847708f186acb55e051c262a48f834e0fd3a63f868e5dc7135cde9af7a41d",
+      "bytes": 927
+    },
+    {
+      "path": "W40K-TLM/ui/credits/Creditos.png",
+      "gitBlob": "621ceebcffdb0f76de72c1905b738c1e156b90ca",
+      "sha256": "e969dfe2021f349e5093ad51f298488f38489b848c587703cc3821d705504830",
+      "bytes": 223767
+    },
+    {
+      "path": "W40K-TLM/ui/credits/Creditos.png.import",
+      "gitBlob": "6a20c5b15e71775af57e5ac2c53f456f399538c9",
+      "sha256": "331d698b38a92973abc417faa01c22d520c3d331027cdb7cdb1fbe9859032251",
+      "bytes": 911
+    }
+  ]
+}
