@@ -1,0 +1,157 @@
+name: Build Ember Cathedral Android APK
+on:
+  push:
+    branches: ['build/40k-android']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build game
+        working-directory: 40k/exhibition
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+      - name: Build and sign offline Android package
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/ember-apk"
+          mkdir -p "$WORK"/{assets,classes,dex,out}
+          cp -a 40k/exhibition/dist/. "$WORK/assets/"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BT="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          PLATFORM="$(find "$SDK/platforms" -name android.jar | sort -V | tail -1)"
+          test -x "$BT/aapt2"
+          cat > "$WORK/AndroidManifest.xml" <<'MANIFEST'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.embercathedral.game" android:versionCode="1" android:versionName="0.1">
+            <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
+            <application android:label="余烬圣堂" android:hardwareAccelerated="true" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+              <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          MANIFEST
+          cat > "$WORK/MainActivity.java" <<'JAVA'
+          package com.embercathedral.game;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.webkit.*;
+          import java.io.*;
+          import java.util.*;
+          public class MainActivity extends Activity {
+            private WebView web;
+            private static final String HOST="appassets.androidplatform.net";
+            @Override public void onCreate(Bundle b) {
+              super.onCreate(b);
+              getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              immersive();
+              web=new WebView(this);
+              web.setBackgroundColor(0xff111614);
+              setContentView(web);
+              WebSettings s=web.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
+              s.setAllowFileAccess(false);
+              s.setAllowContentAccess(false);
+              web.setWebChromeClient(new WebChromeClient());
+              web.setWebViewClient(new WebViewClient(){
+                @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return !"https".equals(r.getUrl().getScheme())||!HOST.equals(r.getUrl().getHost());}
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
+                  if(!"https".equals(r.getUrl().getScheme())||!HOST.equals(r.getUrl().getHost()))
+                    return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));
+                  String p=r.getUrl().getPath();
+                  if(p==null||p.contains(".."))return null;
+                  if(p.equals("/"))p="/index.html";
+                  p=p.substring(1);
+                  try{
+                    InputStream in=getAssets().open(p);
+                    String mime=mime(p);
+                    Map<String,String> headers=new HashMap<>();
+                    headers.put("Cache-Control","no-cache");
+                    headers.put("Cross-Origin-Opener-Policy","same-origin");
+                    headers.put("Cross-Origin-Embedder-Policy","require-corp");
+                    headers.put("Cross-Origin-Resource-Policy","same-origin");
+                    int length=in.available();
+                    headers.put("Accept-Ranges","bytes");
+                    String range=r.getRequestHeaders().get("Range");
+                    if(range==null)range=r.getRequestHeaders().get("range");
+                    if(range!=null&&range.startsWith("bytes=")){
+                      String[] ab=range.substring(6).split("-", -1);
+                      try{
+                        int start=ab[0].isEmpty()?Math.max(0,length-Integer.parseInt(ab[1])):Integer.parseInt(ab[0]);
+                        int end=ab[0].isEmpty()||ab.length<2||ab[1].isEmpty()?length-1:Math.min(length-1,Integer.parseInt(ab[1]));
+                        if(start<0||start>end||start>=length)throw new IllegalArgumentException();
+                        long left=start;while(left>0){long n=in.skip(left);if(n<=0){if(in.read()<0)throw new EOFException();n=1;}left-=n;}
+                        final int count=end-start+1;
+                        headers.put("Content-Range","bytes "+start+"-"+end+"/"+length);
+                        headers.put("Content-Length",Integer.toString(count));
+                        return new WebResourceResponse(mime,null,206,"Partial Content",headers,new FilterInputStream(in){
+                          int remaining=count;
+                          public int read() throws IOException {if(remaining<=0)return -1;int n=super.read();if(n>=0)remaining--;return n;}
+                          public int read(byte[] b,int o,int l)throws IOException{if(remaining<=0)return -1;int n=super.read(b,o,Math.min(l,remaining));if(n>0)remaining-=n;return n;}
+                        });
+                      }catch(Exception e){in.close();headers.put("Content-Range","bytes */"+length);return new WebResourceResponse("text/plain","UTF-8",416,"Range Not Satisfiable",headers,new ByteArrayInputStream(new byte[0]));}
+                    }
+                    headers.put("Content-Length",Integer.toString(length));
+                    return new WebResourceResponse(mime,mime.startsWith("text/")||mime.contains("javascript")||mime.contains("json")?"UTF-8":null,200,"OK",headers,in);
+                  }catch(IOException e){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
+                }
+              });
+              web.loadUrl("https://"+HOST+"/index.html");
+            }
+            private static String mime(String p){
+              p=p.toLowerCase(Locale.ROOT);
+              if(p.endsWith(".html"))return "text/html";
+              if(p.endsWith(".js")||p.endsWith(".mjs"))return "application/javascript";
+              if(p.endsWith(".css"))return "text/css";
+              if(p.endsWith(".json")||p.endsWith(".gltf"))return "application/json";
+              if(p.endsWith(".wasm"))return "application/wasm";
+              if(p.endsWith(".glb"))return "model/gltf-binary";
+              if(p.endsWith(".png"))return "image/png";
+              if(p.endsWith(".jpg")||p.endsWith(".jpeg"))return "image/jpeg";
+              if(p.endsWith(".webp"))return "image/webp";
+              if(p.endsWith(".svg"))return "image/svg+xml";
+              if(p.endsWith(".ogg"))return "audio/ogg";
+              if(p.endsWith(".mp3"))return "audio/mpeg";
+              if(p.endsWith(".m4a")||p.endsWith(".aac"))return "audio/mp4";
+              if(p.endsWith(".wav"))return "audio/wav";
+              if(p.endsWith(".woff2"))return "font/woff2";
+              if(p.endsWith(".woff"))return "font/woff";
+              if(p.endsWith(".ttf"))return "font/ttf";
+              return "application/octet-stream";
+            }
+            private void immersive(){getWindow().getDecorView().setSystemUiVisibility(5894);}
+            @Override public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f)immersive();}
+            @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
+            @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();immersive();}
+          }
+          JAVA
+          "$BT/aapt2" link -I "$PLATFORM" --manifest "$WORK/AndroidManifest.xml" -A "$WORK/assets" -o "$WORK/raw.apk" --no-compress glb --no-compress wasm --no-compress bin --no-compress m4a
+          javac -source 8 -target 8 -bootclasspath "$PLATFORM" -d "$WORK/classes" "$WORK/MainActivity.java"
+          "$BT/d8" --min-api 26 --lib "$PLATFORM" --output "$WORK/dex" $(find "$WORK/classes" -name '*.class')
+          (cd "$WORK/dex"; zip -0 "$WORK/raw.apk" classes.dex)
+          "$BT/zipalign" -f 4 "$WORK/raw.apk" "$WORK/aligned.apk"
+          keytool -genkeypair -keystore "$WORK/debug.jks" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          "$BT/apksigner" sign --ks "$WORK/debug.jks" --ks-pass pass:android --key-pass pass:android --out "$WORK/out/Ember-Cathedral-v0.1.apk" "$WORK/aligned.apk"
+          "$BT/apksigner" verify --verbose "$WORK/out/Ember-Cathedral-v0.1.apk"
+          unzip -tq "$WORK/out/Ember-Cathedral-v0.1.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ember-Cathedral-v0.1-APK
+          path: ${{ runner.temp }}/ember-apk/out/*.apk
+          compression-level: 0
