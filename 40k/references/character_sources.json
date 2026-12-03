@@ -1,0 +1,154 @@
+[
+  {
+    "id": "marine-base",
+    "name": "星际战士基础装甲",
+    "family": "astartes",
+    "url": "https://sketchfab.com/3d-models/space-marine-base-armor-warhammer-40k-805d90986fbe469abb1b0717e940e897",
+    "availability": "download-listed",
+    "notes": "基础装甲候选；核查骨骼和完整性"
+  },
+  {
+    "id": "marine-dnc44",
+    "name": "星际战士 DNC44",
+    "family": "astartes",
+    "url": "https://sketchfab.com/3d-models/space-marine-5a4d3bf6d21043d999626371e3cc88e8",
+    "availability": "download-listed",
+    "notes": "与原有星际战士母模择优"
+  },
+  {
+    "id": "marine-neil",
+    "name": "星际战士 neil1neil38",
+    "family": "astartes",
+    "url": "https://sketchfab.com/3d-models/space-marine-18c4db9aeabe4d9e98ae76c80c1c2581",
+    "availability": "download-listed",
+    "notes": "备用母模"
+  },
+  {
+    "id": "commander",
+    "name": "指挥官",
+    "family": "astartes",
+    "url": "https://sketchfab.com/3d-models/commander-0ae3097e0d1a4a12b433f0a426ad76ae",
+    "availability": "download-listed",
+    "notes": "作者说明有绑定；阵营需确认"
+  },
+  {
+    "id": "custodes",
+    "name": "帝皇禁军",
+    "family": "custodes",
+    "url": "https://sketchfab.com/3d-models/adeptus-custodes-0409c669282b44bfb492bb6e134331fa",
+    "availability": "download-listed",
+    "notes": "独立骨架适配"
+  },
+  {
+    "id": "saturnine",
+    "name": "Saturnine 终结者装甲",
+    "family": "terminator",
+    "url": "https://sketchfab.com/3d-models/michaeldoggetts-saturnine-terminator-armor-10cdc9921c4a47c08d653b6fc5c37f88",
+    "availability": "download-listed",
+    "notes": "39.1k 三角面；CC BY；原作者署名及纹理另核查"
+  },
+  {
+    "id": "ork-kaptin",
+    "name": "兽人自由掠夺者船长",
+    "family": "ork",
+    "url": "https://sketchfab.com/3d-models/freebooter-kaptin-2020af89d1784e3e960182555397031d",
+    "availability": "download-listed",
+    "notes": "独立兽人骨架"
+  },
+  {
+    "id": "tau-fire",
+    "name": "钛族火战士",
+    "family": "tau",
+    "url": "https://sketchfab.com/3d-models/fire-warrior-12a6e7055f0a4413a8a6563836e67d4f",
+    "availability": "download-listed",
+    "notes": "47,694 三角面；CC BY；骨骼未确认"
+  },
+  {
+    "id": "sister-mck",
+    "name": "战斗修女 mck",
+    "family": "sororitas",
+    "url": "https://sketchfab.com/3d-models/sister-of-battle-5ce8020d9de54348b276c0c98ad1f901",
+    "availability": "preview-only-unconfirmed",
+    "notes": "下载权限未确认"
+  },
+  {
+    "id": "sister-uragan",
+    "name": "战斗修女 Uragan27",
+    "family": "sororitas",
+    "url": "https://sketchfab.com/3d-models/sister-of-battle-05a36ad2f53a4fcaa49177d7ac158dae",
+    "availability": "preview-only-unconfirmed",
+    "notes": "下载权限未确认"
+  },
+  {
+    "id": "necron-jurt",
+    "name": "太空死灵战士",
+    "family": "necron",
+    "url": "https://sketchfab.com/3d-models/necron-warrior-5701657b973d4bd9960e2c861caa1923",
+    "availability": "preview-only-unconfirmed",
+    "notes": "下载权限未确认"
+  },
+  {
+    "id": "necron-obyron",
+    "name": "太空死灵奥比隆",
+    "family": "necron",
+    "url": "https://sketchfab.com/3d-models/vargard-obyron-necron-dadbd1c426554e6298e347b0a196fc4e",
+    "availability": "preview-only-unconfirmed",
+    "notes": "下载权限未确认"
+  },
+  {
+    "id": "ork-mek",
+    "name": "兽人技师",
+    "family": "ork",
+    "url": "https://sketchfab.com/3d-models/ork-mekboy-8d718671c40346c99ba74e0b65c41d04",
+    "availability": "preview-only-unconfirmed",
+    "notes": "下载权限未确认"
+  },
+  {
+    "id": "sister-lacrima",
+    "name": "战斗修女风格 Lacrima",
+    "family": "sororitas",
+    "url": "https://sketchfab.com/3d-models/sister-lacrima-d63b24507c494339a80e9a1beb9eb481",
+    "availability": "external-download",
+    "notes": "作者称 Patreon 提供；费用和许可未确认"
+  },
+  {
+    "id": "mechanicus-collection",
+    "name": "机械神教及兽人候选合集",
+    "family": "mechanicus",
+    "url": "https://sketchfab.com/themiking/collections/40k-ea544c1b51a74c5b857e3c46b27bafe4",
+    "availability": "collection",
+    "notes": "逐个确认人物模型授权"
+  },
+  {
+    "id": "eldar-collection",
+    "name": "灵族候选合集",
+    "family": "aeldari",
+    "url": "https://sketchfab.com/CountCurls/collections/warhammer-40k-models-4c7f6de97c14407bb884fcaea9bdc4a6",
+    "availability": "collection",
+    "notes": "含灵族守卫展示；下载未确认"
+  },
+  {
+    "id": "guard-collection",
+    "name": "卡迪亚星界军候选合集",
+    "family": "guard",
+    "url": "https://sketchfab.com/cboudreau/collections/lasgun-warhammer-40k-f4f61b175ae3435c9a82b822c33548d3",
+    "availability": "collection",
+    "notes": "含 Cadian 909th 展示；下载未确认"
+  },
+  {
+    "id": "tyranid-print",
+    "name": "泰伦虫族候选",
+    "family": "tyranid",
+    "url": "https://cults3d.com/en/3d-model/game/scary-looking-space-bugs",
+    "availability": "print-only",
+    "notes": "仅作形态参考；需重拓扑、贴图、骨骼与许可核查"
+  },
+  {
+    "id": "skitarii-print",
+    "name": "护教军游侠候选",
+    "family": "mechanicus",
+    "url": "https://cults3d.com/en/3d-model/game/xenerite-skitarii-rangers",
+    "availability": "print-only",
+    "notes": "仅作候选，不直接进入游戏"
+  }
+]

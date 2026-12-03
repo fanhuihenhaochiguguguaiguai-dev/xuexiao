@@ -1,0 +1,3 @@
+# Preserve vendored source bytes, including original line endings.
+40k/upstream/** -text
+40k/references/** -text

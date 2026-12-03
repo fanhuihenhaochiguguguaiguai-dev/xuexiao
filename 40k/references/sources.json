@@ -1,0 +1,349 @@
+[
+  {
+    "id": "astartes",
+    "repo": "letsgetfun/ai-procedural-cinema",
+    "mode": "fetch",
+    "roles": [
+      "character",
+      "cathedral",
+      "rig",
+      "animation"
+    ],
+    "license": "MIT code; Janovich mesh CC-BY-4.0; separate IP rights",
+    "model": "model/SM_tex270k.glb"
+  },
+  {
+    "id": "castle",
+    "repo": "Leonxlnx/castle-cinematic",
+    "mode": "fetch",
+    "roles": [
+      "castle-detail"
+    ],
+    "license": "MIT code; audio separate"
+  },
+  {
+    "id": "ruins",
+    "repo": "H9Lelouch/terrain40k",
+    "mode": "fetch",
+    "roles": [
+      "gothic-ruin-modules"
+    ],
+    "license": "MIT; tabletop-scale geometry"
+  },
+  {
+    "id": "architecture",
+    "repo": "alexderbin/sketch3d-blender-architecture",
+    "mode": "fetch",
+    "roles": [
+      "building-plans",
+      "gothic-structure"
+    ],
+    "license": "MIT"
+  },
+  {
+    "id": "interiors",
+    "repo": "dottyboy/BlenderLevelArchitect",
+    "mode": "fetch",
+    "roles": [
+      "walkable-interiors",
+      "collision",
+      "level-export"
+    ],
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "world",
+    "repo": "Beneking102/bene-proggen-maps",
+    "mode": "fetch",
+    "roles": [
+      "terrain",
+      "city-layout",
+      "dungeon"
+    ],
+    "license": "GPL-3.0-or-later"
+  },
+  {
+    "id": "armor",
+    "repo": "bdbotond/SM2_customiser",
+    "mode": "review",
+    "roles": [
+      "armor-composition"
+    ],
+    "license": "MIT code; game assets separate"
+  },
+  {
+    "id": "darktide",
+    "repo": "r2d2m/Darktide-40K-Unity-FullBody-FPS-Controller",
+    "mode": "review",
+    "roles": [
+      "chaos-character",
+      "ship-interior"
+    ],
+    "license": "third-party asset terms; verify individually"
+  },
+  {
+    "id": "generic-assets",
+    "repo": "holokat/game-assets",
+    "mode": "review",
+    "roles": [
+      "fallback-animation",
+      "generic-assets"
+    ],
+    "license": "MIT; verify asset notices"
+  },
+  {
+    "id": "person-builder",
+    "repo": "mofodb/3d-person-builder",
+    "mode": "review",
+    "roles": [
+      "fallback-character-generator"
+    ],
+    "license": "verify"
+  },
+  {
+    "id": "sketchfab",
+    "url": "https://sketchfab.com/tags/warhammer40k",
+    "mode": "manual",
+    "roles": [
+      "character-variants",
+      "buildings"
+    ],
+    "license": "individual model terms"
+  },
+  {
+    "id": "hive-city",
+    "url": "https://azamidris.artstation.com/projects/q9W4bL",
+    "mode": "reference",
+    "roles": [
+      "hive-city-style"
+    ],
+    "license": "source not found"
+  },
+  {
+    "id": "cassus-belli",
+    "url": "https://alecbasham.artstation.com/projects/9NeLxv",
+    "mode": "reference",
+    "roles": [
+      "ship-style"
+    ],
+    "license": "source not found"
+  },
+  {
+    "id": "hive-cathedral",
+    "url": "https://www.therookies.co/projects/73900",
+    "mode": "reference",
+    "roles": [
+      "cathedral-style"
+    ],
+    "license": "source not found"
+  },
+  {
+    "id": "marine-base",
+    "url": "https://sketchfab.com/3d-models/space-marine-base-armor-warhammer-40k-805d90986fbe469abb1b0717e940e897",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "astartes"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "marine-dnc44",
+    "url": "https://sketchfab.com/3d-models/space-marine-5a4d3bf6d21043d999626371e3cc88e8",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "astartes"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "marine-neil",
+    "url": "https://sketchfab.com/3d-models/space-marine-18c4db9aeabe4d9e98ae76c80c1c2581",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "astartes"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "commander",
+    "url": "https://sketchfab.com/3d-models/commander-0ae3097e0d1a4a12b433f0a426ad76ae",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "astartes"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "custodes",
+    "url": "https://sketchfab.com/3d-models/adeptus-custodes-0409c669282b44bfb492bb6e134331fa",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "custodes"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "saturnine",
+    "url": "https://sketchfab.com/3d-models/michaeldoggetts-saturnine-terminator-armor-10cdc9921c4a47c08d653b6fc5c37f88",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "terminator"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "ork-kaptin",
+    "url": "https://sketchfab.com/3d-models/freebooter-kaptin-2020af89d1784e3e960182555397031d",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "ork"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "tau-fire",
+    "url": "https://sketchfab.com/3d-models/fire-warrior-12a6e7055f0a4413a8a6563836e67d4f",
+    "mode": "manual",
+    "roles": [
+      "character-candidate",
+      "tau"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "download-listed"
+  },
+  {
+    "id": "sister-mck",
+    "url": "https://sketchfab.com/3d-models/sister-of-battle-5ce8020d9de54348b276c0c98ad1f901",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "sororitas"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "preview-only-unconfirmed"
+  },
+  {
+    "id": "sister-uragan",
+    "url": "https://sketchfab.com/3d-models/sister-of-battle-05a36ad2f53a4fcaa49177d7ac158dae",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "sororitas"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "preview-only-unconfirmed"
+  },
+  {
+    "id": "necron-jurt",
+    "url": "https://sketchfab.com/3d-models/necron-warrior-5701657b973d4bd9960e2c861caa1923",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "necron"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "preview-only-unconfirmed"
+  },
+  {
+    "id": "necron-obyron",
+    "url": "https://sketchfab.com/3d-models/vargard-obyron-necron-dadbd1c426554e6298e347b0a196fc4e",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "necron"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "preview-only-unconfirmed"
+  },
+  {
+    "id": "ork-mek",
+    "url": "https://sketchfab.com/3d-models/ork-mekboy-8d718671c40346c99ba74e0b65c41d04",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "ork"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "preview-only-unconfirmed"
+  },
+  {
+    "id": "sister-lacrima",
+    "url": "https://sketchfab.com/3d-models/sister-lacrima-d63b24507c494339a80e9a1beb9eb481",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "sororitas"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "external-download"
+  },
+  {
+    "id": "mechanicus-collection",
+    "url": "https://sketchfab.com/themiking/collections/40k-ea544c1b51a74c5b857e3c46b27bafe4",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "mechanicus"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "collection"
+  },
+  {
+    "id": "eldar-collection",
+    "url": "https://sketchfab.com/CountCurls/collections/warhammer-40k-models-4c7f6de97c14407bb884fcaea9bdc4a6",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "aeldari"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "collection"
+  },
+  {
+    "id": "guard-collection",
+    "url": "https://sketchfab.com/cboudreau/collections/lasgun-warhammer-40k-f4f61b175ae3435c9a82b822c33548d3",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "guard"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "collection"
+  },
+  {
+    "id": "tyranid-print",
+    "url": "https://cults3d.com/en/3d-model/game/scary-looking-space-bugs",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "tyranid"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "print-only"
+  },
+  {
+    "id": "skitarii-print",
+    "url": "https://cults3d.com/en/3d-model/game/xenerite-skitarii-rangers",
+    "mode": "reference",
+    "roles": [
+      "character-candidate",
+      "mechanicus"
+    ],
+    "license": "核查原作者、模型及纹理许可；页面状态不保证实际下载",
+    "availability": "print-only"
+  }
+]
