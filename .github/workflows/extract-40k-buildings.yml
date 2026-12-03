@@ -56,7 +56,13 @@ jobs:
                       result=subprocess.run(['git','show','HEAD:'+name],cwd=root,capture_output=True)
                       if result.returncode==0:
                           dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(result.stdout)
-                      else: missing.append([str(p.relative_to(out)),uri]);continue
+                      else:
+                          candidates=[n for n in subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD'],cwd=root,text=True).splitlines() if n.casefold()==name.casefold()]
+                          if len(candidates)==1:
+                              dest.parent.mkdir(parents=True,exist_ok=True)
+                              dest.write_bytes(subprocess.check_output(['git','show','HEAD:'+candidates[0]],cwd=root))
+                              print('Restored case-mismatched dependency:',candidates[0],name)
+                          else: missing.append([str(p.relative_to(out)),uri]);continue
                   deps.append(str(dest.relative_to(out)))
               models.append(dict(path=str(p.relative_to(out)),meshes=len(data.get('meshes',[])),textures=len(data.get('images',[])),dependencies=deps))
           files=[]
@@ -69,7 +75,8 @@ jobs:
           report=dict(source='https://github.com/Burned-Games/W40K-TLM',commit='d78a98b3c06891b161398a053e99c3fc1c6fabab',directories=directories,file_count=len(files),bytes=sum(f['size'] for f in files),gltf_models=len(models),glb_models=sum(f['path'].lower().endswith('.glb') for f in files),missing_dependencies=missing,lfs_pointers=pointers,models=models,files=files,notice='Upstream license retained; third-party asset and trademark rights need separate review.')
           (out/'EXTRACTION-MANIFEST.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           print(json.dumps({k:v for k,v in report.items() if k not in ('files','models')},ensure_ascii=False))
-          if not models or missing or pointers: raise RuntimeError('Incomplete original asset dependencies; see manifest')
+          if not models or pointers: raise RuntimeError('Incomplete original asset download; see manifest')
+          if missing: print('WARNING: Original source contains missing dependencies; archived unchanged. See manifest.')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
