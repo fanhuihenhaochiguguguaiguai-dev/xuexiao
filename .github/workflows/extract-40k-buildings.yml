@@ -1,0 +1,84 @@
+name: Extract original 40K building assets
+on:
+  push:
+    branches: ['assets/40k-buildings-extract']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acquire pinned upstream environment source
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_LFS_SKIP_SMUDGE=1
+          git clone --depth 1 --filter=blob:none --no-checkout --branch Gold https://github.com/Burned-Games/W40K-TLM.git "$RUNNER_TEMP/upstream"
+          cd "$RUNNER_TEMP/upstream"
+          expected=d78a98b3c06891b161398a053e99c3fc1c6fabab
+          if [ "$(git rev-parse HEAD)" != "$expected" ]; then
+            git fetch --depth 1 origin "$expected"
+            git checkout --detach FETCH_HEAD
+          fi
+          git sparse-checkout init --no-cone
+          git sparse-checkout set '/LICENSE' '/README.md' '/W40K-TLM/assetDressing/' '/W40K-TLM/models/mapa/' '/W40K-TLM/models/props/'
+          git checkout --detach "$expected"
+          git lfs pull --include="W40K-TLM/assetDressing/**,W40K-TLM/models/mapa/**,W40K-TLM/models/props/**" --exclude="" || true
+      - name: Preserve source bytes and audit model dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,pathlib,shutil,subprocess,json,hashlib,urllib.parse
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'upstream'
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'buildings'
+          out.mkdir()
+          directories=['W40K-TLM/assetDressing','W40K-TLM/models/mapa','W40K-TLM/models/props']
+          for d in directories:
+              if not (root/d).is_dir(): raise RuntimeError('Missing source directory: '+d)
+              shutil.copytree(root/d,out/d)
+          for name in ['LICENSE','README.md']:
+              if (root/name).is_file(): shutil.copy2(root/name,out/name)
+          models=[]; missing=[]; pointers=[]
+          for p in sorted(out.rglob('*.gltf')):
+              data=json.loads(p.read_text(encoding='utf-8-sig'))
+              deps=[]
+              for row in data.get('buffers',[])+data.get('images',[]):
+                  uri=row.get('uri','')
+                  if not uri or uri.startswith('data:'): continue
+                  relative=(p.parent/pathlib.Path(urllib.parse.unquote(uri.replace('\\','/')))).resolve()
+                  if not relative.is_relative_to(out.resolve()):
+                      missing.append([str(p.relative_to(out)),uri]);continue
+                  dest=relative
+                  if not dest.is_file():
+                      name=dest.relative_to(out).as_posix()
+                      result=subprocess.run(['git','show','HEAD:'+name],cwd=root,capture_output=True)
+                      if result.returncode==0:
+                          dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(result.stdout)
+                      else: missing.append([str(p.relative_to(out)),uri]);continue
+                  deps.append(str(dest.relative_to(out)))
+              models.append(dict(path=str(p.relative_to(out)),meshes=len(data.get('meshes',[])),textures=len(data.get('images',[])),dependencies=deps))
+          files=[]
+          for p in sorted(out.rglob('*')):
+              if not p.is_file():continue
+              with p.open('rb') as f:
+                  if f.read(100).startswith(b'version https://git-lfs.github.com/spec/v1'):
+                      pointers.append(str(p.relative_to(out)))
+              files.append(dict(path=str(p.relative_to(out)),size=p.stat().st_size,sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()))
+          report=dict(source='https://github.com/Burned-Games/W40K-TLM',commit='d78a98b3c06891b161398a053e99c3fc1c6fabab',directories=directories,file_count=len(files),bytes=sum(f['size'] for f in files),gltf_models=len(models),glb_models=sum(f['path'].lower().endswith('.glb') for f in files),missing_dependencies=missing,lfs_pointers=pointers,models=models,files=files,notice='Upstream license retained; third-party asset and trademark rights need separate review.')
+          (out/'EXTRACTION-MANIFEST.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k not in ('files','models')},ensure_ascii=False))
+          if not models or missing or pointers: raise RuntimeError('Incomplete original asset dependencies; see manifest')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 40k-building-audit
+          path: ${{ runner.temp }}/buildings/EXTRACTION-MANIFEST.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: The-Last-Marine-original-buildings
+          path: ${{ runner.temp }}/buildings/
+          compression-level: 0
+          retention-days: 7
