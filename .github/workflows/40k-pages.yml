@@ -1,0 +1,62 @@
+name: Deploy Ember Cathedral to GitHub Pages
+
+on:
+  push:
+    branches:
+      - projects/40k-playcanvas
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 40k/exhibition
+    steps:
+      - name: Check out game branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: 40k/exhibition/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Verify public entry point and licenses
+        run: |
+          test -s dist/index.html
+          test -s dist/engine/LICENSE
+          test -s dist/interface/LICENSE.txt
+          test -s dist/ui-font/LICENSE.txt
+          test -s dist/exhibits/space-marine-credits.md
+          test -s dist/exhibits/astartes-license.txt
+          test -s dist/exhibits/holokat-license.txt
+          test -s dist/exhibits/quaternius-credits.txt
+      - name: Upload only the compiled game
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: 40k/exhibition/dist/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
