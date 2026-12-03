@@ -23,6 +23,19 @@ const enter = get<HTMLButtonElement>('enter');
 const url = new URL(location.href);
 const touch = matchMedia('(pointer: coarse)').matches;
 
+function useCompatibleRenderer() {
+  if (url.searchParams.get('renderer') === 'webgl2') return;
+  status.textContent = 'WebGPU 设备不可用，正在切换至 WebGL 2';
+  url.searchParams.set('renderer', 'webgl2');
+  if (!url.searchParams.has('quality')) url.searchParams.set('quality', 'balanced');
+  location.replace(url.href);
+}
+
+function isWebGPUDriverError(message: string) {
+  return message.includes("on 'GPUDevice'") ||
+    message.includes("copyExternalImageToTexture' on 'GPUQueue'");
+}
+
 async function start() {
   const graphicsDevice = await createGraphicsDevice(canvas, {
     deviceTypes: url.searchParams.get('renderer') === 'webgl2' ? [DEVICETYPE_WEBGL2] : [DEVICETYPE_WEBGPU],
@@ -32,6 +45,15 @@ async function start() {
     alpha: false,
     powerPreference: 'high-performance'
   });
+
+  if (graphicsDevice.isWebGPU) {
+    graphicsDevice.once('devicerestorefailed', useCompatibleRenderer);
+    window.addEventListener('error', event => {
+      if (!isWebGPUDriverError(event.message)) return;
+      event.preventDefault();
+      useCompatibleRenderer();
+    });
+  }
 
   status.textContent = '正在加载物理系统与原始模型';
   await new Promise<void>((resolve, reject) => {
@@ -228,6 +250,7 @@ async function start() {
   });
 
   const exhibitEntities: Entity[] = [];
+  const exhibitBatch = app.batcher.addGroup('Original display models', false, 8).id;
   const exhibits = [
     { name: 'Janovich · 星际战士原模', file: 'space-marine.glb', x: 2.9, z: -26.5, height: 2.75 },
     { name: 'Holokat · 锁子甲', file: 'chain-chest.glb', x: -3.2, z: -25.5, height: 1.19 }
@@ -241,10 +264,13 @@ async function start() {
     app.root.addChild(entity);
     let bounds: BoundingBox | undefined;
     entity.forEach(node => {
-      for (const mesh of (node as Entity).render?.meshInstances ?? []) {
+      const render = (node as Entity).render;
+      if (!render) return;
+      for (const mesh of render.meshInstances ?? []) {
         if (bounds) bounds.add(mesh.aabb);
         else bounds = mesh.aabb.clone();
       }
+      render.batchGroupId = exhibitBatch;
     });
     if (!bounds) throw new Error('Exhibit mesh is empty');
     const ratio = displayedHeight / (2 * bounds.halfExtents.y);
@@ -375,21 +401,6 @@ async function start() {
     })
   });
 
-  if (graphicsDevice.isWebGPU) {
-    function useCompatibleRenderer() {
-      if (url.searchParams.get('renderer') === 'webgl2') return;
-      status.textContent = 'WebGPU 设备不可用，正在切换至 WebGL 2';
-      url.searchParams.set('renderer', 'webgl2');
-      location.replace(url.href);
-    }
-    graphicsDevice.once('devicerestorefailed', useCompatibleRenderer);
-    window.addEventListener('error', event => {
-      if (event.error instanceof RangeError && event.message.includes('GPUDevice')) {
-        event.preventDefault();
-        useCompatibleRenderer();
-      }
-    });
-  }
   app.once('frameend', () => {
     status.textContent = '沿石板路进入圣堂，或绕到建筑外侧探索。';
     enter.disabled = false;
@@ -399,6 +410,10 @@ async function start() {
 }
 
 start().catch(error => {
+  if (url.searchParams.get('renderer') !== 'webgl2' && error instanceof Error && isWebGPUDriverError(error.message)) {
+    useCompatibleRenderer();
+    return;
+  }
   console.error(error);
   status.textContent = '场景加载失败。请确认浏览器支持 WebGPU 或 WebGL 2，然后刷新重试。';
 });

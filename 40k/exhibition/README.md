@@ -32,6 +32,10 @@ npm run preview
 - `assets/cathedral.glb` 来自 Astartes 原始教堂脚本。保留五跨肋拱、玫瑰窗、彩窗及红毯，将 Blender 顶棚程序纹理烘焙进 GLB。石材程序节点以 glTF 材质导出，新增外庭使用 PBR 石材贴图。地面、墙体、门洞和展台使用 Ammo 静态碰撞体。
 - 原始模型和网页运行版分别保存。运行版源文件和官方辅助库的 SHA-256 记录在 `assets/SOURCES.json` 与 `public/engine/SOURCES.json`。直接发布 `dist/` 时，引擎、WASM、模型和纹理均随包提供。
 
+## 浏览器验证
+
+使用 Chromium 156 打开生产构建，走测了从外庭穿过大门进入中殿、切换角色、跳跃落地、侧墙碰撞及返回外庭。测试记录了角色坐标、骨骼姿态和渲染数据。云端使用 SwiftShader 软件渲染，流畅档走测约 1–3 FPS。该环境的 WebGPU 在最小画布测试中也出现驱动错误，应用已验证可自动切换到 WebGL 2。硬件加速下的帧率仍需实机测量。
+
 ## 重新导出
 
 使用 Blender 4.3.2 执行 `blender -b --disable-autoexec --factory-startup -t 2 --python-exit-code 1 --python tools/export-world.py` 可重新导出圣堂与可操控星际战士。脚本从 `../upstream/astartes` 读取源文件，输出到 `assets/`。
