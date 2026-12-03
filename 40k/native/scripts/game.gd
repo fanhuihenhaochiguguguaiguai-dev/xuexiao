@@ -1,6 +1,7 @@
 extends Node3D
 
 const Player = preload("res://scripts/player.gd")
+const LobbyMotion = preload("res://scripts/lobby_motion.gd")
 var player: CharacterBody3D
 var ui: Control
 var panel: Control
@@ -29,6 +30,21 @@ var prop_index := -1
 var exhibit: Node3D
 var exhibit_title: Label
 var sound: AudioStreamPlayer
+var lobby_motion: Node
+var menu_paper: TextureRect
+var menu_title: TextureRect
+var menu_selection: TextureRect
+var menu_buttons: Array[Button] = []
+var menu_index := 0
+var menu_busy := false
+var menu_exiting := false
+var pending_menu_slot := -1
+var menu_deselection: TextureRect
+var travel_request := 0
+var notification: Control
+var notification_label: Label
+var notification_time := 0.0
+var current_zone := ""
 
 func _ready() -> void:
 	font = load("res://assets/Chinese.otf")
@@ -46,6 +62,7 @@ func _ready() -> void:
 	for entry: Dictionary in world:
 		entry["instance"] = null
 		sections.append(entry)
+	create_waypoints()
 	props = JSON.parse_string(FileAccess.get_file_as_string("res://assets/props.json"))
 	create_colonnade()
 	music = AudioStreamPlayer.new()
@@ -56,9 +73,16 @@ func _ready() -> void:
 	add_child(sound)
 	music.volume_db = linear_to_db(float(config.get_value("audio", "volume", 0.5)))
 	create_ui()
+	lobby_motion = LobbyMotion.new()
+	add_child(lobby_motion)
+	lobby_motion.track_finished.connect(func(target):
+		if is_instance_valid(menu_deselection) and target == menu_deselection:
+			menu_deselection.visible = false)
 	show_page("menu")
 	if "--smoke" in OS.get_cmdline_user_args():
 		call_deferred("smoke")
+	elif "--palace-view" in OS.get_cmdline_user_args():
+		call_deferred("palace_view")
 
 func create_environment() -> void:
 	var world := WorldEnvironment.new()
@@ -89,9 +113,9 @@ func create_environment() -> void:
 func create_ground() -> void:
 	var ground := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(1500, 600)
+	plane.size = Vector2(1900, 600)
 	ground.mesh = plane
-	ground.position = Vector3(510, -0.03, 0)
+	ground.position = Vector3(680, -0.03, 0)
 	var material := StandardMaterial3D.new()
 	material.albedo_texture = load("res://assets/environment/paving-diff.jpg")
 	material.normal_enabled = true
@@ -102,6 +126,20 @@ func create_ground() -> void:
 	ground.material_override = material
 	add_child(ground)
 	ground.create_trimesh_collision()
+
+func create_waypoints() -> void:
+	var stops: Array[Dictionary] = [{"name": "圣堂", "x": 0}]
+	stops.append_array(sections)
+	for entry in stops:
+		var sign := Label3D.new()
+		sign.text = str(entry.name) + "\n沿道路探索 · 区域按钮快速抵达"
+		sign.font = font
+		sign.font_size = 44
+		sign.pixel_size = 0.015
+		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sign.position = Vector3(float(entry.x) - 24, 4, 24)
+		sign.no_depth_test = false
+		add_child(sign)
 
 func add_collisions(root: Node) -> void:
 	for child in root.find_children("*", "MeshInstance3D", true, false):
@@ -163,8 +201,15 @@ func create_ui() -> void:
 	art_button(hud, "跳跃", Rect2(1090, 560, 170, 90), func(): player.jump_requested = true)
 	art_button(hud, "前往下一区域", Rect2(1020, 115, 240, 65), travel)
 	art_button(hud, "查看原模展品", Rect2(1020, 195, 240, 65), next_exhibit)
+	art_button(hud, "演示下一动作", Rect2(1020, 275, 240, 65), preview_motion)
 	exhibit_title = text(hud, "", Rect2(340, 585, 600, 58), 24)
 	zone_label = text(hud, "外庭", Rect2(470, 16, 340, 64), 30)
+	notification = Control.new()
+	notification.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(notification)
+	picture(notification, "New_HUD/NotificationNewZone.png", Rect2(410, 90, 460, 120))
+	notification_label = text(notification, "", Rect2(430, 110, 420, 80), 30)
+	notification.visible = false
 	var jump_tip := text(hud, "左侧移动 · 右侧转向 · 轻触状态栏切换人物", Rect2(330, 666, 620, 40), 19)
 	jump_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(resize_ui)
@@ -225,8 +270,13 @@ func localized_paper(file: String, bands: Array[Vector2i]) -> Texture2D:
 	return ImageTexture.create_from_image(image)
 
 func show_page(next: String) -> void:
+	lobby_motion.cancel()
+	menu_busy = false
+	menu_exiting = false
+	pending_menu_slot = -1
+	menu_buttons.clear()
 	page = next
-	player.enabled = page == "game"
+	player.enabled = page == "game" and pending_destination < 0
 	player.move_touch = Vector2.ZERO
 	player.velocity = Vector3.ZERO
 	left_id = -1
@@ -238,13 +288,18 @@ func show_page(next: String) -> void:
 		child.queue_free()
 	panel.visible = page != "game"
 	if page == "game":
+		refresh_avatar_label()
+		notification_time = 2.0
 		set_music("ExploringMusic")
 		return
 	set_music("mainMenu_music")
 	if page == "menu":
-		var parchment := picture(panel, "cells/Base.png", Rect2(136, 0, 386, 720))
-		parchment.texture = localized_paper("cells/Base.png", [Vector2i(355, 413), Vector2i(438, 516), Vector2i(538, 618), Vector2i(638, 717), Vector2i(738, 816), Vector2i(837, 915), Vector2i(934, 1080)])
-		picture(panel, "cells/Logo.png", Rect2(-65, -44, 769, 339))
+		menu_paper = picture(panel, "cells/Base.png", Rect2(136, 0, 386, 720))
+		menu_title = picture(panel, "cells/Logo.png", Rect2(-65, -44, 769, 339))
+		menu_selection = picture(panel, "Default/Boton_seleccionado2.png", Rect2(134, 187, 386, 245))
+		menu_deselection = picture(panel, "Default/Boton_seleccionado2.png", Rect2(134, 187, 386, 245))
+		menu_selection.visible = false
+		menu_deselection.visible = false
 		var menu_items := ["新游戏", "继续探索", "设置", "制作与署名", "退出"]
 		for i in menu_items.size():
 			var slot := i
@@ -256,7 +311,14 @@ func show_page(next: String) -> void:
 			button.add_theme_color_override("font_color", Color(0.45, 0.08, 0.03))
 			button.pressed.connect(func(): menu_action(slot))
 			button.disabled = i == 1 and not config.has_section_key("save", "position")
+			button.visible = false
+			button.mouse_entered.connect(func(): focus_menu(slot))
+			button.focus_entered.connect(func(): focus_menu(slot))
 			panel.add_child(button)
+			menu_buttons.append(button)
+		menu_busy = true
+		lobby_motion.play(menu_paper, "parchment_enter")
+		lobby_motion.play(menu_title, "upstream_title_enter_reference")
 	elif page == "pause":
 		var paper := picture(panel, "Pause/Pause_Scene.png", Rect2(-4, -7, 315, 733))
 		paper.texture = localized_paper("Pause/Pause_Scene.png", [Vector2i(466, 530), Vector2i(573, 638), Vector2i(679, 744), Vector2i(787, 851)])
@@ -285,11 +347,38 @@ func show_page(next: String) -> void:
 		text(panel, "左摇杆移动，推满疾跑\n右侧拖动转向，双击或点击跳跃\n电脑使用方向键 W A S D、空格和鼠标拖动\n轻触左上角状态栏切换人物\n建筑内外自由通行，路标可前往其他区域", Rect2(210, 190, 860, 310), 26)
 		art_button(panel, "返回", Rect2(490, 535, 300, 65), func(): show_page("pause"))
 	elif page == "credits":
-		text(panel, "原版界面和世界素材：Burned Games\n人物与圣堂：Janovich / Astartes\n人类战士：Holokat · 动作：Quaternius\n环境材质：Poly Haven\n完整许可保存在 APK 的 assets/licenses 中", Rect2(190, 150, 900, 360), 28)
+		text(panel, "原版界面和世界素材：燃烧游戏工作室\n人物与圣堂：雅诺维奇 / 阿斯塔特\n人类战士：霍洛卡特 · 动作：夸特尼厄斯\n环境材质：开放素材库\n完整素材署名与许可随安装包保留", Rect2(190, 150, 900, 360), 28)
 		art_button(panel, "返回", Rect2(490, 530, 300, 65), func(): show_page("menu"))
 
 func menu_action(slot: int) -> void:
+	if menu_busy:
+		return
 	sound.play()
+	if slot != 2:
+		menu_busy = true
+		menu_exiting = true
+		pending_menu_slot = slot
+		for button in menu_buttons:
+			button.visible = false
+		menu_selection.visible = false
+		lobby_motion.play(menu_paper, "parchment_exit", 0)
+		lobby_motion.play(menu_title, "upstream_title_exit_reference", 0)
+	else:
+		apply_menu_action(slot)
+
+func focus_menu(index: int) -> void:
+	if page != "menu" or menu_busy or menu_buttons[index].disabled:
+		return
+	if index != menu_index and menu_selection.visible:
+		menu_deselection.position = menu_selection.position
+		menu_deselection.visible = true
+		lobby_motion.play(menu_deselection, "button_deselect", 0)
+	menu_index = index
+	menu_selection.position.y = menu_buttons[index].position.y - 92
+	menu_selection.visible = true
+	lobby_motion.play(menu_selection, "button_select", 0)
+
+func apply_menu_action(slot: int) -> void:
 	match slot:
 		0:
 			player.position = Vector3(0, 1, 16)
@@ -322,7 +411,16 @@ func toggle_shadows() -> void:
 
 func switch_avatar() -> void:
 	player.select(player.avatar_index + 1)
+	refresh_avatar_label()
+
+func refresh_avatar_label() -> void:
 	avatar_button.text = "星际战士" if player.avatar_index == 0 else "人类战士"
+
+func preview_motion() -> void:
+	player.select(1)
+	refresh_avatar_label()
+	player.preview_next()
+	exhibit_title.text = "动作演示 %d / %d" % [player.preview_index + 1, player.preview_names.size()]
 
 func next_exhibit() -> void:
 	if props.is_empty():
@@ -349,8 +447,24 @@ func set_music(track: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if page == "menu":
+			if event.keycode == KEY_ENTER and not menu_busy:
+				menu_action(menu_index)
+			elif event.keycode in [KEY_UP, KEY_DOWN] and not menu_busy:
+				var step := -1 if event.keycode == KEY_UP else 1
+				var target := (menu_index + step + menu_buttons.size()) % menu_buttons.size()
+				if menu_buttons[target].disabled:
+					target = (target + step + menu_buttons.size()) % menu_buttons.size()
+				menu_buttons[target].grab_focus()
+			return
 		if event.keycode == KEY_ESCAPE:
-			show_page("pause" if page == "game" else "game")
+			match page:
+				"game": show_page("pause")
+				"pause": show_page("game")
+				"settings": show_page(paused_from)
+				"controls": show_page("pause")
+				"credits": show_page("menu")
+			return
 		if event.keycode == KEY_E and page == "game":
 			travel()
 	if page != "game":
@@ -392,6 +506,14 @@ func draw_stick() -> void:
 		stick.draw_circle(stick_position, 27, Color(0.9, 0.8, 0.6, 0.8))
 
 func _process(delta: float) -> void:
+	if page == "menu" and menu_busy and not lobby_motion.active(menu_paper) and not lobby_motion.active(menu_title):
+		if menu_exiting:
+			apply_menu_action(pending_menu_slot)
+		else:
+			menu_busy = false
+			for button in menu_buttons:
+				button.visible = true
+			focus_menu(0)
 	if not is_instance_valid(player):
 		return
 	for entry in sections:
@@ -415,10 +537,18 @@ func _process(delta: float) -> void:
 		elif status == ResourceLoader.THREAD_LOAD_FAILED:
 			push_error("World asset failed: " + loading_path)
 			loading_path = ""
-	zone_label.text = "外庭 · 靠近路标前往巢都"
+	var zone := "圣堂外庭"
 	for entry in sections:
 		if absf(player.position.x - float(entry.x)) < 180:
-			zone_label.text = entry.name
+			zone = entry.name
+	if current_zone != zone:
+		current_zone = zone
+		zone_label.text = zone
+		notification_label.text = zone
+		notification_time = 2.0
+	notification_time = maxf(0, notification_time - delta)
+	notification.visible = notification_time > 0 and page == "game"
+	notification.modulate.a = minf(1, notification_time * 3)
 	elapsed += delta
 	if elapsed > 10 and page == "game":
 		save_progress()
@@ -440,7 +570,10 @@ func mount_section(entry: Dictionary, scene: PackedScene) -> void:
 		finish_travel(entry)
 
 func finish_travel(entry: Dictionary) -> void:
+	var request := travel_request
 	await get_tree().physics_frame
+	if request != travel_request:
+		return
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(float(entry.x), 180, 0), Vector3(float(entry.x), -15, 0))
 	ray.exclude = [player.get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
@@ -450,9 +583,12 @@ func finish_travel(entry: Dictionary) -> void:
 	pending_destination = -1
 
 func travel() -> void:
+	travel_request += 1
 	selector = (selector + 1) % (sections.size() + 1)
 	if selector == 0:
+		pending_destination = -1
 		player.position = Vector3(0, 2, 16)
+		player.enabled = page == "game"
 	else:
 		pending_destination = selector - 1
 		var entry := sections[pending_destination]
@@ -466,13 +602,35 @@ func save_progress() -> void:
 	config.set_value("save", "avatar", player.avatar_index)
 	config.save("user://settings.cfg")
 
+func palace_view() -> void:
+	show_page("game")
+	selector = sections.size() - 1
+	travel()
+	while pending_destination >= 0:
+		await get_tree().process_frame
+	player.position += Vector3(0, 0, 9)
+	player.yaw = -0.45
+	player.pitch = -0.12
+
 func smoke() -> void:
+	assert(menu_busy)
+	while menu_busy:
+		await get_tree().process_frame
+	assert(menu_buttons[0].visible)
+	menu_action(0)
+	assert(menu_exiting)
+	while page != "game":
+		await get_tree().process_frame
+	print("LOBBY_MOTION_OK enter/select/exit")
 	show_page("game")
 	player.select(1)
 	player.move_touch = Vector2(0, -1)
 	await get_tree().create_timer(1).timeout
 	assert(player.position.z < 16)
 	assert(player.animators[1].get_animation_list().size() >= 4)
+	for name in player.preview_names:
+		assert(player.animators[1].has_animation("locomotion/" + name))
+	print("MOTION_LIBRARY_OK count=", player.preview_names.size())
 	player.jump_requested = true
 	var start_y: float = player.position.y
 	await get_tree().create_timer(0.15).timeout

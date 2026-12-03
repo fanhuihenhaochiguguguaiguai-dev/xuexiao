@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/Leonxlnx/castle-cinematic",
+  "commit": "8635c0ebb937d424cd6ab2a7f0cdd171bcef457e",
+  "generator": "scene/gothic.py and scene/common.py",
+  "adaptation": "Walkable courtyard assembled from archived facade, tower and balustrade generators",
+  "materials": "4096px albedo, tangent normal, roughness and emission tiles baked from archived procedural shaders",
+  "adapter": "40k/native/tools/export-palace.py",
+  "license": "MIT; source notice retained in runtime assets/licenses/CASTLE.txt"
+}

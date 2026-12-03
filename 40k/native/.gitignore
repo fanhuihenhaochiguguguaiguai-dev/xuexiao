@@ -3,3 +3,4 @@ assets/
 build/
 acquisition/
 *.keystore
+art/**/*.import

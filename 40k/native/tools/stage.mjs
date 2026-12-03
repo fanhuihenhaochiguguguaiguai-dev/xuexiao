@@ -11,6 +11,8 @@ const require = createRequire(path.join(root, 'exhibition/package.json'));
 const { PNG } = require('pngjs');
 const output = path.join(project, 'assets');
 await mkdir(output, { recursive: true });
+await mkdir(path.join(project, 'acquisition'), { recursive: true });
+await writeFile(path.join(project, 'acquisition/.gdignore'), '');
 const manifest = [];
 async function copy(source, relative) {
   const bytes = await readFile(source);
@@ -63,12 +65,68 @@ for (const [name, file, x, y, w, h] of [
   PNG.bitblt(image, frame, x, y, w, h, 0, 0);
   await writeFile(path.join(output, 'ui/cells', name + '.png'), PNG.sync.write(frame));
 }
+// Preserve source texel resolution while keeping every GPU page below 4096px.
+const animationSource = JSON.parse(await readFile(path.join(root, 'pipeline-sources/40k_lobby_source_pipeline_v2/animations.json'), 'utf8'));
+const atlasPages = new Map();
+const lobbyClips = {};
+const bands = [[350, 416], [435, 518], [535, 620], [635, 720], [735, 819], [834, 918], [920, 1080]];
+function localizeParchment(frame) {
+  for (const [top, bottom] of bands) {
+    for (let y = top; y < Math.min(bottom, frame.height); y++) {
+      for (let x = 65; x < frame.width - 45; x++) {
+        const i = (y * frame.width + x) * 4;
+        const sample = ((top - 3) * frame.width + x) * 4;
+        const last = ((Math.min(bottom + 2, frame.height - 1)) * frame.width + x) * 4;
+        if (frame.data[i + 3] < 230 || frame.data[sample + 3] < 230) continue;
+        const alpha = Math.min(1, Math.max(0, (frame.data[sample + 1] - frame.data[i + 1] - 5) / 15));
+        const feather = Math.max(0, Math.min(1, (x - 65) / 12, (frame.width - 46 - x) / 12, (y - top) / 3, (bottom - 1 - y) / 3));
+        const blend = (y - top) / (bottom - top);
+        const end = frame.data[last + 3] < 230 || frame.data[last + 1] < frame.data[sample + 1] - 28 ? sample : last;
+        for (let c = 0; c < 3; c++) {
+          const paper = frame.data[sample + c] * (1 - blend) + frame.data[end + c] * blend;
+          frame.data[i + c] += (paper - frame.data[i + c]) * Math.max(alpha, feather);
+        }
+      }
+    }
+  }
+}
+await mkdir(path.join(output, 'ui/animation'), { recursive: true });
+for (const clip of animationSource.animations) {
+  const [width, height] = clip.frame;
+  let pages = atlasPages.get(clip.texture);
+  const columns = Math.floor(4096 / width);
+  const rows = Math.floor(4096 / height);
+  const capacity = columns * rows;
+  if (!pages) {
+    const sheet = PNG.sync.read(await readFile(path.join(root, 'ui-upstream/W40K-TLM', clip.texture)));
+    const count = clip.grid[0] * clip.grid[1];
+    pages = [];
+    for (let start = 0; start < count; start += capacity) {
+      const page = new PNG({ width: columns * width, height: Math.min(rows, Math.ceil((count - start) / columns)) * height });
+      for (let i = start; i < Math.min(start + capacity, count); i++) {
+        const frame = new PNG({ width, height });
+        PNG.bitblt(sheet, frame, (i % clip.grid[0]) * width, Math.floor(i / clip.grid[0]) * height, width, height, 0, 0);
+        if (clip.name.startsWith('parchment')) localizeParchment(frame);
+        const cell = i - start;
+        PNG.bitblt(frame, page, 0, 0, width, height, (cell % columns) * width, Math.floor(cell / columns) * height);
+      }
+      const file = 'ui/animation/' + path.basename(clip.texture, '.png') + '-' + start + '.png';
+      await writeFile(path.join(output, file), PNG.sync.write(page));
+      pages.push('res://assets/' + file);
+    }
+    atlasPages.set(clip.texture, pages);
+  }
+  lobbyClips[clip.name] = { frame: clip.frame, indices: clip.indices, fps: clip.fps,
+    delay: clip.delay_seconds ?? 0, columns, capacity, pages };
+}
+await writeFile(path.join(output, 'lobby-animation.json'), JSON.stringify(lobbyClips));
 const chineseFont = execFileSync('curl', ['-fsSL', '--retry', '2', 'https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf'], { maxBuffer: 40 * 1024 * 1024 });
 await writeFile(path.join(output, 'Chinese.otf'), chineseFont);
 await copy(path.join(root, 'exhibition/public/ui-font/LICENSE.txt'), 'licenses/FONT.txt');
 await copy(path.join(root, 'ui-upstream/LICENSE'), 'licenses/BURNED-GAMES.txt');
 await copy(path.join(root, 'upstream/astartes/docs/THIRD-PARTY.md'), 'licenses/ASTARTES.md');
 await copy(path.join(root, 'upstream/astartes/LICENSE'), 'licenses/ASTARTES-LICENSE.txt');
+await copy(path.join(root, 'upstream/castle/LICENSE'), 'licenses/CASTLE.txt');
 await copy(path.join(root, 'upstream/generic-assets/licenses/UAL1-License.txt'), 'licenses/UAL1.txt');
 await copy(path.join(root, 'upstream/generic-assets/LICENSE'), 'licenses/HOLOKAT.txt');
 
@@ -92,10 +150,19 @@ for (const file of [...levels.map(([, file]) => file), ...props]) {
     await copy(path.join(upstream, dep), 'world/' + dep);
   }
 }
-await writeFile(path.join(output, 'props.json'), JSON.stringify(props.map(file => ({
+const exhibitEntries = props.map(file => ({
   name: path.basename(file, '.gltf'), path: 'res://assets/world/' + file
-}))));
-await writeFile(path.join(output, 'world.json'), JSON.stringify(levels.map(([name, file], index) => ({ name, path: 'res://assets/world/' + file, x: (index + 1) * 340 }))));
+}));
+const armorRoot = path.join(root, 'upstream/generic-assets/site/collections/armor/models');
+for (const name of (await readdir(armorRoot)).filter(file => file.endsWith('.glb')).sort()) {
+  await copy(path.join(armorRoot, name), 'armor/' + name);
+  exhibitEntries.push({ name: path.basename(name, '.glb'), path: 'res://assets/armor/' + name });
+}
+await writeFile(path.join(output, 'props.json'), JSON.stringify(exhibitEntries));
+const worldEntries = levels.map(([name, file], index) => ({ name, path: 'res://assets/world/' + file, x: (index + 1) * 340 }));
+await readFile(path.join(project, 'art/palace/palace.gltf'));
+worldEntries.push({ name: '宫殿', path: 'res://art/palace/palace.gltf', x: 1360 });
+await writeFile(path.join(output, 'world.json'), JSON.stringify(worldEntries));
 // Include generated music, sprite cells and the font in the final audit too.
 const allFiles = await readdir(output, { recursive: true, withFileTypes: true });
 const inventory = [];

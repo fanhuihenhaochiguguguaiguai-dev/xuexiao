@@ -11,6 +11,9 @@ var animators: Array[AnimationPlayer] = []
 var pivot: Node3D
 var spring: SpringArm3D
 var camera: Camera3D
+var preview_names: Array[String] = []
+var preview_index := -1
+var preview_remaining := 0.0
 
 func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
@@ -58,11 +61,9 @@ func retarget_warrior() -> void:
 	var library := AnimationLibrary.new()
 	var wanted := {"Idle_Loop": "Idle", "Walk_Loop": "Walk", "Jog_Fwd_Loop": "Run", "Jump_Start": "Jump"}
 	for clip: Dictionary in clips:
-		if not wanted.has(clip.name):
-			continue
 		var animation := Animation.new()
 		animation.length = clip.duration
-		animation.loop_mode = Animation.LOOP_NONE if clip.name == "Jump_Start" else Animation.LOOP_LINEAR
+		animation.loop_mode = Animation.LOOP_LINEAR if str(clip.name).ends_with("_Loop") else Animation.LOOP_NONE
 		for track: Dictionary in clip.tracks:
 			var parts := str(track.name).split(".")
 			if parts.size() != 2 or parts[1] != "quaternion" or skeleton.find_bone(parts[0]) == -1:
@@ -73,10 +74,20 @@ func retarget_warrior() -> void:
 				var offset: int = key * 4
 				var values: Array = track.values
 				animation.rotation_track_insert_key(index, track.times[key], Quaternion(values[offset], values[offset + 1], values[offset + 2], values[offset + 3]))
-		library.add_animation(wanted[clip.name], animation)
+		var state_name: String = wanted.get(clip.name, clip.name)
+		library.add_animation(state_name, animation)
+		preview_names.append(state_name)
 	animators[1].add_animation_library("locomotion", library)
 
+func preview_next() -> String:
+	preview_index = (preview_index + 1) % preview_names.size()
+	var clip := "locomotion/" + preview_names[preview_index]
+	preview_remaining = animators[1].get_animation(clip).length
+	animators[1].play(clip, 0.15)
+	return clip
+
 func select(index: int) -> void:
+	preview_remaining = 0
 	avatar_index = index % avatars.size()
 	for i in avatars.size():
 		avatars[i].visible = i == avatar_index
@@ -105,6 +116,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 7.2
 	jump_requested = false
 	move_and_slide()
+	if preview_remaining > 0:
+		preview_remaining = maxf(0, preview_remaining - delta)
+		if preview_remaining > 0:
+			return
 	if direction.length_squared() > 0.001:
 		avatars[avatar_index].rotation.y = lerp_angle(avatars[avatar_index].rotation.y, atan2(direction.x, direction.z), 12 * delta)
 	var state := "Idle"
