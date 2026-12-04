@@ -78,7 +78,7 @@
     "version_code": 5,
     "arm64": true,
     "bytes": 283089845,
-    "sha256": "3656ef6d53dd28e66d80219f5ec9e06f238b08b88aeb8459fa5938c727481748",
+    "sha256": "10fa65a7eb01523feb1f8394ad162f351bb2b41d7b6ec2051300d1f97a153280",
     "baseline_bytes": 315053070,
     "reduction_percent": 10.145346306258817,
     "archive_entries": 879,

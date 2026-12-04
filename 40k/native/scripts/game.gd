@@ -226,11 +226,14 @@ func create_ui() -> void:
 	art_button(hud, "人物与动作", Rect2(1020, 275, 240, 65), func(): show_page("characters"), "New_HUD/NotificationNewZone.png")
 	art_button(hud, "近战", Rect2(1020, 355, 240, 65), func(): combat.melee(), "New_HUD/NotificationNewZone.png")
 	picture(hud, "New_HUD/Buttons/New/Button_RT_Round.png", Rect2(1050, 445, 100, 85))
-	var fire := source_hit_area(hud, "射击", Rect2(1020, 435, 140, 105), func(): pass)
+	var fire := source_hit_area(hud, "", Rect2(1020, 435, 140, 105), func(): pass)
+	fire.tooltip_text = "射击"
+	text(hud, "射击", Rect2(1020, 525, 140, 32), 20)
 	fire.button_down.connect(func(): combat.held = true)
 	fire.button_up.connect(func(): combat.held = false)
 	picture(hud, "New_HUD/Buttons/New/Button_X_Reload.png", Rect2(1175, 450, 70, 75))
-	source_hit_area(hud, "换弹", Rect2(1165, 435, 95, 105), combat.reload)
+	source_hit_area(hud, "", Rect2(1165, 435, 95, 105), combat.reload).tooltip_text = "换弹"
+	text(hud, "换弹", Rect2(1165, 525, 95, 32), 20)
 	exhibit_title = text(hud, "", Rect2(340, 585, 600, 58), 24)
 	zone_label = text(hud, "外庭", Rect2(470, 132, 340, 55), 24)
 	notification = Control.new()
