@@ -7,6 +7,13 @@ import { execFileSync } from 'node:child_process';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const root = path.resolve(project, '..');
+const sourceManifest = JSON.parse(await readFile(path.join(root, 'ui-upstream/SOURCE-MANIFEST.json'), 'utf8'));
+for (const entry of sourceManifest.files) {
+  const bytes = await readFile(path.join(root, 'ui-upstream', entry.path));
+  if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+    throw new Error('Original UI file changed: ' + entry.path);
+  }
+}
 const require = createRequire(path.join(root, 'exhibition/package.json'));
 const { PNG } = require('pngjs');
 const output = path.join(project, 'assets');
@@ -48,7 +55,8 @@ const uiRoot = path.join(root, 'ui-upstream/W40K-TLM/ui');
 const uiFiles = ['Default/spritesheet_purityseal.png', 'Default/spritesheet_Title_in_out.png',
   'Default/Boton_seleccionado2.png', 'Default/spritesheet_ButtonSelectedInOut2.png', 'Pause/Pause_Scene.png',
   'Pause/Controls(1).png', 'Settings default/Screen_Settings (1).png', 'Settings default/Return_Icon.png',
-  'Settings default/Thumb_Settings.png', 'Settings default/Fullscreen_False.png', 'Settings default/Fullscreen_True.png',
+  'Settings default/Thumb_Settings.png', 'Settings default/Thumb_Selected_Settings.png', 'Settings default/transparente.png',
+  'Settings default/Fullscreen_False.png', 'Settings default/Fullscreen_True.png',
   'Loading/loadingScreen.png', 'Loading/spritesheetloadingpuntos.png', 'New_HUD/Barra.png',
   'New_HUD/Weapon_Box.png', 'New_HUD/NotificationNewZone.png', 'New_HUD/Dialog.png'];
 for (const name of uiFiles) {
@@ -69,27 +77,7 @@ for (const [name, file, x, y, w, h] of [
 const animationSource = JSON.parse(await readFile(path.join(root, 'pipeline-sources/40k_lobby_source_pipeline_v2/animations.json'), 'utf8'));
 const atlasPages = new Map();
 const lobbyClips = {};
-const bands = [[350, 416], [435, 518], [535, 620], [635, 720], [735, 819], [834, 918], [920, 1080]];
-function localizeParchment(frame) {
-  for (const [top, bottom] of bands) {
-    for (let y = top; y < Math.min(bottom, frame.height); y++) {
-      for (let x = 65; x < frame.width - 45; x++) {
-        const i = (y * frame.width + x) * 4;
-        const sample = ((top - 3) * frame.width + x) * 4;
-        const last = ((Math.min(bottom + 2, frame.height - 1)) * frame.width + x) * 4;
-        if (frame.data[i + 3] < 230 || frame.data[sample + 3] < 230) continue;
-        const alpha = Math.min(1, Math.max(0, (frame.data[sample + 1] - frame.data[i + 1] - 5) / 15));
-        const feather = Math.max(0, Math.min(1, (x - 65) / 12, (frame.width - 46 - x) / 12, (y - top) / 3, (bottom - 1 - y) / 3));
-        const blend = (y - top) / (bottom - top);
-        const end = frame.data[last + 3] < 230 || frame.data[last + 1] < frame.data[sample + 1] - 28 ? sample : last;
-        for (let c = 0; c < 3; c++) {
-          const paper = frame.data[sample + c] * (1 - blend) + frame.data[end + c] * blend;
-          frame.data[i + c] += (paper - frame.data[i + c]) * Math.max(alpha, feather);
-        }
-      }
-    }
-  }
-}
+const frameAudit = [];
 await mkdir(path.join(output, 'ui/animation'), { recursive: true });
 for (const clip of animationSource.animations) {
   const [width, height] = clip.frame;
@@ -106,9 +94,10 @@ for (const clip of animationSource.animations) {
       for (let i = start; i < Math.min(start + capacity, count); i++) {
         const frame = new PNG({ width, height });
         PNG.bitblt(sheet, frame, (i % clip.grid[0]) * width, Math.floor(i / clip.grid[0]) * height, width, height, 0, 0);
-        if (clip.name.startsWith('parchment')) localizeParchment(frame);
         const cell = i - start;
         PNG.bitblt(frame, page, 0, 0, width, height, (cell % columns) * width, Math.floor(cell / columns) * height);
+        frameAudit.push({ source: clip.texture, frame: i,
+          sha256: createHash('sha256').update(frame.data).digest('hex') });
       }
       const file = 'ui/animation/' + path.basename(clip.texture, '.png') + '-' + start + '.png';
       await writeFile(path.join(output, file), PNG.sync.write(page));
@@ -120,6 +109,7 @@ for (const clip of animationSource.animations) {
     delay: clip.delay_seconds ?? 0, columns, capacity, pages };
 }
 await writeFile(path.join(output, 'lobby-animation.json'), JSON.stringify(lobbyClips));
+await writeFile(path.join(output, 'UI-FRAME-AUDIT.json'), JSON.stringify(frameAudit, null, 2));
 const chineseFont = execFileSync('curl', ['-fsSL', '--retry', '2', 'https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf'], { maxBuffer: 40 * 1024 * 1024 });
 await writeFile(path.join(output, 'Chinese.otf'), chineseFont);
 await copy(path.join(root, 'exhibition/public/ui-font/LICENSE.txt'), 'licenses/FONT.txt');
@@ -160,8 +150,6 @@ for (const name of (await readdir(armorRoot)).filter(file => file.endsWith('.glb
 }
 await writeFile(path.join(output, 'props.json'), JSON.stringify(exhibitEntries));
 const worldEntries = levels.map(([name, file], index) => ({ name, path: 'res://assets/world/' + file, x: (index + 1) * 340 }));
-await readFile(path.join(project, 'art/palace/palace.gltf'));
-worldEntries.push({ name: '宫殿', path: 'res://art/palace/palace.gltf', x: 1360 });
 await writeFile(path.join(output, 'world.json'), JSON.stringify(worldEntries));
 // Include generated music, sprite cells and the font in the final audit too.
 const allFiles = await readdir(output, { recursive: true, withFileTypes: true });

@@ -69,9 +69,9 @@ func _ready() -> void:
 	add_child(music)
 	sound = AudioStreamPlayer.new()
 	sound.stream = load("res://assets/audio/MenuPressButton.wav")
-	sound.volume_db = linear_to_db(float(config.get_value("audio", "volume", 0.5)))
+	sound.volume_db = linear_to_db(float(config.get_value("audio", "effects", config.get_value("audio", "volume", 0.5))))
 	add_child(sound)
-	music.volume_db = linear_to_db(float(config.get_value("audio", "volume", 0.5)))
+	music.volume_db = linear_to_db(float(config.get_value("audio", "music", config.get_value("audio", "volume", 0.5))))
 	create_ui()
 	lobby_motion = LobbyMotion.new()
 	add_child(lobby_motion)
@@ -81,8 +81,6 @@ func _ready() -> void:
 	show_page("menu")
 	if "--smoke" in OS.get_cmdline_user_args():
 		call_deferred("smoke")
-	elif "--palace-view" in OS.get_cmdline_user_args():
-		call_deferred("palace_view")
 
 func create_environment() -> void:
 	var world := WorldEnvironment.new()
@@ -200,9 +198,9 @@ func create_ui() -> void:
 	avatar_button = art_button(hud, "星际战士", Rect2(20, 16, 300, 72), switch_avatar, "New_HUD/Barra.png")
 	art_button(hud, "暂停", Rect2(1110, 16, 150, 72), func(): show_page("pause"))
 	art_button(hud, "跳跃", Rect2(1090, 560, 170, 90), func(): player.jump_requested = true)
-	art_button(hud, "前往下一区域", Rect2(1020, 115, 240, 65), travel)
-	art_button(hud, "查看原模展品", Rect2(1020, 195, 240, 65), next_exhibit)
-	art_button(hud, "演示下一动作", Rect2(1020, 275, 240, 65), preview_motion)
+	art_button(hud, "前往下一区域", Rect2(1020, 115, 240, 65), travel, "New_HUD/NotificationNewZone.png")
+	art_button(hud, "查看原模展品", Rect2(1020, 195, 240, 65), next_exhibit, "New_HUD/NotificationNewZone.png")
+	art_button(hud, "演示下一动作", Rect2(1020, 275, 240, 65), preview_motion, "New_HUD/NotificationNewZone.png")
 	exhibit_title = text(hud, "", Rect2(340, 585, 600, 58), 24)
 	zone_label = text(hud, "外庭", Rect2(470, 16, 340, 64), 30)
 	notification = Control.new()
@@ -227,6 +225,7 @@ func picture(parent: Control, file: String, rect: Rect2) -> TextureRect:
 	var result := TextureRect.new()
 	result.texture = load("res://assets/ui/" + file)
 	result.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	result.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	result.position = rect.position
 	result.size = rect.size
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -250,6 +249,7 @@ func art_button(parent: Control, title: String, rect: Rect2, action: Callable, a
 	var button := Button.new()
 	button.text = title
 	button.flat = true
+	clear_button_styles(button)
 	button.position = rect.position
 	button.size = rect.size
 	button.pressed.connect(action)
@@ -257,18 +257,43 @@ func art_button(parent: Control, title: String, rect: Rect2, action: Callable, a
 	parent.add_child(button)
 	return button
 
-func localized_paper(file: String, bands: Array[Vector2i]) -> Texture2D:
-	var image := (load("res://assets/ui/" + file) as Texture2D).get_image()
-	image.decompress()
-	for band in bands:
-		for y in range(band.x, mini(band.y, image.get_height())):
-			for x in range(65, image.get_width() - 45):
-				var pixel := image.get_pixel(x, y)
-				var reference := image.get_pixel(x, band.x - 3)
-				if pixel.a > 0.9 and reference.a > 0.9:
-					var alpha := clampf((reference.g - pixel.g - 0.02) / 0.06, 0, 1)
-					image.set_pixel(x, y, pixel.lerp(reference, alpha))
-	return ImageTexture.create_from_image(image)
+func clear_button_styles(button: Button) -> void:
+	for style in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		button.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+
+func source_hit_area(parent: Control, title: String, rect: Rect2, action: Callable) -> Button:
+	var button := Button.new()
+	button.flat = true
+	clear_button_styles(button)
+	button.tooltip_text = title
+	button.position = rect.position
+	button.size = rect.size
+	button.pressed.connect(action)
+	parent.add_child(button)
+	return button
+
+func source_slider(rect: Rect2, key: String, action: Callable) -> HSlider:
+	var slider := HSlider.new()
+	slider.position = rect.position
+	slider.size = rect.size
+	slider.max_value = 100
+	slider.value = float(config.get_value("audio", key, config.get_value("audio", "volume", 0.5))) * 100
+	slider.add_theme_stylebox_override("slider", StyleBoxEmpty.new())
+	slider.add_theme_stylebox_override("grabber_area", StyleBoxEmpty.new())
+	slider.add_theme_stylebox_override("grabber_area_highlight", StyleBoxEmpty.new())
+	slider.add_theme_icon_override("grabber", load("res://assets/ui/Settings default/Thumb_Settings.png"))
+	slider.add_theme_icon_override("grabber_highlight", load("res://assets/ui/Settings default/Thumb_Selected_Settings.png"))
+	slider.value_changed.connect(func(value):
+		action.call(value / 100.0)
+		config.set_value("audio", key, value / 100.0)
+		config.save("user://settings.cfg"))
+	panel.add_child(slider)
+	return slider
+
+func toggle_fullscreen(icon: TextureRect) -> void:
+	var enabled := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if enabled else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	icon.texture = load("res://assets/ui/Settings default/Fullscreen_False.png" if enabled else "res://assets/ui/Settings default/Fullscreen_True.png")
 
 func show_page(next: String) -> void:
 	lobby_motion.cancel()
@@ -305,8 +330,9 @@ func show_page(next: String) -> void:
 		for i in menu_items.size():
 			var slot := i
 			var button := Button.new()
-			button.text = menu_items[i]
+			button.tooltip_text = menu_items[i]
 			button.flat = true
+			clear_button_styles(button)
 			button.position = Vector2(182, 278 + i * 68)
 			button.size = Vector2(270, 58)
 			button.add_theme_color_override("font_color", Color(0.45, 0.08, 0.03))
@@ -321,28 +347,26 @@ func show_page(next: String) -> void:
 		lobby_motion.play(menu_paper, "parchment_enter")
 		lobby_motion.play(menu_title, "upstream_title_enter_reference")
 	elif page == "pause":
-		var paper := picture(panel, "Pause/Pause_Scene.png", Rect2(-4, -7, 315, 733))
-		paper.texture = localized_paper("Pause/Pause_Scene.png", [Vector2i(466, 530), Vector2i(573, 638), Vector2i(679, 744), Vector2i(787, 851)])
+		picture(panel, "Pause/Pause_Scene.png", Rect2(-4, -7, 315, 733))
 		for i in 4:
 			var slot := i
 			var title: String = ["继续", "操作说明", "设置", "返回大厅"][i]
-			art_button(panel, title, Rect2(34, 301 + 72 * i, 244, 61), func(): pause_action(slot), "Default/Boton_seleccionado2.png")
+			var marker := picture(panel, "Default/Boton_seleccionado2.png", Rect2(-4, 226 + 72 * i, 386, 245))
+			marker.visible = false
+			var button := source_hit_area(panel, title, Rect2(34, 301 + 72 * i, 244, 61), func(): pause_action(slot))
+			button.mouse_entered.connect(func():
+				marker.visible = true
+				lobby_motion.play(marker, "button_select", 0))
+			button.mouse_exited.connect(func(): marker.visible = false)
 	elif page == "settings":
-		var paper := picture(panel, "Settings default/Screen_Settings (1).png", Rect2(405, 130, 470, 550))
-		paper.texture = localized_paper("Settings default/Screen_Settings (1).png", [Vector2i(72, 125), Vector2i(173, 223), Vector2i(277, 329), Vector2i(353, 397)])
-		text(panel, "音乐与音效", Rect2(465, 225, 350, 60))
-		var slider := HSlider.new()
-		slider.position = Vector2(470, 300)
-		slider.size = Vector2(330, 50)
-		slider.value = float(config.get_value("audio", "volume", 0.5)) * 100
-		slider.value_changed.connect(func(value):
-			music.volume_db = linear_to_db(value / 100.0)
-			sound.volume_db = linear_to_db(value / 100.0)
-			config.set_value("audio", "volume", value / 100.0)
-			config.save("user://settings.cfg"))
-		panel.add_child(slider)
-		art_button(panel, "阴影开关", Rect2(480, 385, 320, 65), toggle_shadows)
-		art_button(panel, "返回", Rect2(480, 500, 320, 65), func(): show_page(paused_from))
+		picture(panel, "Settings default/Screen_Settings (1).png", Rect2(405, 130, 468, 549.33))
+		source_slider(Rect2(506, 301, 272, 30), "music", func(value): music.volume_db = linear_to_db(value))
+		source_slider(Rect2(506, 433, 272, 30), "effects", func(value):
+			sound.volume_db = linear_to_db(value)
+			sound.play())
+		var icon := picture(panel, "Settings default/Fullscreen_False.png", Rect2(751, 512, 49.33, 45.33))
+		source_hit_area(panel, "全屏", Rect2(735, 501, 82, 66), func(): toggle_fullscreen(icon))
+		source_hit_area(panel, "返回", Rect2(437, 596, 150, 74), func(): show_page(paused_from))
 	elif page == "controls":
 		picture(panel, "New_HUD/Dialog.png", Rect2(160, 160, 960, 430))
 		text(panel, "左摇杆移动，推满疾跑\n右侧拖动转向，双击或点击跳跃\n电脑使用方向键 W A S D、空格和鼠标拖动\n轻触左上角状态栏切换人物\n建筑内外自由通行，路标可前往其他区域", Rect2(210, 190, 860, 310), 26)
@@ -404,11 +428,6 @@ func pause_action(slot: int) -> void:
 		3:
 			save_progress()
 			show_page("menu")
-
-func toggle_shadows() -> void:
-	for child in get_children():
-		if child is DirectionalLight3D:
-			child.shadow_enabled = not child.shadow_enabled
 
 func switch_avatar() -> void:
 	player.select(player.avatar_index + 1)
@@ -603,16 +622,6 @@ func save_progress() -> void:
 	config.set_value("save", "avatar", player.avatar_index)
 	config.save("user://settings.cfg")
 
-func palace_view() -> void:
-	show_page("game")
-	selector = sections.size() - 1
-	travel()
-	while pending_destination >= 0:
-		await get_tree().process_frame
-	player.position += Vector3(0, 0, 9)
-	player.yaw = -0.45
-	player.pitch = -0.12
-
 func smoke() -> void:
 	assert(menu_busy)
 	while menu_busy:
@@ -624,7 +633,30 @@ func smoke() -> void:
 		await get_tree().process_frame
 	print("LOBBY_MOTION_OK enter/select/exit")
 	show_page("game")
+	player.select(0)
+	assert(player.avatars[0].scale.is_equal_approx(Vector3.ONE))
+	var marine_height: float = player.collider.shape.height
 	player.select(1)
+	assert(player.avatars[1].scale.is_equal_approx(Vector3.ONE))
+	assert(marine_height > player.collider.shape.height)
+	var source_clips: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/motions.json")).clips
+	for clip: Dictionary in source_clips:
+		var aliases := {"Idle_Loop": "Idle", "Walk_Loop": "Walk", "Jog_Fwd_Loop": "Run", "Jump_Start": "Jump"}
+		var animation: Animation = player.animators[1].get_animation("locomotion/" + str(aliases.get(clip.name, clip.name)))
+		assert(is_equal_approx(animation.length, float(clip.duration)))
+		assert(animation.get_track_count() == clip.tracks.size())
+		for track_index in clip.tracks.size():
+			var track: Dictionary = clip.tracks[track_index]
+			assert(animation.track_get_key_count(track_index) == track.times.size())
+			for key in track.times.size():
+				assert(is_equal_approx(animation.track_get_key_time(track_index, key), float(track.times[key])))
+				var offset: int = key * (4 if str(track.name).ends_with(".quaternion") else 3)
+				var value: Variant = animation.track_get_key_value(track_index, key)
+				if str(track.name).ends_with(".quaternion"):
+					assert(value.is_equal_approx(Quaternion(track.values[offset], track.values[offset + 1], track.values[offset + 2], track.values[offset + 3])))
+				else:
+					assert(value.is_equal_approx(Vector3(track.values[offset], track.values[offset + 1], track.values[offset + 2])))
+	print("CHARACTER_SOURCE_OK original_scale/full_motion_channels")
 	player.move_touch = Vector2(0, -1)
 	await get_tree().create_timer(1).timeout
 	assert(player.position.z < 16)

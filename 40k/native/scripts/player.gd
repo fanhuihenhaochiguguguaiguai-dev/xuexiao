@@ -14,12 +14,13 @@ var camera: Camera3D
 var preview_names: Array[String] = []
 var preview_index := -1
 var preview_remaining := 0.0
+var collider: CollisionShape3D
 
 func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.43
 	capsule.height = 1.95
-	var collider := CollisionShape3D.new()
+	collider = CollisionShape3D.new()
 	collider.shape = capsule
 	collider.position.y = 1.0
 	add_child(collider)
@@ -40,7 +41,6 @@ func _ready() -> void:
 		var avatar := (load("res://assets/models/" + file) as PackedScene).instantiate() as Node3D
 		add_child(avatar)
 		avatars.append(avatar)
-		avatar.scale = Vector3.ONE * (0.86 if avatars.size() == 1 else 1.17)
 		var players := avatar.find_children("*", "AnimationPlayer", true, false)
 		var animator: AnimationPlayer
 		if not players.is_empty():
@@ -66,14 +66,27 @@ func retarget_warrior() -> void:
 		animation.loop_mode = Animation.LOOP_LINEAR if str(clip.name).ends_with("_Loop") else Animation.LOOP_NONE
 		for track: Dictionary in clip.tracks:
 			var parts := str(track.name).split(".")
-			if parts.size() != 2 or parts[1] != "quaternion" or skeleton.find_bone(parts[0]) == -1:
+			if parts.size() != 2 or skeleton.find_bone(parts[0]) == -1:
 				continue
-			var index := animation.add_track(Animation.TYPE_ROTATION_3D)
+			var kind := Animation.TYPE_ROTATION_3D
+			match parts[1]:
+				"quaternion": kind = Animation.TYPE_ROTATION_3D
+				"position": kind = Animation.TYPE_POSITION_3D
+				"scale": kind = Animation.TYPE_SCALE_3D
+				_: continue
+			var index := animation.add_track(kind)
 			animation.track_set_path(index, NodePath(str(avatars[1].get_path_to(skeleton)) + ":" + parts[0]))
 			for key in track.times.size():
-				var offset: int = key * 4
+				var stride := 4 if kind == Animation.TYPE_ROTATION_3D else 3
+				var offset: int = key * stride
 				var values: Array = track.values
-				animation.rotation_track_insert_key(index, track.times[key], Quaternion(values[offset], values[offset + 1], values[offset + 2], values[offset + 3]))
+				match kind:
+					Animation.TYPE_ROTATION_3D:
+						animation.rotation_track_insert_key(index, track.times[key], Quaternion(values[offset], values[offset + 1], values[offset + 2], values[offset + 3]))
+					Animation.TYPE_POSITION_3D:
+						animation.position_track_insert_key(index, track.times[key], Vector3(values[offset], values[offset + 1], values[offset + 2]))
+					Animation.TYPE_SCALE_3D:
+						animation.scale_track_insert_key(index, track.times[key], Vector3(values[offset], values[offset + 1], values[offset + 2]))
 		var state_name: String = wanted.get(clip.name, clip.name)
 		library.add_animation(state_name, animation)
 		preview_names.append(state_name)
@@ -91,6 +104,19 @@ func select(index: int) -> void:
 	avatar_index = index % avatars.size()
 	for i in avatars.size():
 		avatars[i].visible = i == avatar_index
+	var bounds := AABB()
+	var first := true
+	for mesh: MeshInstance3D in avatars[avatar_index].find_children("*", "MeshInstance3D", true, false):
+		var box: AABB = avatars[avatar_index].global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+		bounds = box if first else bounds.merge(box)
+		first = false
+	var height := maxf(1.0, bounds.size.y)
+	var capsule := collider.shape as CapsuleShape3D
+	capsule.radius = clampf(height * 0.2, 0.28, 0.55)
+	capsule.height = height
+	collider.position.y = height * 0.5
+	pivot.position.y = height * 0.78
+	spring.spring_length = height * 2.6
 
 func look(delta: Vector2) -> void:
 	yaw -= delta.x * 0.004

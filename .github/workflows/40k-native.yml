@@ -47,6 +47,7 @@ jobs:
       - name: Stage original assets and import
         run: |
           node 40k/native/tools/stage.mjs
+          node 40k/native/tools/verify-source.mjs
           Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native --editor --import --quit
       - name: Verify native gameplay and world streaming
         run: |
