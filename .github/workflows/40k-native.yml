@@ -5,6 +5,8 @@ on:
     branches: [projects/40k-playcanvas]
     paths:
       - '40k/native/**'
+      - '40k/source-integration-v2/**'
+      - '40k/pipeline-sources/40k_source_integration_v2/**'
       - '.github/workflows/40k-native.yml'
 
 permissions:
@@ -53,10 +55,17 @@ jobs:
           node 40k/native/tools/stage.mjs
           node 40k/native/tools/verify-source.mjs
           Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native --editor --import --quit
+          Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native --script tools/cook-collisions.gd
+          python 40k/native/tools/runtime-roots.py
+          Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native --script tools/dependency-export.gd
       - name: Verify native gameplay and world streaming
         run: |
           timeout 180 Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native -- --smoke | tee /tmp/native-smoke.log
           grep -q NATIVE_SMOKE_OK /tmp/native-smoke.log
+          timeout 90 Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native --script tools/verify-touch.gd | tee /tmp/native-touch.log
+          grep -q NATIVE_TOUCH_OK /tmp/native-touch.log
+          timeout 90 Godot_v4.7.2-stable_linux.x86_64 --headless --path 40k/native --script tools/verify-combat.gd | tee /tmp/native-combat.log
+          grep -q NATIVE_COMBAT_WALL_MELEE_AMMO_OK /tmp/native-combat.log
       - name: Export signed debug APK
         run: |
           sed -i "s|^export/android/android_sdk_path = .*|export/android/android_sdk_path = \"$ANDROID_HOME\"|" "$HOME/.config/godot/editor_settings-4.7.tres"
@@ -67,5 +76,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ember-cathedral-native-debug
-          path: 40k/native/build/ember-cathedral.apk
+          path: |
+            40k/native/build/ember-cathedral.apk
+            40k/native/build/dependency-report.json
           if-no-files-found: error

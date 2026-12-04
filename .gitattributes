@@ -1,3 +1,5 @@
 # Preserve vendored source bytes, including original line endings.
 40k/upstream/** -text
 40k/references/** -text
+40k/source-integration-v2/original/** -text -whitespace
+40k/pipeline-sources/40k_source_integration_v2/original_samples/** -text -whitespace

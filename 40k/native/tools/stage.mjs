@@ -155,6 +155,7 @@ const worldEntries = levels.map(([name, file], index) => ({ name, path: 'res://a
 await stageIntegrations({ root, project, output, copy, PNG, acquired, worldEntries });
 execFileSync('python', [path.join(project, 'tools/extract-hud.py'), path.join(output, 'hud-layout.json')], { stdio: 'inherit' });
 await stageLocalization({ output, PNG });
+execFileSync('python', [path.join(project, 'tools/stage-source-v2.py')], { stdio: 'inherit' });
 await writeFile(path.join(output, 'world.json'), JSON.stringify(worldEntries));
 // Include generated music, sprite cells and the font in the final audit too.
 const allFiles = await readdir(output, { recursive: true, withFileTypes: true });

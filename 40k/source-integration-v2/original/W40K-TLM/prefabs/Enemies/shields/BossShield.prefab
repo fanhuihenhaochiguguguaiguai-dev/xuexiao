@@ -1,0 +1,125 @@
+{
+    "value0": {
+        "cereal_class_version": 1,
+        "Base": {
+            "cereal_class_version": 1,
+            "value0": "BossShield_Prefab",
+            "value1": {
+                "value0": ""
+            },
+            "value2": 14,
+            "value3": {
+                "cereal_class_version": 0,
+                "value0": 2129537181202985141
+            },
+            "value4": false
+        },
+        "RootEntity": 0,
+        "value0": 1,
+        "value1": 1,
+        "value2": 0,
+        "value3": 1,
+        "value4": 0,
+        "value5": {
+            "cereal_class_version": 0,
+            "Tag": "BossShield"
+        },
+        "value6": 1,
+        "value7": 0,
+        "value8": {
+            "cereal_class_version": 0,
+            "Position": {
+                "x": 0.0,
+                "y": 2.5,
+                "z": -95.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": -0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 3.0,
+                "y": 3.0,
+                "z": 3.0
+            }
+        },
+        "value9": 1,
+        "value10": 0,
+        "value11": {
+            "cereal_class_version": 0,
+            "Parent": 4294967295,
+            "First": 4294967295,
+            "Next": 4294967295,
+            "Prev": 4294967295
+        },
+        "value12": 1,
+        "value13": 0,
+        "value14": {
+            "cereal_class_version": 0,
+            "Mesh": {
+                "value0": 17127182061701581328
+            },
+            "AnimatorUUID": {
+                "value0": 0
+            }
+        },
+        "value15": 1,
+        "value16": 0,
+        "value17": {
+            "cereal_class_version": 1,
+            "IsEmbedded": true,
+            "Material": {
+                "polymorphic_id": 2147483649,
+                "polymorphic_name": "Coffee::ShaderMaterial",
+                "ptr_wrapper": {
+                    "id": 2147483649,
+                    "data": {
+                        "value0": {
+                            "value0": {
+                                "value0": "",
+                                "value1": {
+                                    "value0": ""
+                                },
+                                "value2": 9,
+                                "value3": {
+                                    "value0": 126261520218575428
+                                },
+                                "value4": true
+                            },
+                            "Shader Path": "shaders/shieldShader.glsl",
+                            "Render Settings": {
+                                "TransparencyMode": 1,
+                                "AlphaCutoff": 0.5,
+                                "BlendMode": 0,
+                                "CullMode": 1,
+                                "DepthTest": true,
+                                "Wireframe": false
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "value18": 0,
+        "value19": 0,
+        "value20": 0,
+        "value21": 0,
+        "value22": 1,
+        "value23": 0,
+        "value24": 0,
+        "value25": 0,
+        "value26": 0,
+        "value27": 0,
+        "value28": 0,
+        "value29": 0,
+        "value30": 0,
+        "value31": 0,
+        "value32": 0,
+        "value33": 0,
+        "value34": 0,
+        "value35": 0,
+        "value36": 0,
+        "value37": 0
+    }
+}

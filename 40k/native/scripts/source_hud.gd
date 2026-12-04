@@ -17,7 +17,7 @@ func build(game: Node) -> void:
 		var control: Control = nodes[key]
 		if "Cooldown" in key or key in ["Recarga", "Proteccion", "VelocidadAtaque", "Ralentizado", "Sangrado", "Quemado", "Aturdido", "Silenciado"]:
 			control.visible = false
-	for pair in [["Habilidad1", "演示原版动作", game.preview_motion], ["Habilidad2Activable", "演示原版动作", game.preview_motion], ["Habilidad3Activable", "切换人物", game.switch_avatar], ["HabilidadesArmasBoton", "人物与原版动作", func(): game.show_page("characters")]]:
+	for pair in [["Habilidad1", "近战", game.combat.melee], ["Habilidad2Activable", "近战", game.combat.melee], ["Habilidad3Activable", "切换人物", game.switch_avatar], ["HabilidadesArmasBoton", "人物与原版动作", func(): game.show_page("characters")]]:
 		if nodes.has(pair[0]):
 			var parent: Control = nodes[pair[0]]
 			var button := Button.new()
@@ -27,6 +27,32 @@ func build(game: Node) -> void:
 			game.clear_button_styles(button)
 			button.pressed.connect(pair[2])
 			parent.add_child(button)
+
+	if nodes.has("BotonDisparo"):
+		var fire := Button.new()
+		fire.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fire.tooltip_text = "按住射击"
+		game.clear_button_styles(fire)
+		fire.button_down.connect(func(): game.combat.held = true)
+		fire.button_up.connect(func(): game.combat.held = false)
+		nodes["BotonDisparo"].add_child(fire)
+	for binding in [["BotonRecarga", game.combat.reload], ["BotonCambioArmas", game.combat.switch_weapon]]:
+		if nodes.has(binding[0]):
+			var button := Button.new()
+			button.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			game.clear_button_styles(button)
+			button.pressed.connect(binding[1])
+			nodes[binding[0]].add_child(button)
+	game.combat.changed.connect(sync_combat)
+	sync_combat()
+
+func sync_combat() -> void:
+	for key in ["BalasRestantes", "BalasMax"]:
+		if nodes.has(key):
+			for label in nodes[key].get_children():
+				if label is Label: label.text = str(owner_game.combat.ammo if key == "BalasRestantes" else owner_game.combat.magazine)
+	if nodes.has("Arma1"): nodes.Arma1.visible = owner_game.combat.weapon == "rifle"
+	if nodes.has("Arma2"): nodes.Arma2.visible = owner_game.combat.weapon == "shotgun"
 
 func mount(entry: Dictionary, indexed: Dictionary) -> Control:
 	if nodes.has(entry.name):

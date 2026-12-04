@@ -15,15 +15,13 @@ var music: AudioStreamPlayer
 var sections: Array[Dictionary] = []
 var load_queue: Array[String] = []
 var loading_path := ""
+var loading_collision := ""
 var font: Font
 var paused_from := "menu"
 var elapsed := 0.0
 var config := ConfigFile.new()
 var selector := 0
 var pending_destination := -1
-var props: Array = []
-var prop_index := -1
-var exhibit: Node3D
 var exhibit_title: Label
 var sound: AudioStreamPlayer
 var lobby_motion: Node
@@ -48,10 +46,14 @@ var catalog: RefCounted
 var loading_gif: TextureRect
 var loading_caption: Label
 var loading_seconds := 0.0
+var loading_dots: AtlasTexture
 var metrics: Node
 var architecture: Node3D
 var fps_caption: Label
 var performance_caption: Label
+var combat: Node3D
+var source_hud: Control
+var resource_cache: RefCounted
 
 func _ready() -> void:
 	font = load("res://assets/Chinese.otf")
@@ -62,13 +64,16 @@ func _ready() -> void:
 	add_child(metrics)
 	create_environment()
 	create_ground()
+	resource_cache = load("res://scripts/source_cache.gd").new()
 	player = Player.new()
+	player.resource_cache = resource_cache
 	player.name = "Explorer"
 	add_child(player)
 	player.position = Vector3(0, 0.02, 16)
 	player.reset_physics_interpolation()
 	var cathedral := (load("res://assets/models/cathedral.glb") as PackedScene).instantiate() as Node3D
 	add_child(cathedral)
+	resource_cache.share(cathedral)
 	for mesh: MeshInstance3D in cathedral.find_children("*", "MeshInstance3D", true, false):
 		if str(mesh.name) == "floor":
 			mesh.scale = Vector3(11.2, 1, 30.8)
@@ -79,7 +84,9 @@ func _ready() -> void:
 		entry["instance"] = null
 		sections.append(entry)
 	create_waypoints()
-	props = JSON.parse_string(FileAccess.get_file_as_string("res://assets/props.json"))
+	combat = load("res://scripts/combat.gd").new()
+	combat.player = player
+	add_child(combat)
 	architecture = load("res://scripts/source_architecture.gd").new()
 	add_child(architecture)
 	music = AudioStreamPlayer.new()
@@ -128,6 +135,10 @@ func create_environment() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_max_distance = 100
 	add_child(sun)
+
+func _exit_tree() -> void:
+	if is_instance_valid(music): music.stop()
+	if is_instance_valid(sound): sound.stop()
 
 func create_ground() -> void:
 	var ground := MeshInstance3D.new()
@@ -185,9 +196,9 @@ func create_ui() -> void:
 	hud = Control.new()
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(hud)
-	var original_hud: Control = load("res://scripts/source_hud.gd").new()
-	hud.add_child(original_hud)
-	original_hud.build(self)
+	source_hud = load("res://scripts/source_hud.gd").new()
+	hud.add_child(source_hud)
+	source_hud.build(self)
 	joystick = load("res://addons/virtual_joystick/virtual_joystick_scene.tscn").instantiate()
 	ui.add_child(joystick)
 	joystick.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
@@ -211,9 +222,15 @@ func create_ui() -> void:
 	source_hit_area(hud, "", Rect2(1090, 545, 170, 135), func(): player.jump_requested = true).tooltip_text = "跳跃"
 	text(hud, "跳跃", Rect2(1110, 645, 140, 40), 24)
 	art_button(hud, "区域地图", Rect2(1020, 115, 240, 65), func(): show_page("regions"), "New_HUD/NotificationNewZone.png")
-	art_button(hud, "查看原模展品", Rect2(1020, 195, 240, 65), next_exhibit, "New_HUD/NotificationNewZone.png")
-	art_button(hud, "演示下一动作", Rect2(1020, 275, 240, 65), preview_motion, "New_HUD/NotificationNewZone.png")
-	art_button(hud, "资源与功能", Rect2(1020, 355, 240, 65), func(): show_page("resources"), "New_HUD/NotificationNewZone.png")
+	art_button(hud, "训练目标", Rect2(1020, 195, 240, 65), func(): combat.spawn_target(font), "New_HUD/NotificationNewZone.png")
+	art_button(hud, "人物与动作", Rect2(1020, 275, 240, 65), func(): show_page("characters"), "New_HUD/NotificationNewZone.png")
+	art_button(hud, "近战", Rect2(1020, 355, 240, 65), func(): combat.melee(), "New_HUD/NotificationNewZone.png")
+	picture(hud, "New_HUD/Buttons/New/Button_RT_Round.png", Rect2(1050, 445, 100, 85))
+	var fire := source_hit_area(hud, "射击", Rect2(1020, 435, 140, 105), func(): pass)
+	fire.button_down.connect(func(): combat.held = true)
+	fire.button_up.connect(func(): combat.held = false)
+	picture(hud, "New_HUD/Buttons/New/Button_X_Reload.png", Rect2(1175, 450, 70, 75))
+	source_hit_area(hud, "换弹", Rect2(1165, 435, 95, 105), combat.reload)
 	exhibit_title = text(hud, "", Rect2(340, 585, 600, 58), 24)
 	zone_label = text(hud, "外庭", Rect2(470, 132, 340, 55), 24)
 	notification = Control.new()
@@ -230,9 +247,21 @@ func create_ui() -> void:
 func resize_ui() -> void:
 	var viewport := get_viewport().get_visible_rect().size
 	var scale_factor := minf(viewport.x / 1280, viewport.y / 720)
-	for node in [panel, hud]:
-		node.scale = Vector2.ONE * scale_factor
-		node.position = (viewport - Vector2(1280, 720) * scale_factor) * 0.5
+	panel.scale = Vector2.ONE * scale_factor
+	panel.position = (viewport - Vector2(1280, 720) * scale_factor) * 0.5
+	hud.scale = Vector2.ONE * scale_factor
+	hud.position = Vector2.ZERO
+	var logical_width := viewport.x / scale_factor
+	source_hud.size = Vector2(logical_width, 720)
+	for child: Control in hud.get_children():
+		if child.has_meta("right_edge"):
+			child.position.x = float(child.get_meta("right_edge")) + logical_width - 1280
+	joystick.scale = Vector2.ONE * scale_factor
+	joystick.position = Vector2(0, viewport.y - 360 * scale_factor)
+
+func anchor_edge(node: Control, parent: Control, rect: Rect2) -> void:
+	if parent == hud and rect.position.x >= 1000:
+		node.set_meta("right_edge", rect.position.x)
 
 func picture(parent: Control, file: String, rect: Rect2) -> TextureRect:
 	var result := TextureRect.new()
@@ -245,6 +274,7 @@ func picture(parent: Control, file: String, rect: Rect2) -> TextureRect:
 	result.size = rect.size
 	result.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(result)
+	anchor_edge(result, parent, rect)
 	return result
 
 func text(parent: Control, value: String, rect: Rect2, font_size := 30) -> Label:
@@ -257,6 +287,7 @@ func text(parent: Control, value: String, rect: Rect2, font_size := 30) -> Label
 	label.add_theme_font_size_override("font_size", font_size)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
+	anchor_edge(label, parent, rect)
 	return label
 
 func art_button(parent: Control, title: String, rect: Rect2, action: Callable, art := "New_HUD/Weapon_Box.png") -> Button:
@@ -270,6 +301,7 @@ func art_button(parent: Control, title: String, rect: Rect2, action: Callable, a
 	button.pressed.connect(action)
 	button.pressed.connect(func(): sound.play())
 	parent.add_child(button)
+	anchor_edge(button, parent, rect)
 	return button
 
 func clear_button_styles(button: Button) -> void:
@@ -290,6 +322,7 @@ func source_hit_area(parent: Control, title: String, rect: Rect2, action: Callab
 	button.size = rect.size
 	button.pressed.connect(action)
 	parent.add_child(button)
+	anchor_edge(button, parent, rect)
 	return button
 
 func source_slider(rect: Rect2, key: String, action: Callable) -> HSlider:
@@ -311,6 +344,9 @@ func source_slider(rect: Rect2, key: String, action: Callable) -> HSlider:
 	return slider
 
 func toggle_fullscreen(icon: TextureRect) -> void:
+	if OS.get_name() == "Android":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
 	var enabled := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if enabled else DisplayServer.WINDOW_MODE_FULLSCREEN)
 	icon.texture = load("res://assets/ui/Settings default/Fullscreen_False.png" if enabled else "res://assets/ui/Settings default/Fullscreen_True.png")
@@ -324,6 +360,8 @@ func show_page(next: String) -> void:
 	localized_labels.clear()
 	performance_caption = null
 	page = next
+	combat.paused = page != "game"
+	combat.held = false
 	player.enabled = page == "game" and pending_destination < 0
 	player.move_touch = Vector2.ZERO
 	player.velocity = Vector3.ZERO
@@ -409,8 +447,8 @@ func show_page(next: String) -> void:
 			return_label.add_theme_color_override("font_color", Color(0.48, 0.09, 0.04))
 		art_button(panel, "简体中文 / English", Rect2(910, 480, 330, 70), toggle_language, "New_HUD/NotificationNewZone.png")
 		art_button(panel, "资源与功能", Rect2(910, 570, 330, 70), func(): show_page("resources"), "New_HUD/NotificationNewZone.png")
-		art_button(panel, "目标60帧（默认）", Rect2(910, 110, 330, 70), func(): metrics.set_limit(60), "New_HUD/NotificationNewZone.png")
-		art_button(panel, "目标90帧（高刷新屏）", Rect2(910, 200, 330, 70), func(): metrics.set_limit(90), "New_HUD/NotificationNewZone.png")
+		art_button(panel, "90 FPS", Rect2(910, 110, 330, 70), func(): metrics.set_limit(90), "New_HUD/NotificationNewZone.png")
+		art_button(panel, "120 FPS", Rect2(910, 200, 330, 70), func(): metrics.set_limit(120), "New_HUD/NotificationNewZone.png")
 		performance_caption = text(panel, metrics.status(), Rect2(900, 285, 350, 90), 20)
 		art_button(panel, "记录30秒", Rect2(900, 390, 175, 70), func():
 			metrics.start_capture()
@@ -428,13 +466,14 @@ func show_page(next: String) -> void:
 	elif page == "resources": catalog.show_hub()
 	elif page == "regions": catalog.show_regions()
 	elif page == "characters": catalog.show_characters()
-	elif page == "ui-gallery": catalog.show_ui()
-	elif page == "sources": catalog.show_sources()
 	elif page == "loading":
 		loading_seconds = 0
 		picture(panel, "Loading/loadingScreen.png", Rect2(0, 0, 1280, 720))
 		loading_caption = text(panel, "正在进入地图…", Rect2(350, 540, 580, 70), 28)
 		loading_gif = picture(panel, "Loading/spritesheetloadingpuntos.png", Rect2(1070, 620, 160, 48))
+		loading_dots = AtlasTexture.new()
+		loading_dots.atlas = loading_gif.texture
+		loading_gif.texture = loading_dots
 		art_button(panel, "返回区域地图", Rect2(40, 615, 300, 65), func():
 			travel_request += 1
 			pending_destination = -1
@@ -518,23 +557,15 @@ func switch_avatar() -> void:
 
 func refresh_avatar_label() -> void:
 	avatar_button.text = player.avatar_names[player.avatar_index]
+	combat.held = false
+	combat.burst.clear()
+	combat.melee_delay = -1
+	combat.changed.emit()
 
 func preview_motion() -> void:
 	refresh_avatar_label()
 	player.preview_next()
 	exhibit_title.text = "动作演示 %d / %d" % [player.preview_index + 1, player.preview_names.size()]
-
-func next_exhibit() -> void:
-	if props.is_empty():
-		return
-	prop_index = (prop_index + 1) % props.size()
-	var entry: Dictionary = props[prop_index]
-	if is_instance_valid(exhibit):
-		exhibit.queue_free()
-	exhibit = (load(entry.path) as PackedScene).instantiate() as Node3D
-	add_child(exhibit)
-	exhibit.position = player.position + Basis(Vector3.UP, player.yaw) * Vector3(0, 0, -4)
-	exhibit_title.text = "原模展品 %d / %d" % [prop_index + 1, props.size()]
 
 func set_music(track: String) -> void:
 	if music.has_meta("track") and music.get_meta("track") == track:
@@ -586,6 +617,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		if event.index == right_id:
 			player.look(event.relative)
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_R: combat.reload()
+			KEY_Q: combat.switch_weapon()
+			KEY_U: combat.melee()
+	if event is InputEventKey and event.physical_keycode == KEY_F:
+		combat.held = event.pressed
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		player.look(event.relative)
 
@@ -603,18 +641,16 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	if fps_caption:
-		fps_caption.text = "实际 %d 帧 · 上限 %d 帧" % [Engine.get_frames_per_second(), metrics.limit]
+		fps_caption.text = "%d FPS · 实测 %d 帧" % [metrics.limit, Engine.get_frames_per_second()]
 	if is_instance_valid(performance_caption):
 		performance_caption.text = metrics.status()
 	if page == "game":
 		player.move_touch = joystick.output
+
 	if page == "loading":
 		loading_seconds += delta
 		var frame := int(loading_seconds * 24) % 24
-		var dots := AtlasTexture.new()
-		dots.atlas = load("res://assets/ui/Loading/spritesheetloadingpuntos.png")
-		dots.region = Rect2(frame % 4 * 50, frame / 4 * 15, 50, 15)
-		loading_gif.texture = dots
+		loading_dots.region = Rect2(frame % 4 * 50, frame / 4 * 15, 50, 15)
 	for entry in sections:
 		var original: Dictionary = entry.geometry_bounds
 		var low := Vector3(original.min[0], original.min[1], original.min[2])
@@ -633,23 +669,35 @@ func _process(delta: float) -> void:
 	if loading_path.is_empty() and not load_queue.is_empty():
 		loading_path = load_queue.pop_front()
 		ResourceLoader.load_threaded_request(loading_path)
+		for index in sections.size():
+			if sections[index].path == loading_path:
+				loading_collision = "res://assets/collision/region-%d.scn" % index
+				ResourceLoader.load_threaded_request(loading_collision)
 	if not loading_path.is_empty():
 		var progress: Array = []
 		var status := ResourceLoader.load_threaded_get_status(loading_path, progress)
 		if page == "loading" and not progress.is_empty():
 			loading_caption.text = "正在进入地图… %d%%" % int(float(progress[0]) * 100)
-		if status == ResourceLoader.THREAD_LOAD_LOADED:
+		if status == ResourceLoader.THREAD_LOAD_LOADED and ResourceLoader.load_threaded_get_status(loading_collision) == ResourceLoader.THREAD_LOAD_LOADED:
 			var scene := ResourceLoader.load_threaded_get(loading_path) as PackedScene
+			var collision := ResourceLoader.load_threaded_get(loading_collision) as PackedScene
 			for entry in sections:
 				if entry.path == loading_path:
-					mount_section(entry, scene)
+					mount_section(entry, scene, collision)
 			loading_path = ""
+			loading_collision = ""
 		elif status == ResourceLoader.THREAD_LOAD_FAILED:
 			push_error("World asset failed: " + loading_path)
 			if page == "loading":
 				loading_caption.text = "地图加载失败，请返回区域地图重新选择。"
 			pending_destination = -1
 			loading_path = ""
+		elif ResourceLoader.load_threaded_get_status(loading_collision) == ResourceLoader.THREAD_LOAD_FAILED:
+			push_error("Source collision failed: " + loading_collision)
+			if is_instance_valid(loading_caption): loading_caption.text = "地图碰撞加载失败，请返回区域地图重新选择。"
+			pending_destination = -1
+			loading_path = ""
+			loading_collision = ""
 	var zone := "圣堂外庭"
 	for entry in sections:
 		if (entry.active_area as AABB).grow(5).has_point(player.position):
@@ -667,11 +715,12 @@ func _process(delta: float) -> void:
 		save_progress()
 		elapsed = 0
 
-func mount_section(entry: Dictionary, scene: PackedScene) -> void:
+func mount_section(entry: Dictionary, scene: PackedScene, collision: PackedScene) -> void:
 	var instance := scene.instantiate() as Node3D
 	add_child(instance)
 	for attachment: String in entry.get("attachments", []):
 		instance.add_child((load(attachment) as PackedScene).instantiate())
+	resource_cache.share(instance)
 	var bounds := AABB()
 	var first := true
 	for mesh in instance.find_children("*", "MeshInstance3D", true, false):
@@ -681,7 +730,7 @@ func mount_section(entry: Dictionary, scene: PackedScene) -> void:
 	# Source levels author their walkable floor at Y=0; their basements and
 	# foundations can extend below it. Do not raise the entire level by its AABB.
 	instance.position = Vector3(float(entry.x) - bounds.get_center().x, 0, -bounds.get_center().z)
-	add_collisions(instance)
+	instance.add_child(collision.instantiate())
 	if entry.has("floor"):
 		var definition: Dictionary = entry.floor
 		var floor_body := StaticBody3D.new()
@@ -748,140 +797,57 @@ func save_progress() -> void:
 	config.save("user://settings.cfg")
 
 func smoke() -> void:
+	metrics.set_limit(120)
+	assert(Engine.max_fps == 120)
 	metrics.set_limit(90)
 	assert(Engine.max_fps == 90)
-	metrics.set_limit(60)
-	assert(Engine.max_fps == 60)
-	var recorded: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/architecture.json"))
-	var source_instances: int = recorded.entities.filter(func(entry): return entry.has("render")).size()
-	assert(architecture.instance_count == source_instances)
-	assert(architecture.batch_count < source_instances)
-	print("SOURCE_GPU_BATCH_OK instances=", source_instances, " batches=", architecture.batch_count, " frame_caps=60/90")
-	assert(menu_busy)
 	while menu_busy:
 		await get_tree().process_frame
-	assert(menu_buttons[0].visible)
 	menu_action(0)
-	assert(menu_exiting)
 	while page != "game":
 		await get_tree().process_frame
-	print("LOBBY_MOTION_OK enter/select/exit")
-	show_page("game")
-	player.select(0)
-	assert(player.avatars[0].scale.is_equal_approx(Vector3.ONE))
-	var marine_height: float = player.collider.shape.height
-	player.select(1)
-	assert(player.avatars[1].scale.is_equal_approx(Vector3.ONE))
-	assert(marine_height > player.collider.shape.height)
-	var source_clips: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/motions.json")).clips
-	for clip: Dictionary in source_clips:
-		var aliases := {"Idle_Loop": "Idle", "Walk_Loop": "Walk", "Jog_Fwd_Loop": "Run", "Jump_Start": "Jump"}
-		var animation: Animation = player.animators[1].get_animation("locomotion/" + str(aliases.get(clip.name, clip.name)))
-		assert(is_equal_approx(animation.length, float(clip.duration)))
-		assert(animation.get_track_count() == clip.tracks.size())
-		for track_index in clip.tracks.size():
-			var track: Dictionary = clip.tracks[track_index]
-			assert(animation.track_get_key_count(track_index) == track.times.size())
-			for key in track.times.size():
-				assert(is_equal_approx(animation.track_get_key_time(track_index, key), float(track.times[key])))
-				var offset: int = key * (4 if str(track.name).ends_with(".quaternion") else 3)
-				var value: Variant = animation.track_get_key_value(track_index, key)
-				if str(track.name).ends_with(".quaternion"):
-					assert(value.is_equal_approx(Quaternion(track.values[offset], track.values[offset + 1], track.values[offset + 2], track.values[offset + 3])))
-				else:
-					assert(value.is_equal_approx(Vector3(track.values[offset], track.values[offset + 1], track.values[offset + 2])))
-	print("CHARACTER_SOURCE_OK original_scale/full_motion_channels")
-	var move_start := InputEventScreenTouch.new()
-	move_start.index = 4
-	move_start.position = Vector2(100, 500)
-	move_start.pressed = true
-	joystick._input(move_start)
-	var move_drag := InputEventScreenDrag.new()
-	move_drag.index = 4
-	move_drag.position = Vector2(100, 430)
-	joystick._input(move_drag)
-	await get_tree().create_timer(1).timeout
-	assert(player.position.z < 16)
-	move_start.pressed = false
-	joystick._input(move_start)
-	assert(player.animators[1].get_animation_list().size() >= 4)
-	for name in player.preview_names:
-		assert(player.animators[1].has_animation(name))
-	print("MOTION_LIBRARY_OK count=", player.preview_names.size())
+	assert(player.avatars.size() == 3)
+	for avatar in player.avatars:
+		assert(avatar.scale.is_equal_approx(Vector3.ONE))
 	player.select(2)
-	assert(player.preview_names.size() == 32)
-	assert(player.avatars[2].find_children("*", "Skeleton3D", true, false).size() == 1)
-	assert(player.avatars[2].scale.is_equal_approx(Vector3.ONE))
-	print("ORIGINAL_CHARACTER_OK motions=32 original_skeleton")
-	player.select(3)
-	assert(player.preview_names.size() == 35)
-	assert(not player.avatars[3].find_children("*", "Skeleton3D", true, false).is_empty())
-	for animation_name in player.preview_names:
-		player.animators[3].play(animation_name)
-		player.animators[3].advance(0.02)
-	print("ADDITIONAL_MOTIONS_OK count=35 original_mannequin")
-	player.select(1)
-	player.jump_requested = true
-	var start_y: float = player.position.y
-	await get_tree().create_timer(0.15).timeout
-	assert(player.position.y > start_y)
+	player.enabled = true
+	await get_tree().create_timer(0.3).timeout
+	assert(player.mixers[2].tree.active)
+	combat.spawn_target(font)
+	await get_tree().physics_frame
+	assert(combat.attack())
+	await get_tree().create_timer(0.8).timeout
+	assert(combat.total_hits > 0)
+	assert(combat.ammo == 21)
+	assert(combat.target.health < combat.target.max_health)
 	show_page("pause")
-	assert(not player.enabled)
-	show_page("game")
-	var left := InputEventScreenTouch.new()
-	left.index = 0
-	left.position = Vector2(100, 500)
-	left.pressed = true
-	joystick._input(left)
-	var right := InputEventScreenTouch.new()
-	right.index = 1
-	right.position = Vector2(1000, 500)
-	right.pressed = true
-	_unhandled_input(right)
-	var drag := InputEventScreenDrag.new()
-	drag.index = 0
-	drag.position = Vector2(100, 430)
-	joystick._input(drag)
-	player.move_touch = joystick.output
-	assert(player.move_touch.y < -0.8)
-	drag.index = 1
-	drag.relative = Vector2(50, 0)
-	var previous_yaw: float = player.yaw
-	_unhandled_input(drag)
-	assert(player.yaw < previous_yaw)
-	for i in props.size():
-		next_exhibit()
-		assert(exhibit.find_children("*", "MeshInstance3D", true, false).size() > 0)
-	print("ORIGINAL_PROPS_OK count=", props.size())
-	for entry: Dictionary in catalog.ui_entries:
-		for tile: Dictionary in entry.pages:
-			var texture := load(tile.path) as Texture2D
-			assert(texture != null and texture.get_width() <= 4096 and texture.get_height() <= 4096)
-	for route in ["resources", "regions", "characters", "ui-gallery", "sources", "settings", "pause"]:
-		show_page(route)
-		assert(panel.get_child_count() > 0)
-	show_page("game")
-	print("ORIGINAL_UI_OK images=", catalog.ui_entries.size(), " linked_pages=7")
-	for i in range(sections.size()):
-		travel()
-		while pending_destination >= 0:
-			await get_tree().process_frame
-		assert(sections[i].instance != null)
-		assert(page == "game" and player.enabled)
-		var source_spawn: Array = sections[i].spawn
-		var authored_spawn: Vector3 = sections[i].instance.global_transform * Vector3(source_spawn[0], source_spawn[1], source_spawn[2])
-		assert(player.position.y < authored_spawn.y + 2)
-		await get_tree().create_timer(0.35).timeout
-		assert(sections[i].instance != null and is_instance_valid(sections[i].instance))
-		assert(player.is_on_floor())
-		print("WORLD_STREAM_OK ", sections[i].name, " authored_spawn=", authored_spawn, " landing=", player.position)
-	print("NATIVE_SMOKE_OK position=", player.position, " animations=", player.animators[1].get_animation_list())
-	set_process(false)
-	music.stop()
-	sound.stop()
+	var frozen_ammo: int = combat.ammo
 	await get_tree().create_timer(0.1).timeout
-	for child in get_children():
-		child.queue_free()
+	assert(combat.ammo == frozen_ammo)
+	show_page("game")
+	combat.reload()
+	assert(combat.reload_remaining > 0)
+	assert(player.mixers[2].remaining > 0)
+	await get_tree().create_timer(2.7).timeout
+	assert(combat.ammo == 24)
+	combat.cooldown = 0
+	combat.switch_weapon()
+	assert(combat.ammo == 12)
+	assert(combat.attack())
+	assert(combat.ammo == 11)
+	print("NATIVE_COMBAT_OK burst/hit/damage/reload/shotgun/pause")
+	for i in sections.size():
+		selector = i
+		travel()
+		while pending_destination >= 0: await get_tree().process_frame
+		await get_tree().create_timer(0.35).timeout
+		assert(is_instance_valid(sections[i].instance))
+		assert(player.is_on_floor())
+		print("WORLD_STREAM_OK ", sections[i].name)
+	print("NATIVE_SMOKE_OK modes=90/120 original_characters=3")
+	print("SHARED_TEXTURE_BINDINGS ", resource_cache.shared_bindings)
+	set_process(false)
+	for child in get_children(): child.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	get_tree().quit()

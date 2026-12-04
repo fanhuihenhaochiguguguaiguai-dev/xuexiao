@@ -16,7 +16,7 @@ func use_language(language: String) -> void:
 func play(target: TextureRect, name: String, delay := -1.0) -> void:
 	tracks = tracks.filter(func(track): return track.target != target)
 	var clip: Dictionary = clips[name]
-	tracks.append({"target": target, "clip": clip, "time": -(float(clip.delay) if delay < 0 else delay), "frame": -1})
+	tracks.append({"target": target, "clip": clip, "time": -(float(clip.delay) if delay < 0 else delay), "frame": -1, "atlas": AtlasTexture.new(), "page": ""})
 	target.texture = null
 
 func cancel() -> void:
@@ -36,8 +36,11 @@ func _process(delta: float) -> void:
 		if frame != track.frame:
 			track.frame = frame
 			var index: int = clip.indices[frame]
-			var texture := AtlasTexture.new()
-			texture.atlas = load(clip.pages[index / int(clip.capacity)])
+			var texture: AtlasTexture = track.atlas
+			var page: String = clip.pages[index / int(clip.capacity)]
+			if page != track.page:
+				texture.atlas = load(page)
+				track.page = page
 			texture.region = Rect2((index % int(clip.capacity) % int(clip.columns)) * clip.frame[0],
 				(index % int(clip.capacity) / int(clip.columns)) * clip.frame[1], clip.frame[0], clip.frame[1])
 			target.texture = texture

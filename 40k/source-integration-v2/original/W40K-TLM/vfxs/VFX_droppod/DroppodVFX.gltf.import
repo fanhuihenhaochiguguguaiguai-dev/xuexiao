@@ -1,0 +1,56 @@
+{
+    "importData": {
+        "polymorphic_id": 2147483649,
+        "polymorphic_name": "Coffee::ModelImportData",
+        "ptr_wrapper": {
+            "valid": 1,
+            "data": {
+                "cereal_class_version": 0,
+                "meshUUIDs": [
+                    {
+                        "key": "DroppodVFX_Cylinder-0",
+                        "value": {
+                            "cereal_class_version": 0,
+                            "value0": 16799669742104821266
+                        }
+                    },
+                    {
+                        "key": "DroppodVFX_Cylinder-1",
+                        "value": {
+                            "value0": 8346362907713799744
+                        }
+                    }
+                ],
+                "materialUUIDs": [
+                    {
+                        "key": "Material.002_Mat0",
+                        "value": {
+                            "value0": 11539467409648243128
+                        }
+                    },
+                    {
+                        "key": "Material.003_Mat1",
+                        "value": {
+                            "value0": 13180161044031113153
+                        }
+                    }
+                ],
+                "value0": {
+                    "cereal_class_version": 0,
+                    "uuid": {
+                        "value0": 8861568480822771748
+                    },
+                    "type": 4,
+                    "originalPath": {
+                        "value0": "vfxs/VFX_droppod/DroppodVFX.gltf"
+                    },
+                    "cachedPath": {
+                        "value0": ".CoffeeEngine/Cache/8861568480822771748.model"
+                    },
+                    "cache": true,
+                    "internal": false
+                }
+            }
+        }
+    }
+}

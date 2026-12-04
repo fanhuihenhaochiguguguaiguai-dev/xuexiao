@@ -1,0 +1,199 @@
+{
+  "baseline_commit": "1249cf8f02faa7c12ddc577043108e1d10717f20",
+  "branch": "projects/40k-playcanvas",
+  "source_archive": {
+    "selected_files": 1243,
+    "complete": true,
+    "all_sha256_verified": true,
+    "all_canonical_paths_staged": true,
+    "manifest": "40k/source-integration-v2/MANIFEST.json"
+  },
+  "visual": {
+    "same_camera": true,
+    "same_lighting": true,
+    "same_pose": "source Idle 0.3 seconds",
+    "physical_pixels": [
+      1280,
+      720
+    ],
+    "rgb_pixels_identical": true,
+    "mean_absolute_difference": 0.0,
+    "before_png_sha256": "058b9c7302b38669a754277438ffadffda832d131d47d9ae755d8e4145612230",
+    "after_png_sha256": "058b9c7302b38669a754277438ffadffda832d131d47d9ae755d8e4145612230",
+    "scope": "Static courtyard view on desktop compatibility renderer; not all scenes or native Vulkan device acceptance."
+  },
+  "runtime": {
+    "modes": [
+      90,
+      120
+    ],
+    "android_same_resolution_refresh_request": true,
+    "android_refresh_request_device_tested": false,
+    "render_resolution_reduced": false,
+    "full_width_touch_sizes": [
+      [
+        1280,
+        720
+      ],
+      [
+        2340,
+        1080
+      ],
+      [
+        2400,
+        1080
+      ]
+    ],
+    "multi_touch_tested": [
+      "move",
+      "look",
+      "hold_fire",
+      "release",
+      "pause"
+    ],
+    "combat_tests": [
+      "burst",
+      "hit",
+      "damage",
+      "reload",
+      "shotgun",
+      "wall_blocks_projectile",
+      "melee",
+      "per_weapon_ammo",
+      "chain_sword_equipment_binding",
+      "unsupported_character_rejects_fire"
+    ],
+    "streamed_external_maps": 5,
+    "source_collision_boxes": [
+      575,
+      195,
+      36
+    ],
+    "gpu_texture_share_groups": 29,
+    "duplicate_texture_files": 35,
+    "shared_texture_bindings_during_world_walk": 40
+  },
+  "apk": {
+    "version": "0.5-source-fidelity",
+    "version_code": 5,
+    "arm64": true,
+    "bytes": 283089845,
+    "sha256": "3656ef6d53dd28e66d80219f5ec9e06f238b08b88aeb8459fa5938c727481748",
+    "baseline_bytes": 315053070,
+    "reduction_percent": 10.145346306258817,
+    "archive_entries": 879,
+    "license_files": 11,
+    "v2_v3_signature_verified": true,
+    "matches_previous_certificate": true,
+    "packaged_resource_smoke_passed": true
+  },
+  "performance": {
+    "before": {
+      "api": "gl_compatibility",
+      "average_fps": 0.987006130097673,
+      "p95_ms": 1403.291,
+      "p99_ms": 1655.006,
+      "phone_benchmark": false,
+      "physical_pixels": [
+        1280.0,
+        720.0
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "scene_load_ready_ms": 1742.269,
+      "simulated_timestep": false,
+      "static_memory_bytes": 109966415,
+      "static_memory_peak_bytes": 195660456,
+      "wall_clock_frame_ms": [
+        967.126,
+        906.559,
+        982.19,
+        831.433,
+        954.044,
+        836.305,
+        802.103,
+        895.034,
+        929.365,
+        967.477,
+        925.266,
+        854.972,
+        985.743,
+        1057.216,
+        994.513,
+        1087.734,
+        865.136,
+        960.005,
+        1066.998,
+        1130.011,
+        993.639,
+        1137.186,
+        1250.077,
+        1011.148,
+        864.283,
+        809.895,
+        993.49,
+        1277.703,
+        1403.291,
+        1655.006
+      ]
+    },
+    "after": {
+      "api": "gl_compatibility",
+      "average_fps": 1.07545796674705,
+      "p95_ms": 1034.168,
+      "p99_ms": 1109.99,
+      "phone_benchmark": false,
+      "physical_pixels": [
+        1280.0,
+        720.0
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "scene_load_ready_ms": 3453.32,
+      "simulated_timestep": false,
+      "static_memory_bytes": 111254702,
+      "static_memory_peak_bytes": 196082253,
+      "wall_clock_frame_ms": [
+        899.989,
+        981.578,
+        915.593,
+        907.631,
+        887.0,
+        876.842,
+        826.031,
+        888.746,
+        815.885,
+        953.662,
+        916.045,
+        908.498,
+        872.096,
+        908.488,
+        1034.168,
+        1109.99,
+        985.956,
+        1014.997,
+        865.797,
+        936.238,
+        954.428,
+        927.27,
+        984.882,
+        999.286,
+        992.528,
+        984.567,
+        851.444,
+        879.669,
+        900.334,
+        915.455
+      ]
+    },
+    "interpretation": "30-frame llvmpipe software diagnostic, not a phone benchmark or statistically established performance improvement. Scene-ready timing excludes Android startup and is affected by file caches. Static memory excludes GPU/driver/Java heaps."
+  },
+  "not_accepted_or_not_complete": [
+    "Stable 90 FPS / 120 FPS on a real Android device",
+    "Android display-mode request and notch/safe-area validation on real hardware",
+    "Engine binary module pruning (official template retained)",
+    "New occluders, lighting rebake, shadow caching or new LOD without visual verification",
+    "Weapon adaptation for the two characters without matching source weapon animations",
+    "Original Last Marine jump animation (not present in supplied clips)",
+    "Full before/after comparison of every map and the original upstream engine"
+  ],
+  "renderer_limitation": "Vulkan initialization unavailable in this cloud: VK_KHR_surface missing; screenshot and wall-clock measurements use gl_compatibility."
+}

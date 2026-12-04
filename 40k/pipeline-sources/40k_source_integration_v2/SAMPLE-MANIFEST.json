@@ -1,0 +1,17 @@
+[
+  {
+    "path": "W40K-TLM/scripts/misc/ChangeMaterial.lua",
+    "git_blob_sha1": "3b68b9fc4e0793e777b7987189b7848d3b726556",
+    "sha256": "7c13a2f12f09a8f109cb542b27bfafce0669dc909efee14a2fb828875e926f94"
+  },
+  {
+    "path": "W40K-TLM/scripts/misc/MakeCollisions.lua",
+    "git_blob_sha1": "affba3b3cf9d4e4bcdb66ff8408a87ecbe686d46",
+    "sha256": "91267acbf92fe1ec2ae4de0460d351cc84b2aad18fc9eeb49ee4940b64c7e7de"
+  },
+  {
+    "path": "W40K-TLM/scripts/misc/set_trigger.lua",
+    "git_blob_sha1": "55255ed7f2151c034c447154a38507700d56f2f1",
+    "sha256": "bd5f975154411182058b0e4f28e5ed06995ebf4a39d88d51d10911fc2b53ea81"
+  }
+]

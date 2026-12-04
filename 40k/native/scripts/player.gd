@@ -15,8 +15,11 @@ var preview_names: Array[String] = []
 var preview_index := -1
 var preview_remaining := 0.0
 var collider: CollisionShape3D
-var avatar_names := ["阿斯塔特星际战士", "人类战士", "原版极限战士", "动作库原型"]
+var avatar_names := ["阿斯塔特星际战士", "人类战士", "原版极限战士"]
 var equipment_index := 0
+var mixers: Array[RefCounted] = []
+var current_action := ""
+var resource_cache: RefCounted
 
 func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
@@ -39,9 +42,10 @@ func _ready() -> void:
 	camera.far = 300
 	spring.add_child(camera)
 	camera.current = true
-	for file in ["marine-playable.glb", "warrior.glb", "last-marine/player_ultramarine.gltf", "kinemiq/library.glb"]:
+	for file in ["marine-playable.glb", "warrior.glb", "last-marine/player_ultramarine.gltf"]:
 		var avatar := (load("res://assets/models/" + file) as PackedScene).instantiate() as Node3D
 		add_child(avatar)
+		if resource_cache: resource_cache.share(avatar)
 		avatars.append(avatar)
 		var players := avatar.find_children("*", "AnimationPlayer", true, false)
 		var animator: AnimationPlayer
@@ -58,6 +62,8 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in avatars[2].find_children("*", "MeshInstance3D", true, false):
 		if str(mesh.name) in ["Casco_lvl_2", "Jetpack_lv2", "Shotgun_upper", "Bolter_Lower", "ChainSword_Upper"]:
 			mesh.visible = false
+	for i in avatars.size():
+		mixers.append(load("res://scripts/character_animation.gd").new(avatars[i], animators[i], "locomotion/" if i == 1 else ""))
 	select(2)
 	apply_original_equipment()
 	animators[2].play("MainMenu")
@@ -136,6 +142,7 @@ func select(index: int) -> void:
 		if animation_name not in ["RESET", "RigNeutral", "KinemIQ_Mannequin"]:
 			preview_names.append(animation_name)
 	for i in avatars.size():
+		mixers[i].tree.active = false
 		avatars[i].visible = i == avatar_index
 		if i != avatar_index:
 			animators[i].stop()
@@ -158,9 +165,18 @@ func look(delta: Vector2) -> void:
 	yaw -= delta.x * 0.004
 	pitch = clampf(pitch - delta.y * 0.004, -0.8, 0.6)
 
+func face_view() -> void:
+	avatars[avatar_index].rotation.y = yaw + PI
+
+func action(clip: String, duration: float) -> void:
+	if avatar_index != 2 or not animators[2].has_animation(clip): return
+	current_action = clip
+	mixers[2].play_action(clip, duration)
+
 func _physics_process(delta: float) -> void:
 	pivot.rotation = Vector3(pitch, yaw, 0)
 	if not enabled:
+		mixers[avatar_index].tree.active = false
 		velocity = Vector3.ZERO
 		return
 	var axis := move_touch
@@ -179,26 +195,15 @@ func _physics_process(delta: float) -> void:
 	jump_requested = false
 	move_and_slide()
 	if preview_remaining > 0:
+		mixers[avatar_index].tree.active = false
 		preview_remaining = maxf(0, preview_remaining - delta)
 		if preview_remaining > 0:
 			return
 	if direction.length_squared() > 0.001:
 		avatars[avatar_index].rotation.y = lerp_angle(avatars[avatar_index].rotation.y, atan2(direction.x, direction.z), 12 * delta)
-	var state := "Idle"
-	if not is_on_floor():
-		state = "Jump"
-	elif axis.length() > 0.1:
-		state = "Run" if sprint else "Walk"
-	if avatar_index == 3:
-		state = {"Idle": "Idle_relaxed", "Walk": "Walk_forwards", "Run": "Run_jog_forwards", "Jump": "Jump_in_the_air"}[state]
-	var animator := animators[avatar_index]
-	for name in animator.get_animation_list():
-		if name.get_slice("/", name.count("/")) == state:
-			if animator.current_animation != name:
-				if avatar_index == 3 and state != "Jump_in_the_air":
-					animator.get_animation(name).loop_mode = Animation.LOOP_LINEAR
-				animator.play(name, 0.15)
-			break
+	var mixer: RefCounted = mixers[avatar_index]
+	mixer.update(delta, Vector2(velocity.x, velocity.z).length(), true, not is_on_floor())
+	if mixer.remaining > 0: face_view()
 	if position.y < -20:
 		position = Vector3(0, 1, 16)
 		reset_physics_interpolation()
