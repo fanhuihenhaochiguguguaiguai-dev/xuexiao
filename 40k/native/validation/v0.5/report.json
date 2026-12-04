@@ -49,7 +49,8 @@
       "look",
       "hold_fire",
       "release",
-      "pause"
+      "pause",
+      "Chinese label touch target"
     ],
     "combat_tests": [
       "burst",
@@ -78,7 +79,7 @@
     "version_code": 5,
     "arm64": true,
     "bytes": 283089845,
-    "sha256": "10fa65a7eb01523feb1f8394ad162f351bb2b41d7b6ec2051300d1f97a153280",
+    "sha256": "cd6fadc2a4f91403aaf17b2688c0e58c4f056127fd857c45ecdd977c9189c84d",
     "baseline_bytes": 315053070,
     "reduction_percent": 10.145346306258817,
     "archive_entries": 879,
