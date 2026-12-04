@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
+import stageIntegrations from './stage-integrations.mjs';
+import stageLocalization from './stage-localization.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const root = path.resolve(project, '..');
@@ -150,6 +152,9 @@ for (const name of (await readdir(armorRoot)).filter(file => file.endsWith('.glb
 }
 await writeFile(path.join(output, 'props.json'), JSON.stringify(exhibitEntries));
 const worldEntries = levels.map(([name, file], index) => ({ name, path: 'res://assets/world/' + file, x: (index + 1) * 340 }));
+await stageIntegrations({ root, project, output, copy, PNG, acquired, worldEntries });
+execFileSync('python', [path.join(project, 'tools/extract-hud.py'), path.join(output, 'hud-layout.json')], { stdio: 'inherit' });
+await stageLocalization({ output, PNG });
 await writeFile(path.join(output, 'world.json'), JSON.stringify(worldEntries));
 // Include generated music, sprite cells and the font in the final audit too.
 const allFiles = await readdir(output, { recursive: true, withFileTypes: true });

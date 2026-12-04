@@ -8,6 +8,11 @@ var tracks: Array[Dictionary] = []
 func _ready() -> void:
 	clips = JSON.parse_string(FileAccess.get_file_as_string("res://assets/lobby-animation.json"))
 
+func use_language(language: String) -> void:
+	cancel()
+	var file := "lobby-animation.zh.json" if language == "zh" else "lobby-animation.json"
+	clips = JSON.parse_string(FileAccess.get_file_as_string("res://assets/" + file))
+
 func play(target: TextureRect, name: String, delay := -1.0) -> void:
 	tracks = tracks.filter(func(track): return track.target != target)
 	var clip: Dictionary = clips[name]

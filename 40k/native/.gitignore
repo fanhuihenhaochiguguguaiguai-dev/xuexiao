@@ -2,5 +2,6 @@
 assets/
 build/
 acquisition/
+addons/
 *.keystore
 art/**/*.import

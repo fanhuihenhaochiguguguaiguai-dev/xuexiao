@@ -1,0 +1,648 @@
+[
+  {
+    "root": "upstream/last-marine-character",
+    "repo": "Burned-Games/W40K-TLM",
+    "commit": "d78a98b3c06891b161398a053e99c3fc1c6fabab",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "05616dbb7e65d332ad8620e154ca5d533b87f1a077b9feb59407f945709ec82c"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "1d02d970561c4bc42d00be0427c12a354aa0148d98cfd1f8ee431915633c130e"
+      },
+      {
+        "path": "W40K-TLM/prefabs/PlayerFinal.prefab",
+        "sha256": "89eb5e8cd35461a866103b611c0692d39f470d2971c8b222b0f6354b423f9dd2"
+      },
+      {
+        "path": "W40K-TLM/prefabs/Ultramarine.prefab",
+        "sha256": "b5426f6d5fc5c9dd9e22a07f396277849b12c550a083e755cc882137dfef63fb"
+      },
+      {
+        "path": "W40K-TLM/scripts/utils/status_effects.lua",
+        "sha256": "297c5eae1aa31b77dfc10541c12282cb963f5f70ad3e7c926b299b1f9c28fde9"
+      },
+      {
+        "path": "W40K-TLM/scripts/utils/zones_data.lua",
+        "sha256": "fdb68b0670ce85567de8b767637ae4f383a95aa1b85e503bfc92ae35e0ef93fd"
+      },
+      {
+        "path": "W40K-TLM/scripts/utils/enemy_stats.lua",
+        "sha256": "71476400ad7e0feb3fa569699499bca52b8fa7ed728d8b3cb1da3b5243013068"
+      },
+      {
+        "path": "W40K-TLM/scripts/utils/enemy.lua",
+        "sha256": "82e9c8e0b8a81814793bc4c501ea173aae629d8509e4850ab4482572e8750cc0"
+      },
+      {
+        "path": "W40K-TLM/scripts/player/ArmorUpgradeSystem.lua",
+        "sha256": "3f0ca2410ad95ce479ebd5e2376b1fccded68f3744f1767ca0a3d125bd2eb56b"
+      },
+      {
+        "path": "W40K-TLM/scripts/player/JugadorScript.lua",
+        "sha256": "729e823a91805d577c8eb485ad0c00dd88056f28d76d069f839cf8062b2735a0"
+      },
+      {
+        "path": "W40K-TLM/scripts/player/ShotgunManager.lua",
+        "sha256": "85fd4d7f7d523b241c22abfbe22336b6bd0c270d54d6dc73771d9a3277edcf81"
+      },
+      {
+        "path": "W40K-TLM/scripts/player/SawSwordManager.lua",
+        "sha256": "0518d3586589136a474b185368766f6750588df5e4686ba1c7e9f2cd1f5a58ba"
+      },
+      {
+        "path": "W40K-TLM/scripts/player/RifleManager.lua",
+        "sha256": "971d9be4b292af63c7da70e2e539d7a38b5e39995c987d785c55aa8fdce7aba8"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/Arma_low_DefaultMaterial_BaseColor.png.import",
+        "sha256": "f36dbc96df993e815203eca58c5b87f691b4da16fd2f2b81e5ea8328d235001b"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/Arma_low_DefaultMaterial_Metallic_png-Arma_low_DefaultMaterial_Roughness_png.png.import",
+        "sha256": "29093ce3ebba48b6ce8dbd244a6ead2b203a98f270cb38da54715dc440c90017"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Shotgun_BC.png",
+        "sha256": "aadab7e6bec86ff9f906400e4c56e6d2547bb4ecc5c199ee83cb8ec098673489"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_BC.png",
+        "sha256": "dc7d81709fdad9d6f4b35761c6f1ee936ab6fc0e37877eece179105bbb354e04"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_N.png",
+        "sha256": "fa2e94e66c97f4c992f0d1adf3e24cea7440e6485c9af8371e70e38edc03dca0"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_M-C_Shotgun_BC.png",
+        "sha256": "7d286bda4286d9293ace6884321cd06415dc14d50819417a7dd7af47d2541ade"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/Arma_low_DefaultMaterial_BaseColor.png",
+        "sha256": "32a3575b7631aaf1044df876a52493adc2183aad519721ec16450fcdd5e0b4b1"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_M-C_Ultramarine_R.png",
+        "sha256": "af49f4090f86cb13b14622776bd1a1b6c81e7b57e2b24a67bc968d4d0abc2f79"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/jetpack_low1_Checker_Metallic_png-jetpack_low1_Checker_Roughness_png.png.import",
+        "sha256": "c43f0081d230a19dc569c9fc68e5e7c3f63a032ec38f2c9a93b9a9db3108037e"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_M-C_Shotgun_BC.png.import",
+        "sha256": "22c7f8fe388ad14dc5829415377e39ddff81b78a90b7cc1d88e5f533d6134486"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/player_ultramarine.gltf",
+        "sha256": "e6afeeffd4c8446318cc8e45971ba4bcf170f48eb1d0cfc5c4ecfc7a01e65ae7"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/player_ultramarine.bin",
+        "sha256": "837fd312774038e788a70aa1dbdb274e04a400aa94bb181c9c97317787dcde77"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/Arma_low_DefaultMaterial_Metallic_png-Arma_low_DefaultMaterial_Roughness_png.png",
+        "sha256": "4a6945e34277b88b2413a6453084c9fbc72a24bf81d4de81cf5b4a3667c718d2"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/jetpack_low1_Checker_BaseColor.png",
+        "sha256": "370d1fb516dd29d5e9d7ed610c49fdf977454160a9430796983cd2b9ca10638f"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/jetpack_low1_Checker_BaseColor.png.import",
+        "sha256": "2528335e491acf8d651ebe57b4eb1a0feb4589076311d7b6e69f72568bf7585f"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Shotgun_BC.png.import",
+        "sha256": "d425d2ca2012282cd4a273d9834c8970cab9127b201e630f429413033a731d1c"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Chainsword_M-C_Chainsword_R.png.import",
+        "sha256": "0962e452e8aa6bfd5f20f418330a504875cb62c981ffee1373ebec2ff6a74fe9"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_BC.png.import",
+        "sha256": "c544a9acc34b45134fadda443afaf8629bdf9a22e9089154c18c35fb7ac92579"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/jetpack_low1_Checker_Metallic_png-jetpack_low1_Checker_Roughness_png.png",
+        "sha256": "f9479fac9dd98c55d1cf470ecb4a8a83ebca481aa932a38918be828a3a9fc794"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/player_ultramarine.gltf.import",
+        "sha256": "05ecd07277787c2cf6e2086eaedaa5dd72e114a346eb3542960ed9cdf0cb75fa"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/Arma_low_DefaultMaterial_Normal.png",
+        "sha256": "cf91a54731641afd260c6f25bc2584750c136ce1ee7d10a3cb2f947d8fd2f58e"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_N.png.import",
+        "sha256": "e491ba548767655fd60dbd3603a7836baf799993aa50f1914ce78c5c4422ee5c"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Shotgun_N.png",
+        "sha256": "7e2f4f8834ad32123b1c8b5bb29a0302f5174dab53c7d2606aa0050cfe3c5a83"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Chainsword_M-C_Chainsword_R.png",
+        "sha256": "1817c724aaa440466aec61945b1f90ced24af1c76cf6e69ab5125812636f028f"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/jetpack_low1_Checker_Normal.png",
+        "sha256": "e16831fa2aeb4234d712fb039cbf3008e8f4a9368950338f8ee09fae36e9b584"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Chainsword_N.png.import",
+        "sha256": "ac8dd14fbf5153fc28afd98d35d370635defc415cad299887c9f24940b0733f2"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Chainsword_BC.png.import",
+        "sha256": "e7d9a28fa0965d2fd4c86b9923e828cad2d0b16f43797c04dd9c4e4522c6c673"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Chainsword_BC.png",
+        "sha256": "c1dc7df71f6db59cc32973dbe56bda022fae4f7538855e8b512cf84a419ae048"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/Arma_low_DefaultMaterial_Normal.png.import",
+        "sha256": "3b484df8062a656265d8cff4d77e52565439cd1e3cbf536d49065330b689c6aa"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Chainsword_N.png",
+        "sha256": "1daf61dc9ac8ca309ed8292cbba2513e324b778aa0766d7e2fc762b015b0765f"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Ultramarine_M-C_Ultramarine_R.png.import",
+        "sha256": "625d8253897eef0c17003e53585a5313e51640a66aa1c61738bcdf3c0fdff0e9"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/jetpack_low1_Checker_Normal.png.import",
+        "sha256": "fff127813e690c32a3db5e04cc8576918d0038948ec44727f0fbb0cdf7d60645"
+      },
+      {
+        "path": "W40K-TLM/models/FinalPlayer/player_ultramarine/C_Shotgun_N.png.import",
+        "sha256": "5c05219a96ecefd8c054c23c32d6b58270be0bf3091011c1b151293bb21c74d9"
+      }
+    ]
+  },
+  {
+    "root": "upstream/native-touch-joystick",
+    "repo": "MarcoFazioRandom/Virtual-Joystick-Godot",
+    "commit": "b90891ee990881757105883677adbb619f4c319c",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "795d6d656ee6457b94736f0f33beca1fa7412303ce21b45c83869ad40f47b548"
+      },
+      {
+        "path": "icon.svg",
+        "sha256": "a9aefeba9c74ac2d7405003b6aa45fb3082304dc55dcee73b4ec7ae28823bda2"
+      },
+      {
+        "path": "icon.svg.import",
+        "sha256": "af694347b37452bb763b077d8cadea435cac24f89b2bba5a3884fe3eddcaa51f"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "a87d4f6c9452b06953528059f3240d70808c5ed9b937913704f04532d58faa69"
+      },
+      {
+        "path": "project.godot",
+        "sha256": "fa10dfd37a511676c2efb3ed525e831515bf6f0734a0d523e966906b12c0eb9a"
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "de32697e7adb8503cdcf1753394fba66e117e70134a926af65d631888705253b"
+      },
+      {
+        "path": ".gitattributes",
+        "sha256": "a48fd0a27e11165c75544eaa027a393363e42570190e740c39bd30561b4a0b69"
+      },
+      {
+        "path": "addons/virtual_joystick/virtual_joystick_scene.tscn",
+        "sha256": "3117339185a8db7e1626b9a8ea59c9e62e352a4dea56a01f953d0ccaabd9be46"
+      },
+      {
+        "path": "addons/virtual_joystick/virtual_joystick_plugin.gd",
+        "sha256": "39fb0823292ea4bb78af7210d3609403c7faa2ce660c6b0efc883ec3c9cf22e9"
+      },
+      {
+        "path": "addons/virtual_joystick/virtual_joystick.gd",
+        "sha256": "c5dc5ffc9aefa5c51824afdc46f7eb029f29233effcea90b0a6c7de24387a885"
+      },
+      {
+        "path": "addons/virtual_joystick/virtual_joystick_icon.png.import",
+        "sha256": "f3d7843d9d3d4eacede8ceae5703c734ce7a7daa08f34e162dffab7aa9fd8d8d"
+      },
+      {
+        "path": "addons/virtual_joystick/plugin.cfg",
+        "sha256": "135d756cb9fa8089abd5de1987fdf793c0f9338aa447f3071da1d27f9de1b6e9"
+      },
+      {
+        "path": "addons/virtual_joystick/virtual_joystick_instantiator.gd",
+        "sha256": "caf2552c78f75bbb6bdd6b78d2f11d21458121ba84610cc821a95f7405f21525"
+      },
+      {
+        "path": "addons/virtual_joystick/virtual_joystick_icon.png",
+        "sha256": "44586ff3b33ea661d07a33c60c4b0621c696eafadae352f4a4ccf651e8493281"
+      },
+      {
+        "path": "addons/virtual_joystick/test/test.tscn",
+        "sha256": "f8b890debf4c09eec379ec3e04b7b13b94bb828206085fed32d696c1c876b3bc"
+      },
+      {
+        "path": "addons/virtual_joystick/test/player.gd",
+        "sha256": "57f0bbe1117996ab8095eaefb92353d137be7eabb5a00586f47836adc0f42c93"
+      },
+      {
+        "path": "addons/virtual_joystick/textures/joystick_tip.png",
+        "sha256": "8f458139b5acc855e2c63aa9e2d9df309761d77866e08885518aa4d8236df225"
+      },
+      {
+        "path": "addons/virtual_joystick/textures/joystick_tip_arrows.png",
+        "sha256": "432cf700e57f6ef1f0127db088f7fc0da63fe1781bce44112c0021ef51ac7b83"
+      },
+      {
+        "path": "addons/virtual_joystick/textures/joystick_tip.png.import",
+        "sha256": "9ebea6d92b1aec848f2aa5818bc7f77c26da4e41e46f32bd94fcffe0fbd9b478"
+      },
+      {
+        "path": "addons/virtual_joystick/textures/joystick_base_outline.png",
+        "sha256": "b308196e94e22c189e618252871d9e3d8a88c18ceeb12116d8997498ce353392"
+      },
+      {
+        "path": "addons/virtual_joystick/textures/joystick_base_outline.png.import",
+        "sha256": "549fd4cde87c5f8e1ced278ab4f9c2476947697ad343c8b0edb496972a34dab1"
+      },
+      {
+        "path": "addons/virtual_joystick/textures/joystick_tip_arrows.png.import",
+        "sha256": "27863b18bea9ee747a7bdba4117d51cfac080c177d564a456a15439f406f1560"
+      },
+      {
+        "path": "addons/virtual_joystick/previews/CoverPreview.svg",
+        "sha256": "0f9b9c7f316c84024da951c101fab4877055bcf8627eac3cbd5148a831635502"
+      },
+      {
+        "path": "addons/virtual_joystick/previews/Logo.svg",
+        "sha256": "28fed4cb02780a365ca35445cf5c797b2f50823f2341344e4a065039d29aea1b"
+      },
+      {
+        "path": "addons/virtual_joystick/previews/ShowcasePreview.png",
+        "sha256": "5e456c072e4a96e6e82c83c5f2c07a578d1200fd0308b775fbac817861f8c7d2"
+      },
+      {
+        "path": "addons/virtual_joystick/previews/joystick_icon.png",
+        "sha256": "44586ff3b33ea661d07a33c60c4b0621c696eafadae352f4a4ccf651e8493281"
+      }
+    ]
+  },
+  {
+    "root": "upstream/last-marine-scenes",
+    "repo": "Burned-Games/W40K-TLM",
+    "commit": "d78a98b3c06891b161398a053e99c3fc1c6fabab",
+    "files": [
+      {
+        "path": "level3.TeaScene",
+        "sha256": "9db91fb06ff51efa0a65cbbabd4d7d1989ca9823c6dc831e56103c89f55e9107"
+      },
+      {
+        "path": "level1.TeaScene",
+        "sha256": "9150e8557a3c38f7104df55fb0a77a00a0ed60569716ffba91b38f61ae837913"
+      },
+      {
+        "path": "level2.TeaScene",
+        "sha256": "eaea219c16e8fbd3be47d120279bbfc2457b542194d72cc86692365c2501bddf"
+      },
+      {
+        "path": "LoadingScreenManager.lua",
+        "sha256": "83a17a54d202a14ee2cf6fd260acfd50c64aed63b7a6158000c22a1123ecbec8",
+        "source_path": "W40K-TLM/scripts/misc/LoadingScreenManager.lua"
+      }
+    ]
+  },
+  {
+    "root": "upstream/kinemiq",
+    "repo": "Kinemiq/free-game-animations",
+    "commit": "647fcdbad15e19de4b05c384896deeae81061f83",
+    "release": "v1.0",
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "f9c14b6ac5cea73c9a59f1166db9d1629cefb4e77951347aaf52b400b1c5b241"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX.zip",
+        "sha256": "4ecea37e2117a762c8d2be10c7e0f06d9c7c9005af0f9caa64c8ce5d424efb0e"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB.zip",
+        "sha256": "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/KinemIQ_Mannequin.fbx",
+        "sha256": "658e68891b0f1fc6258b7d62067db617495761ec23de85491e60b236a0e2f8b2"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/README.txt",
+        "sha256": "52b2a2ad3ffd1dc670b56fc175d83d71124e8f926af9c176d0509ba2ee208170"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/README.txt",
+        "sha256": "52b2a2ad3ffd1dc670b56fc175d83d71124e8f926af9c176d0509ba2ee208170"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/KinemIQ_Mannequin.glb",
+        "sha256": "3d1306e089f6374dc48fa6eb1354e94bd2ef4a8b1a90886ae23821cbfda93d3d"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Walk_carrying.fbx",
+        "sha256": "64b04886984dc75b056b35db310afccc3363f325d40a0295f9441a1d0a4aac8c"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Punch_hook_right_2.fbx",
+        "sha256": "ab91d4e2346b1fe55420c3002c8ef85349fa5a08f7cf602360705e82f956ce70"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Run_jog_forwards.fbx",
+        "sha256": "5f3e661d677e959518aea757d415a07407fdb014fef86136035d0a426498f971"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_relaxed.fbx",
+        "sha256": "4e6581cf8173167ed64a6c69e66394d9299ea00addd3118dfd3760bc1e7f8925"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Walk_formal.fbx",
+        "sha256": "f6cadc1bd06e1d6ae8d41caf300be21de51ac0ac9449413a34fd0f539f0a5b41"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_with_a_sword.fbx",
+        "sha256": "40742698fe3f74cddf6feab4aa5cb5d6751c44cf69fb5adcd4c23b28d72e6053"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_arms_folded_waiting.fbx",
+        "sha256": "8b1ba5a78cf5a4025f03a2d7834bc8835b03a40ebea56f337701647cb1255b4f"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_crouching.fbx",
+        "sha256": "fe235c634d0a665023c4d7c6bbf9f3609d9629df0825bad7c57dfcc480f0692e"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Jump_landing.fbx",
+        "sha256": "62fa9b0749fda3d6def1581e3b982b59d77cbd99605227eb91a7706eb214c797"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_sitting.fbx",
+        "sha256": "5456de4b9e1321de478e0cad31abc0e030fb31d1e7f37a9c11edb07ae8a90c1c"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Action_stand_up_from_sitting.fbx",
+        "sha256": "21dfc7c105d8b5786804bec90cf8799948de244c57095508309e248090eea742"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Action_interact.fbx",
+        "sha256": "f15e922f6c2c45f70c9c8e101c0fb007e674f5dec5981a92d32aeef611e8ea66"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_zombie.fbx",
+        "sha256": "9e6f25e89127d3684a55d260fe6914a42e325201d0492eab3808100b027b56c5"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Walk_zombie_forwards.fbx",
+        "sha256": "b2ee700f2292854d4b891535568d948bc0ad20d32610479a3a3c40502b6f0264"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Dodge_roll.fbx",
+        "sha256": "ced9444975571e4c5cb6c133a9d90986979460459f8ac8f2b6b80d13fbe57d08"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Sword_slash.fbx",
+        "sha256": "2a805d3cbf5e891ef15323aa433761271fc717e80ab04fbf74fbffc67ba20dea"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Jump_in_the_air.fbx",
+        "sha256": "6e8cd0d2215b7a7175343172b9a23a1f5ae7b4b92ddcaefe6a2af7a53011fb48"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Jump_take_off.fbx",
+        "sha256": "97b49d58da7f1832d9ec85578e55e9ce611564939587a7ff4b70d19c6f4849b0"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Hit_to_the_chest.fbx",
+        "sha256": "9406fead98a12af874cb34a13c968bd80df0a1fbba01ab0fd923638c4f9c6fa0"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Hit_knockback.fbx",
+        "sha256": "2b8c443c20b3e998e1e58fe85bd2b086b00fa6f4e84de3b6317ce7245120cce2"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Walk_crouched_forwards.fbx",
+        "sha256": "f50e35fbe127b8dc16156d58683e454ef71168758a01e81393b355514f8158b9"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Action_dance.fbx",
+        "sha256": "e39bfbe4f64583c34d0a40672812ff2ce75739ea39a23e96057451314b423e27"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Move_climb_up_1_m.fbx",
+        "sha256": "ccfd86620cb9ec21347ca1b08368a8e428e25fd90cb805ae4897ea53c4092194"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Idle_talking.fbx",
+        "sha256": "df9aa41580b6ac356051e2b0e873f7cb16f6501201e289d8f7b7cae7f55cca64"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Block_with_the_sword.fbx",
+        "sha256": "f322f579df055b702ab810d0dd7ff8a20a83cee9bca7c362bded033adf231f64"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Punch_jab_left_2.fbx",
+        "sha256": "34471850e35956ca02ef018751b2833ca502349a0f26731083d4f0f8bc13614d"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Run_sprint.fbx",
+        "sha256": "648b1280552e4d9766a610a387212e651476d331a35baeddb463bb106ccc738c"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Hit_to_the_head.fbx",
+        "sha256": "0f84ef883a6e38b80be3ef8e6e1d7c77d4a2238e8d62b5d0ed2440c6e7e33f05"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Action_sit_down.fbx",
+        "sha256": "2ae2338f697251ded6604447fb2821e2e47ffca4670e5b188455f61c25af0cdc"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Action_pick_up_from_a_table.fbx",
+        "sha256": "eeb803bffc22f7a15c0884743572705567f9115b4b0a14f06ab0c4e714f5ae6c"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Death_fall_backwards.fbx",
+        "sha256": "7a999dd4e95ab48299dd254fbe8509e26505cc0d1d177888a8464ab4b25b77ff"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Punch_cross_right_2.fbx",
+        "sha256": "05441fe4b1b6054e8223266dcab6ed1f0a2966d9ef8c00f632e6ab601f4d4895"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Move_get_up_from_the_ground.fbx",
+        "sha256": "74e0b45632dd61257c37b9a3c9370b3d40bd1b711c211b96290fbe461ff4437e"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Walk_forwards.fbx",
+        "sha256": "1b266cd12c96ebcb3df1f374962621434ed7bebba6e157d475ed13984cd86374"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_FBX/FBX/Strike_zombie_scratch.fbx",
+        "sha256": "49a3d44430339cb525ad767cf99d22d40ef808458d2f56fb63a74e29a2041729"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Run_jog_forwards.glb",
+        "sha256": "f0c256c391a014cac5f88e0eef32d846a238697b66910621824af53c74161d90"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Action_sit_down.glb",
+        "sha256": "1f671d94f97e6ce3aae431d23e4607c8247d54bc6b0014d349aab578a737340b"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Run_sprint.glb",
+        "sha256": "26a64e3b949e49565f8d89dee7af78e92e301ee54d526d2a8dc27d0c3501805e"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Hit_to_the_chest.glb",
+        "sha256": "a66c2e4415b2b6c002b3f4627d4ea5438f650a7d8e5c2a2a58cfe96e48bd386d"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_arms_folded_waiting.glb",
+        "sha256": "f2c55175d1b22e337305d0de5098033fdd87a5b100a02ecb98a286f2b859dee4"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Punch_cross_right_2.glb",
+        "sha256": "e7547ecf36f778480349a69c3808283d2938662606184db834c14290d12dc4e4"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_zombie.glb",
+        "sha256": "29414754e5c7b61ffe0d451ce886fb5b5bf9ef45431b7f87a83bdf0a879e065e"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_with_a_sword.glb",
+        "sha256": "10dab66f75b564b2b6a07b8eb33bc7e1c35976e0fdbf98a5bbcc8df09e3e58bb"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_talking.glb",
+        "sha256": "f8f0835fd7d26498dc144ec7b33f83a1a7b0bf204cab9040c419e1ef1cf873c0"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Dodge_roll.glb",
+        "sha256": "050adfb075510242762cba02b4305df8fe052b0b425997e238fb1b8c47095b76"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Death_fall_backwards.glb",
+        "sha256": "92e1a5e1d7d66351b4dc746d5fc6d3e8ad67a70112aabcbedcad2d7744cc5399"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_crouching.glb",
+        "sha256": "a975bd615c924b49541972de76aecbcd94ae516490a5138fccbe240e31adf701"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Jump_landing.glb",
+        "sha256": "17bc8dc499983f1de5bd4117bcab42810e63a51dd27ac526911a73d54dfa1621"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Move_climb_up_1_m.glb",
+        "sha256": "80ac0c8d4f513e4ba2ec0b3713232f2357bdd5bb23b92c69a82bdb961b404d9c"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Walk_forwards.glb",
+        "sha256": "24413d093c5affdfd60706282bcfcace7a4aa6446f8d2ccc4513d1e7e2bacc45"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Jump_take_off.glb",
+        "sha256": "a210e6bff6e9de6571d08b96c4c6797992a5d3cb7f77fb9191a0a6775452e642"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Action_dance.glb",
+        "sha256": "0df403ae1568c87117b054786b0dd5d6fa42c89a21719bf669db94aff9979a1c"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Block_with_the_sword.glb",
+        "sha256": "6305a41890168c6e026acf69c6ea1e260f855e435e8c9d34261e5de08c70db6a"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Move_get_up_from_the_ground.glb",
+        "sha256": "c73f732d845d57bff54ac07bf034310582b37c7ee3ecaaeb63bc6ae4780ec714"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Walk_carrying.glb",
+        "sha256": "6c545eb477e8a2cb890084629c9978db2a9f15984068ac0aba571ec424e46ce6"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Walk_formal.glb",
+        "sha256": "d568331a2dc0b08256345121b43973846938633513392de9f881c61f74f979da"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Sword_slash.glb",
+        "sha256": "390ad08b2b4c3334bfe7066e41946738b718509c8c846c5e1797d96e324e2c43"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Strike_zombie_scratch.glb",
+        "sha256": "f55ce0b622042b827333a4e99eed7a67eb4f2befaf1346f06f2a3b4fa69f81e0"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Punch_jab_left_2.glb",
+        "sha256": "34be2dba2e78cf4094c69f2038f731fa4fad1a108041510cdbf33f36b774b851"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Walk_crouched_forwards.glb",
+        "sha256": "68b13d714dfe6108d5cc1cd598c8cb2e12e9f7ffdb66837f6fc95376c83bbe43"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Action_interact.glb",
+        "sha256": "6a96164d72a8108b6243fbdb8e587556ef7f3284f8412c697af919aed5a9d676"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Action_stand_up_from_sitting.glb",
+        "sha256": "886b2e809a9a0887f033d4088b46d64d7261b58707b0dcc438f8ea3c98a9e94a"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Punch_hook_right_2.glb",
+        "sha256": "b8e9ff26e901e6845eb21f3a79e108fea237540fc7953c71b71df9783baf47c1"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_sitting.glb",
+        "sha256": "9c8891e04f66c409dd6b985b77d6018977a03dbbc8dd14f57385eab25507aa8a"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Hit_knockback.glb",
+        "sha256": "6a2c1cf84bb454e96cd70e57664d1bbe6a703b92713025368ef1166366ef7632"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Jump_in_the_air.glb",
+        "sha256": "9d06a413a8f196a51b96bde20d41344f8a51c03b6a014582aab862f266e91de2"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Walk_zombie_forwards.glb",
+        "sha256": "84fb7e8e355a090853cf8ed87776bfbd36d8f8c00ea6306d09c6e45e31051bfd"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Idle_relaxed.glb",
+        "sha256": "b17c79cd81730ac55c99d8adb53ad37d32bc270a9b7e4dd248f0d02d81add7cb"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Hit_to_the_head.glb",
+        "sha256": "7c3b23e96d624392daedbe9bc5a624d98a04e481bbb71eea59f251a0f197ba81"
+      },
+      {
+        "path": "release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/GLB/Action_pick_up_from_a_table.glb",
+        "sha256": "5fdd3c2a8476c74119b4a5f1e56c74f5b3410338d8103144052a0fa7de41e2c4"
+      }
+    ]
+  }
+]

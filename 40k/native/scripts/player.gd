@@ -15,6 +15,8 @@ var preview_names: Array[String] = []
 var preview_index := -1
 var preview_remaining := 0.0
 var collider: CollisionShape3D
+var avatar_names := ["阿斯塔特星际战士", "人类战士", "原版极限战士", "动作库原型"]
+var equipment_index := 0
 
 func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
@@ -37,7 +39,7 @@ func _ready() -> void:
 	camera.far = 300
 	spring.add_child(camera)
 	camera.current = true
-	for file in ["marine-playable.glb", "warrior.glb"]:
+	for file in ["marine-playable.glb", "warrior.glb", "last-marine/player_ultramarine.gltf", "kinemiq/library.glb"]:
 		var avatar := (load("res://assets/models/" + file) as PackedScene).instantiate() as Node3D
 		add_child(avatar)
 		avatars.append(avatar)
@@ -50,7 +52,34 @@ func _ready() -> void:
 			avatar.add_child(animator)
 		animators.append(animator)
 	retarget_warrior()
-	select(0)
+	for animation_name in animators[2].get_animation_list():
+		if str(animation_name).get_slice("/", str(animation_name).count("/")) in ["Idle", "Walk", "Run", "RunB", "RunL", "RunR", "MainMenu"]:
+			animators[2].get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+	for mesh: MeshInstance3D in avatars[2].find_children("*", "MeshInstance3D", true, false):
+		if str(mesh.name) in ["Casco_lvl_2", "Jetpack_lv2", "Shotgun_upper", "Bolter_Lower", "ChainSword_Upper"]:
+			mesh.visible = false
+	select(2)
+	apply_original_equipment()
+	animators[2].play("MainMenu")
+
+func apply_original_equipment() -> void:
+	var high_tier := equipment_index % 2 == 1
+	var weapon := equipment_index / 2
+	for mesh: MeshInstance3D in avatars[2].find_children("*", "MeshInstance3D", true, false):
+		match str(mesh.name):
+			"Casco_lv1", "Jetpack_lv1": mesh.visible = not high_tier
+			"Casco_lvl_2", "Jetpack_lv2": mesh.visible = high_tier
+			"Bolter_upper": mesh.visible = weapon == 0
+			"Bolter_Lower": mesh.visible = weapon != 0
+			"Shotgun_upper": mesh.visible = weapon == 1
+			"Shotgun_lower": mesh.visible = weapon != 1
+			"ChainSword_Upper": mesh.visible = weapon == 2
+			"ChainSword_Lower": mesh.visible = weapon != 2
+
+func cycle_original_equipment() -> void:
+	select(2)
+	equipment_index = (equipment_index + 1) % 6
+	apply_original_equipment()
 
 func retarget_warrior() -> void:
 	var bones := avatars[1].find_children("*", "Skeleton3D", true, false)
@@ -89,21 +118,27 @@ func retarget_warrior() -> void:
 						animation.scale_track_insert_key(index, track.times[key], Vector3(values[offset], values[offset + 1], values[offset + 2]))
 		var state_name: String = wanted.get(clip.name, clip.name)
 		library.add_animation(state_name, animation)
-		preview_names.append(state_name)
 	animators[1].add_animation_library("locomotion", library)
 
 func preview_next() -> String:
 	preview_index = (preview_index + 1) % preview_names.size()
-	var clip := "locomotion/" + preview_names[preview_index]
-	preview_remaining = animators[1].get_animation(clip).length
-	animators[1].play(clip, 0.15)
+	var clip := preview_names[preview_index]
+	preview_remaining = animators[avatar_index].get_animation(clip).length
+	animators[avatar_index].play(clip, 0.15)
 	return clip
 
 func select(index: int) -> void:
 	preview_remaining = 0
 	avatar_index = index % avatars.size()
+	preview_index = -1
+	preview_names.clear()
+	for animation_name in animators[avatar_index].get_animation_list():
+		if animation_name not in ["RESET", "RigNeutral", "KinemIQ_Mannequin"]:
+			preview_names.append(animation_name)
 	for i in avatars.size():
 		avatars[i].visible = i == avatar_index
+		if i != avatar_index:
+			animators[i].stop()
 	var bounds := AABB()
 	var first := true
 	for mesh: MeshInstance3D in avatars[avatar_index].find_children("*", "MeshInstance3D", true, false):
@@ -117,6 +152,7 @@ func select(index: int) -> void:
 	collider.position.y = height * 0.5
 	pivot.position.y = height * 0.78
 	spring.spring_length = height * 2.6
+	reset_physics_interpolation()
 
 func look(delta: Vector2) -> void:
 	yaw -= delta.x * 0.004
@@ -153,11 +189,16 @@ func _physics_process(delta: float) -> void:
 		state = "Jump"
 	elif axis.length() > 0.1:
 		state = "Run" if sprint else "Walk"
+	if avatar_index == 3:
+		state = {"Idle": "Idle_relaxed", "Walk": "Walk_forwards", "Run": "Run_jog_forwards", "Jump": "Jump_in_the_air"}[state]
 	var animator := animators[avatar_index]
 	for name in animator.get_animation_list():
 		if name.get_slice("/", name.count("/")) == state:
 			if animator.current_animation != name:
+				if avatar_index == 3 and state != "Jump_in_the_air":
+					animator.get_animation(name).loop_mode = Animation.LOOP_LINEAR
 				animator.play(name, 0.15)
 			break
 	if position.y < -20:
 		position = Vector3(0, 1, 16)
+		reset_physics_interpolation()

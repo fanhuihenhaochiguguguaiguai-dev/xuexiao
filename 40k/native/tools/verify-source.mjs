@@ -109,5 +109,39 @@ const playableImages = imageHashes(playable);
 assert.deepEqual([...originalImages].sort(), [...playableImages].sort(), 'marine: embedded textures changed');
 assert.equal(triangles(original), triangles(playable), 'marine: triangle count changed');
 assert.deepEqual(materialSettings(original, originalImages), materialSettings(playable, playableImages), 'marine: PBR parameters changed');
+const kinemRoot = 'upstream/kinemiq/release-downloads/v1.0/KinemIQ_Free_Animations_CC0_GLB/';
+const kinemBase = glb(await bytes(kinemRoot + 'KinemIQ_Mannequin.glb'));
+const combined = glb(await bytes('native/assets/models/kinemiq/library.glb'));
+assert(combined.bin.subarray(0, kinemBase.bin.length).equals(kinemBase.bin), 'mannequin geometry/material buffers changed');
+for (const field of ['nodes', 'meshes', 'skins', 'materials', 'images']) assert.deepEqual(combined.document[field], kinemBase.document[field], 'mannequin ' + field);
+function samples(model, index) {
+  const accessor = model.document.accessors[index], view = model.document.bufferViews[accessor.bufferView];
+  assert.equal(accessor.componentType, 5126);
+  const count = { SCALAR: 1, VEC3: 3, VEC4: 4 }[accessor.type];
+  assert(count && !view.byteStride);
+  const start = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0);
+  return model.bin.subarray(start, start + accessor.count * count * 4);
+}
+const motionSource = (await json('native/SOURCE-INTEGRATIONS.json')).find(source => source.root === 'upstream/kinemiq');
+let motionCount = 0;
+for (const file of motionSource.files.filter(file => /\/GLB\/.*\.glb$/.test(file.path))) {
+  const source = glb(await bytes('upstream/kinemiq/' + file.path));
+  for (const animation of source.document.animations) {
+    const target = combined.document.animations.find(target => target.name === animation.name);
+    assert(target, 'Missing original motion ' + animation.name);
+    assert.equal(target.channels.length, animation.channels.length);
+    for (let i = 0; i < animation.channels.length; i++) {
+      const a = animation.channels[i], b = target.channels[i];
+      assert.equal(source.document.nodes[a.target.node].name, combined.document.nodes[b.target.node].name);
+      assert.equal(a.target.path, b.target.path);
+      const from = animation.samplers[a.sampler], to = target.samplers[b.sampler];
+      assert.equal(from.interpolation ?? 'LINEAR', to.interpolation ?? 'LINEAR');
+      for (const field of ['input', 'output']) assert(samples(source, from[field]).equals(samples(combined, to[field])), animation.name + ': changed ' + field);
+    }
+    motionCount++;
+  }
+}
+assert.equal(motionCount, 35);
 assert(!(await json('native/assets/world.json')).some(entry => entry.path.includes('palace')), 'generated palace must remain archived');
 console.log(`SOURCE_FIDELITY_OK animationFrames=${frameCount} copiedUI=${copied} marineTriangles=${triangles(original)} exactEmbeddedTextures=${originalImages.length}`);
+console.log(`MOTION_SAMPLES_OK count=${motionCount} exact_timestamps_values_original_skeleton`);
