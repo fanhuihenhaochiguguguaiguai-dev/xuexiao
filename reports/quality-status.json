@@ -1,0 +1,25 @@
+{
+  "overall": "PILOT_ONLY_NOT_APPROVED_FOR_FULL_CAMPUS_EXPANSION",
+  "scope": "Independent newly generated library front, partial roof and 80 recessed windows; not complete building",
+  "old_model_or_game_used": false,
+  "source_faces_recovered": 24,
+  "gates": {
+    "file_integrity_and_actual_reimport": "PASSED",
+    "matching_original_front_appearance": "LOCAL_SAME_CAMERA_SAMPLE_ONLY_NOT_INDEPENDENT_VALIDATION",
+    "complete_external_geometry": "NOT_PASSED",
+    "measured_1_to_1": "NOT_PASSED",
+    "independent_multiview_reconstruction": "NOT_PASSED",
+    "mobile_runtime": "NOT_TESTED"
+  },
+  "current_format_validation": "reports/export-validation.json",
+  "triangles": 5543,
+  "colmap_sparse_created": false,
+  "batch_expansion": "BLOCKED_UNTIL_COMPLETE_FIRST_BUILDING_AND_INDEPENDENT_VIEW_ACCEPTANCE",
+  "next_high_value_task": "Use documented nearby independent ground stations and publicly available dimensional anchors to constrain the first building; do not repeat unchanged failed four-view reconstruction",
+  "retained_limitations": [
+    "photo foreground is still present in parts of texture",
+    "captured light is static",
+    "lower wings, stairs, back and unseen roof missing",
+    "depth, curvature, camera level and scale partly estimated"
+  ]
+}

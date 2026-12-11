@@ -1,0 +1,55 @@
+{
+  "purpose": "Feasibility probe, not COLMAP reconstruction or mesh",
+  "independent_capture_points": 2,
+  "absolute_scale_available": false,
+  "pairs": [
+    {
+      "ground": "b",
+      "aerial": "f",
+      "matches": 2,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "b",
+      "aerial": "b",
+      "matches": 3,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "b",
+      "aerial": "l",
+      "matches": 2,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "b",
+      "aerial": "r",
+      "matches": 2,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "l",
+      "aerial": "f",
+      "matches": 6,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "l",
+      "aerial": "b",
+      "matches": 2,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "l",
+      "aerial": "l",
+      "matches": 3,
+      "status": "INSUFFICIENT_MATCHES"
+    },
+    {
+      "ground": "l",
+      "aerial": "r",
+      "matches": 5,
+      "status": "INSUFFICIENT_MATCHES"
+    }
+  ]
+}

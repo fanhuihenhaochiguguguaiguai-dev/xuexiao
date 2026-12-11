@@ -1,0 +1,158 @@
+{
+  "status": "PHOTO_CONSTRAINED_GEOMETRY_PILOT",
+  "old_model_imported": false,
+  "window_openings": 80,
+  "canopy_segments": 11,
+  "user_scale_rule_m": 3.9,
+  "measured_scale_passed": false,
+  "camera_height_inferred_m": 2.7866961735805083,
+  "calibration": [
+    {
+      "bottom": [
+        708,
+        646
+      ],
+      "top": [
+        720,
+        382
+      ],
+      "inferred_depth_m": 69.44143499589987,
+      "horizontal_ray_disagreement_m": 0.10877483276708233
+    },
+    {
+      "bottom": [
+        877,
+        659
+      ],
+      "top": [
+        883,
+        409
+      ],
+      "inferred_depth_m": 73.8607879624117,
+      "horizontal_ray_disagreement_m": 0.04918964775731993
+    },
+    {
+      "bottom": [
+        918,
+        658
+      ],
+      "top": [
+        922,
+        410
+      ],
+      "inferred_depth_m": 74.45702984614039,
+      "horizontal_ray_disagreement_m": 0.03524216508282585
+    },
+    {
+      "bottom": [
+        958,
+        656
+      ],
+      "top": [
+        957,
+        409
+      ],
+      "inferred_depth_m": 74.7187442253501,
+      "horizontal_ray_disagreement_m": 0.22073354574302284
+    },
+    {
+      "bottom": [
+        1030,
+        653
+      ],
+      "top": [
+        1027,
+        407
+      ],
+      "inferred_depth_m": 74.95581681401933,
+      "horizontal_ray_disagreement_m": 0.13479650600822213
+    },
+    {
+      "bottom": [
+        1155,
+        647
+      ],
+      "top": [
+        1153,
+        399
+      ],
+      "inferred_depth_m": 74.16493951732912,
+      "horizontal_ray_disagreement_m": 0.36869919975176657
+    },
+    {
+      "bottom": [
+        1249,
+        645
+      ],
+      "top": [
+        1241,
+        391
+      ],
+      "inferred_depth_m": 72.28182178029586,
+      "horizontal_ray_disagreement_m": 0.2335069169093167
+    },
+    {
+      "bottom": [
+        1338,
+        642
+      ],
+      "top": [
+        1329,
+        384
+      ],
+      "inferred_depth_m": 71.03268050854403,
+      "horizontal_ray_disagreement_m": 0.4696557538429502
+    },
+    {
+      "bottom": [
+        1427,
+        636
+      ],
+      "top": [
+        1414,
+        373
+      ],
+      "inferred_depth_m": 69.4687107593184,
+      "horizontal_ray_disagreement_m": 0.49062117621827994
+    },
+    {
+      "bottom": [
+        1475,
+        630
+      ],
+      "top": [
+        1460,
+        367
+      ],
+      "inferred_depth_m": 69.31919994419539,
+      "horizontal_ray_disagreement_m": 0.5073514908296914
+    },
+    {
+      "bottom": [
+        1679,
+        619
+      ],
+      "top": [
+        1653,
+        314
+      ],
+      "inferred_depth_m": 59.076865374223715,
+      "horizontal_ray_disagreement_m": 0.6566631761607695
+    }
+  ],
+  "profile_fit_rms_m": 0.6367212448386106,
+  "source_photo_sha256": "8feb622d29d4ad2a84671fc2a38bf5b347556c3149c18e8b34a259d5f1b31e8e",
+  "model_input_sha256": "2dfd23918e1ee5db38d3a4c80b2f9c19cad75a70f07b476e716337dacb4a2236",
+  "limitations": [
+    "absolute measured scale",
+    "camera-to-ground height",
+    "rear and side geometry",
+    "window reveals depth",
+    "roof rear extent",
+    "camera pitch calibration",
+    "occluded lower side wings",
+    "stair rise and tread"
+  ],
+  "independent_multiview_validation": "NOT_PASSED",
+  "pilot_failure_fixed": "Unconstrained triangulation left gaps next to openings; replaced by constrained triangles and bounded subdivision"
+}

@@ -1,0 +1,18 @@
+{
+  "actual_blender_render": true,
+  "engine": "Cycles CPU 24 samples",
+  "old_project_used": false,
+  "partial_front_only": true,
+  "photo_lighting": "CAPTURED_STATIC_UNLIT",
+  "fbx_material": "BASE_COLOR_IMAGE_RENDERER_DEPENDENT",
+  "mesh_objects": 2,
+  "vertices": 15945,
+  "triangles": 5543,
+  "source_windows_recessed": 80,
+  "metric_1_to_1": "NOT_VERIFIED",
+  "hashes": {
+    "LibraryExterior.glb": "9c93f3ade74838ebc28005aec3f47fb70e420ed489008cff003d9a8343a4698a",
+    "LibraryExterior.fbx": "a2bef9593e387d20b19cfb7a9fa52076336b80d8f2bcdb1b6fed5728bc8ae1dd",
+    "LibraryExterior.blend": "80f0f6a2da123cd1a47cbc3ce641932b4823a76c3c95c0158b21ecf6c8f143c2"
+  }
+}

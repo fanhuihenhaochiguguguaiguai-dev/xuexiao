@@ -1,0 +1,16 @@
+{
+  "building": "河南经贸职业学院图书馆",
+  "status": "INDEPENDENT_PHOTO_CONSTRAINED_FRONT_PILOT_NOT_COMPLETE_BUILDING",
+  "source_scene": "scene_ef8a1b1d35eefd7f",
+  "image": {"width": 2000, "height": 1200, "focal_px": 1000, "pitch_degrees": 10},
+  "scale": {"rule_storey_m": 3.9, "visible_window_center_intervals": 5, "surveyed": false},
+  "vertical_pairs_xy": [[708,646,720,382],[877,659,883,409],[918,658,922,410],[958,656,957,409],[1030,653,1027,407],[1155,647,1153,399],[1249,645,1241,391],[1338,642,1329,384],[1427,636,1414,373],[1475,630,1460,367],[1679,619,1653,314]],
+  "ground_pixel": [1100,815],
+  "facade_outline": [[590,342],[661,334],[802,356],[862,374],[1095,365],[1330,344],[1450,326],[1514,284],[1635,247],[1832,232],[1897,735],[1587,735],[1498,752],[805,754],[650,748],[557,748]],
+  "clerestory_outline": [[751,318],[870,338],[995,340],[1197,316],[1457,271],[1698,202],[1688,242],[1466,306],[1205,351],[868,377],[757,346]],
+  "canopy_front_edge": [[639,273],[704,284],[790,302],[875,315],[980,316],[1090,306],[1200,296],[1315,282],[1430,258],[1540,230],[1648,194],[1750,160]],
+  "window_recess_m": 0.22,
+  "canopy_depth_m": 3.0,
+  "canopy_thickness_m": 0.28,
+  "unknowns": ["absolute measured scale", "camera-to-ground height", "rear and side geometry", "window reveals depth", "roof rear extent", "camera pitch calibration", "occluded lower side wings", "stair rise and tread"]
+}

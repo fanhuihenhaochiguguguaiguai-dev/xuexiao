@@ -1,0 +1,11 @@
+{
+  "tool": "Official pycolmap 4.2.1",
+  "device": "CPU",
+  "independent_stations": 4,
+  "same_station_faces_not_used_as_independent_views": true,
+  "sparse_gate_passed": false,
+  "models": [],
+  "absolute_metric_scale": "MISSING_MEASURED_ANCHOR",
+  "dense_mesh": "NOT_RUN",
+  "conclusion": "SPARSE_NOT_RELIABLE_ENOUGH_DO_NOT_RUN_DENSE"
+}

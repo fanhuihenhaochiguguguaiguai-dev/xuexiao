@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "scope": "Actual Blender import; finite nonplanar geometry, textures and export bounds only. Not full building, survey, independent likeness or Android runtime acceptance.",
+  "reference": {
+    "meshes": 2,
+    "triangles": 5543,
+    "lower_m": [
+      -28.349525451660156,
+      48.22871398925781,
+      4.359013557434082
+    ],
+    "upper_m": [
+      43.68515396118164,
+      77.79439544677734,
+      40.55463409423828
+    ],
+    "loaded_images": 1
+  },
+  "exports": {
+    "glb": {
+      "meshes": 2,
+      "triangles": 5543,
+      "lower_m": [
+        -28.349525451660156,
+        48.22871398925781,
+        4.359013557434082
+      ],
+      "upper_m": [
+        43.68515396118164,
+        77.79439544677734,
+        40.55463409423828
+      ],
+      "loaded_images": 1,
+      "passed": true,
+      "bounds_error_m": 0.0,
+      "sha256": "9c93f3ade74838ebc28005aec3f47fb70e420ed489008cff003d9a8343a4698a"
+    },
+    "fbx": {
+      "meshes": 2,
+      "triangles": 5543,
+      "lower_m": [
+        -28.349525451660156,
+        48.22871780395508,
+        4.359001636505127
+      ],
+      "upper_m": [
+        43.68515396118164,
+        77.79440307617188,
+        40.554622650146484
+      ],
+      "loaded_images": 1,
+      "passed": true,
+      "bounds_error_m": 1.1920928955078125e-05,
+      "sha256": "a2bef9593e387d20b19cfb7a9fa52076336b80d8f2bcdb1b6fed5728bc8ae1dd"
+    }
+  }
+}
