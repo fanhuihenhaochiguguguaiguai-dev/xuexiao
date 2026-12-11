@@ -33,7 +33,7 @@
       "loaded_images": 1,
       "passed": true,
       "bounds_error_m": 0.0,
-      "sha256": "9c93f3ade74838ebc28005aec3f47fb70e420ed489008cff003d9a8343a4698a"
+      "sha256": "42169abae94e3dfa3a60f9b26f1508096a6968977a15ed557ce57000a0248bb3"
     },
     "fbx": {
       "meshes": 2,
@@ -51,7 +51,7 @@
       "loaded_images": 1,
       "passed": true,
       "bounds_error_m": 1.1920928955078125e-05,
-      "sha256": "a2bef9593e387d20b19cfb7a9fa52076336b80d8f2bcdb1b6fed5728bc8ae1dd"
+      "sha256": "8ef59e9dbb3d0a2e809031d142ebac161661924ffae0c3ccbdd2ba53202ae9d2"
     }
   }
 }

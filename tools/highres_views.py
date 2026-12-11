@@ -12,6 +12,10 @@ SPECS={
  'library-aerial':{'scene':'scene_c5fd9763ca141592','yaw':-45,'pitch':-40,'fov':100,'width':4000,'height':3000},
  'bridge-library':{'scene':'scene_9c55ae29d225b8b9','yaw':45,'pitch':5,'fov':90,'width':3200,'height':2000},
 }
+batch_config_path=ROOT/'configs/exterior-batch.json'
+if batch_config_path.exists():
+ for name,spec in json.loads(batch_config_path.read_text())['views'].items():
+  if name not in SPECS:SPECS[name]=spec
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def mapping(spec,y0,rows,size):
  w,h=spec['width'],spec['height'];f=w/(2*math.tan(math.radians(spec['fov'])/2));yy,xx=np.mgrid[y0:y0+rows,:w].astype('float32');a=(xx+.5-w/2)/f;b=-(yy+.5-h/2)/f
@@ -22,7 +26,10 @@ def mapping(spec,y0,rows,size):
   faces[mask]=i;u[mask]=U[mask];v[mask]=V[mask]
  return faces,np.clip((u+1)*size/2-.5,0,size-1).astype('float32'),np.clip((v+1)*size/2-.5,0,size-1).astype('float32')
 def render(name):
- spec=SPECS[name];root=E.parse(ROOT/'.cache/public-tour.xml').getroot();scene=next(s for s in root.findall('scene') if s.get('name','').lower()==spec['scene']);image=next(i for i in scene.findall('image') if i.get('multires')=='true');level=max(image.findall('level'),key=lambda l:int(l.get('tiledimagewidth')));size=int(level.get('tiledimagewidth'));tile=int(image.get('tilesize'));template=level.find('cube').get('url');needed=set()
+ spec=SPECS[name];prior_report_path=ROOT/'reports/highres-inputs.json';prior_report=json.loads(prior_report_path.read_text()) if prior_report_path.exists() else {};prior=prior_report.get('views',{}).get(name);prior_output=CACHE/(name+'.jpg')
+ if prior and prior['spec']==spec and prior_report['source_config_sha256']==digest(ROOT/'.cache/public-tour.xml') and prior_output.exists() and digest(prior_output)==prior['output_sha256']:
+  print(json.dumps({'view':name,'status':'CACHED_OUTPUT','native_cube_edge':prior['native_cube_edge']}),flush=True);return
+ root=E.parse(ROOT/'.cache/public-tour.xml').getroot();scene=next(s for s in root.findall('scene') if s.get('name','').lower()==spec['scene']);image=next(i for i in scene.findall('image') if i.get('multires')=='true');level=max(image.findall('level'),key=lambda l:int(l.get('tiledimagewidth')));size=int(level.get('tiledimagewidth'));tile=int(image.get('tilesize'));template=level.find('cube').get('url');needed=set()
  for y0 in range(0,spec['height'],128):
   faces,u,v=mapping(spec,y0,min(128,spec['height']-y0),size)
   for U in [np.floor(u),np.ceil(u)]:
@@ -58,5 +65,13 @@ def render(name):
  output=CACHE/(name+'.jpg');cv2.imwrite(str(output),result,[cv2.IMWRITE_JPEG_QUALITY,97]);report_path=ROOT/'reports/highres-inputs.json';report=json.loads(report_path.read_text()) if report_path.exists() else {'source_config_url':json.loads((ROOT/'.cache/public-tour-config.json').read_text())['krp_xml'],'source_config_sha256':digest(ROOT/'.cache/public-tour.xml'),'originals_redistributed':False,'views':{}}
  report['views'][name]={'spec':spec,'native_cube_edge':size,'projection_focal_px':spec['width']/(2*math.tan(math.radians(spec['fov'])/2)),'requested_tiles':len(files),'new_downloads':sum(not r['cache_hit'] for c,p,r in files),'all_required_tiles_decoded_and_covered':True,'output_sha256':digest(output),'tiles':[r for c,p,r in files]};report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'view':name,'tiles':len(files),'native_cube_edge':size,'new_downloads':report['views'][name]['new_downloads']}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('views',nargs='+',choices=list(SPECS));args=p.parse_args()
- for name in args.views:render(name)
+ p=argparse.ArgumentParser();p.add_argument('views',nargs='*');p.add_argument('--batch',action='store_true');args=p.parse_args()
+ todo=list(json.loads(batch_config_path.read_text())['views']) if args.batch else args.views;assert todo and all(n in SPECS for n in todo);results=[]
+ for name in todo:
+  try:render(name);results.append({'view':name,'status':'READY'})
+  except Exception as error:
+   results.append({'view':name,'status':'FAILED','reason':str(error)});print(json.dumps(results[-1]),flush=True)
+   if isinstance(error,urllib.error.HTTPError) and error.code in [401,403]:break
+  budget=json.loads(batch_config_path.read_text()).get('maximum_tile_cache_bytes',314572800) if batch_config_path.exists() else 314572800
+  if sum(p.stat().st_size for p in CACHE.rglob('*.jpg'))>budget:results.append({'status':'STOPPED_CACHE_BUDGET','budget_bytes':budget});break
+ if args.batch:(ROOT/'reports/exterior-source-batch.json').write_text(json.dumps({'mode':'DIRECT_BATCH','requested':len(todo),'ready':sum(r['status']=='READY' for r in results),'results':results,'originals_redistributed':False,'model_building_completion':'NOT_IMPLIED'},ensure_ascii=False,indent=2)+'\n')

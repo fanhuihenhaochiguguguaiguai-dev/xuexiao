@@ -14,12 +14,21 @@
   "current_format_validation": "reports/export-validation.json",
   "triangles": 5543,
   "colmap_sparse_created": false,
-  "batch_expansion": "BLOCKED_UNTIL_COMPLETE_FIRST_BUILDING_AND_INDEPENDENT_VIEW_ACCEPTANCE",
+  "batch_expansion": "USER_AUTHORIZED_DIRECT_BATCH_SOURCE_PREPARATION_AND_RECONSTRUCTION; COMPLETE_MESH_NOT_IMPLIED",
   "next_high_value_task": "Use documented nearby independent ground stations and publicly available dimensional anchors to constrain the first building; do not repeat unchanged failed four-view reconstruction",
   "retained_limitations": [
     "photo foreground is still present in parts of texture",
     "captured light is static",
     "lower wings, stairs, back and unseen roof missing",
     "depth, curvature, camera level and scale partly estimated"
-  ]
+  ],
+  "native_photo_upgrade": {
+    "native_ground_cube_edge": 3200,
+    "native_aerial_cube_edge": 5760,
+    "texture_atlas": [
+      2760,
+      1380
+    ],
+    "geometry_completion": "UNCHANGED_PARTIAL_FRONT"
+  }
 }

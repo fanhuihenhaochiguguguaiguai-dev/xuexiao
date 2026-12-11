@@ -7,6 +7,9 @@ from shapely.ops import triangulate,unary_union
 from shapely import constrained_delaunay_triangles
 ROOT=Path(__file__).resolve().parents[1];C=json.loads((ROOT/'configs/library-front.json').read_text())
 im=cv2.imread(str(ROOT/'.cache/library-reference.jpg'));assert im.shape[:2]==(1200,2000)
+native_path=ROOT/'.cache/highres/library-ground.jpg';native=cv2.imread(str(native_path)) if native_path.exists() else None
+if native is not None:
+    input_report=json.loads((ROOT/'reports/highres-inputs.json').read_text())['views']['library-ground'];assert hashlib.sha256(native_path.read_bytes()).hexdigest()==input_report['output_sha256'];assert native.shape[:2]==(2400,4000)
 f=C['image']['focal_px'];pitch=math.radians(C['image']['pitch_degrees']);cp,sp=math.cos(pitch),math.sin(pitch)
 def ray(x,y):
     v=(600-y)/f;return np.array([(x-1000)/f,cp-v*sp,sp+v*cp])
@@ -70,9 +73,14 @@ parts=[facade,clerestory]+(list(shell.geoms) if hasattr(shell,'geoms') else [she
 for poly in parts:
     cv2.fillPoly(mask,[np.array(poly.exterior.coords,np.int32)],255)
     for ring in poly.interiors:cv2.fillPoly(mask,[np.array(ring.coords,np.int32)],0)
-atlas=im[140:830,540:1920].copy();atlas[mask[140:830,540:1920]==0]=[173,170,166]
+if native is not None:
+    atlas=native[280:1660,1080:3840].copy();native_mask=cv2.resize(mask[140:830,540:1920],(2760,1380),interpolation=cv2.INTER_NEAREST);atlas[native_mask==0]=[173,170,166]
+else:
+    atlas=im[140:830,540:1920].copy();atlas[mask[140:830,540:1920]==0]=[173,170,166]
 textures=ROOT/'models/textures';textures.mkdir(parents=True,exist_ok=True);cv2.imwrite(str(textures/'library-front-derived.jpg'),atlas,[cv2.IMWRITE_JPEG_QUALITY,94])
 spec={'vertices':vertices,'faces':faces,'uv':uv,'groups':groups,'canopy_faces':canopy_faces,'camera_height_m':camera_height,'camera_pitch_degrees':C['image']['pitch_degrees'],'profile':profile,'texture':'textures/library-front-derived.jpg','source_geometry':'NEW_EMPTY_SCENE_NO_PREVIOUS_MODEL_IMPORTED','scale':'USER_3.9M_RULE_NOT_MEASURED_1_TO_1','window_recesses':len(windows),'unknown_back':'NO_BACKSIDE_CREATED'}
 (ROOT/'.cache/front-mesh.json').write_text(json.dumps(spec))
 report={'status':'PHOTO_CONSTRAINED_GEOMETRY_PILOT','old_model_imported':False,'window_openings':len(windows),'canopy_segments':len(edge)-1,'user_scale_rule_m':3.9,'measured_scale_passed':False,'camera_height_inferred_m':camera_height,'calibration':vertical,'profile_fit_rms_m':float(np.sqrt(np.mean((np.polyval(curve,headings)-depths)**2))),'source_photo_sha256':hashlib.sha256((ROOT/'.cache/library-reference.jpg').read_bytes()).hexdigest(),'model_input_sha256':hashlib.sha256((ROOT/'.cache/front-mesh.json').read_bytes()).hexdigest(),'limitations':C['unknowns'],'independent_multiview_validation':'NOT_PASSED','pilot_failure_fixed':'Unconstrained triangulation left gaps next to openings; replaced by constrained triangles and bounded subdivision'}
 (ROOT/'reports/front-calibration.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'window_openings':len(windows),'faces':len(faces),'camera_height_m':camera_height}))
+if native is not None:
+    report['native_photo']={'source_sha256':input_report['output_sha256'],'native_cube_edge':input_report['native_cube_edge'],'atlas_dimensions':list(atlas.shape[1::-1]),'upscaled':False,'geometry_changed_by_resolution_upgrade':False};(ROOT/'reports/front-calibration.json').write_text(json.dumps(report,indent=2)+'\n')

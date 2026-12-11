@@ -1,0 +1,21 @@
+{
+  "fingerprint": "67aeb363b383df8111df871183db9667f1a26fdf020637dae3d584a71ebc08cf",
+  "identity": {
+    "tool": "4.2.1",
+    "driver": "761388304f18fcdd76ef28befed3e0a73a8d40d1d4e03ab34e6a9a8a68319a82",
+    "inputs": {
+      "library-ground": "26b940435df311e85ad6e7e4c5a08d62c5cf988181bbe8a46ef2d3a21db35b51",
+      "library-aerial": "c93b343a0d2ef7f4e5c8d1912e1c93d08d88b11c85cf3934ab6aaea6ec078adf",
+      "bridge-library": "107a032fe9802d357c59c2c88c69c812adb114b7c0130059b9e1889c3ca4d7c7"
+    }
+  },
+  "tool": "Official COLMAP 4.2.1",
+  "independent_stations": 3,
+  "source": "Public listed native 3200px/5760px tiles; not upscaled VR previews",
+  "sparse_gate_passed": false,
+  "models": [],
+  "metric_scale": "NOT_MEASURED",
+  "dense_mesh": "NOT_RUN",
+  "scope": "Sparse pose feasibility only; not a complete building or 1:1 acceptance",
+  "same_input_retries": 0
+}

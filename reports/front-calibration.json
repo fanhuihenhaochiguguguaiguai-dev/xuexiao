@@ -154,5 +154,15 @@
     "stair rise and tread"
   ],
   "independent_multiview_validation": "NOT_PASSED",
-  "pilot_failure_fixed": "Unconstrained triangulation left gaps next to openings; replaced by constrained triangles and bounded subdivision"
+  "pilot_failure_fixed": "Unconstrained triangulation left gaps next to openings; replaced by constrained triangles and bounded subdivision",
+  "native_photo": {
+    "source_sha256": "26b940435df311e85ad6e7e4c5a08d62c5cf988181bbe8a46ef2d3a21db35b51",
+    "native_cube_edge": 3200,
+    "atlas_dimensions": [
+      2760,
+      1380
+    ],
+    "upscaled": false,
+    "geometry_changed_by_resolution_upgrade": false
+  }
 }

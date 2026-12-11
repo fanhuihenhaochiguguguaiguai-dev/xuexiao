@@ -1,0 +1,442 @@
+{
+  "mode": "DIRECT_BATCH_WITH_FINAL_ACCEPTANCE_NO_PILOT_PROMOTION",
+  "source": "Public krpano scene initial views; original native tiles, no new web scan",
+  "views": {
+    "scene_a449101eb4c7b224": {
+      "scene": "scene_a449101eb4c7b224",
+      "title": "校园南门",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_2aefcd89c89ae196": {
+      "scene": "scene_2aefcd89c89ae196",
+      "title": "杏坛路",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_6f3716af6ea11621": {
+      "scene": "scene_6f3716af6ea11621",
+      "title": "办公楼A座",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_cfa8557492f97467": {
+      "scene": "scene_cfa8557492f97467",
+      "title": "办公楼B座",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_6a250e445730578a": {
+      "scene": "scene_6a250e445730578a",
+      "title": "环南路",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_6d97932898a28489": {
+      "scene": "scene_6d97932898a28489",
+      "title": "惟志湖",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_14639954a942a1c0": {
+      "scene": "scene_14639954a942a1c0",
+      "title": "惟勤湖",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "library-ground": {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "title": "图书馆南广场",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_b23e3d2ca51be88c": {
+      "scene": "scene_b23e3d2ca51be88c",
+      "title": "图书馆天井",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_87cc780c51a72754": {
+      "scene": "scene_87cc780c51a72754",
+      "title": "环南路西",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_bbfe911158d01021": {
+      "scene": "scene_bbfe911158d01021",
+      "title": "环南路与环西路口",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_82fe897aff65a686": {
+      "scene": "scene_82fe897aff65a686",
+      "title": "致能楼西",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_640a2ecc3a93f967": {
+      "scene": "scene_640a2ecc3a93f967",
+      "title": "砺志楼西",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_4ced676a1d8f3afd": {
+      "scene": "scene_4ced676a1d8f3afd",
+      "title": "环西路与环北路",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_af10c52a75313397": {
+      "scene": "scene_af10c52a75313397",
+      "title": "体育场入口",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_34656fcf113110f3": {
+      "scene": "scene_34656fcf113110f3",
+      "title": "体育场观礼台中央",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_28ea3e6c013eab33": {
+      "scene": "scene_28ea3e6c013eab33",
+      "title": "体育场观礼台",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_3540f3f08689a340": {
+      "scene": "scene_3540f3f08689a340",
+      "title": "足球场",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_c5206e274222f4aa": {
+      "scene": "scene_c5206e274222f4aa",
+      "title": "网球场",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_5bebc6fd823a058b": {
+      "scene": "scene_5bebc6fd823a058b",
+      "title": "篮球场",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_268bfa81cf17c0aa": {
+      "scene": "scene_268bfa81cf17c0aa",
+      "title": "樟桂大道",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_7de3eee09535b3bd": {
+      "scene": "scene_7de3eee09535b3bd",
+      "title": "环北路",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_beb5603a649ec2d3": {
+      "scene": "scene_beb5603a649ec2d3",
+      "title": "商圣范蠡雕像",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "bridge-library": {
+      "scene": "scene_9c55ae29d225b8b9",
+      "title": "石桥",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_c3618ba55d159f7c": {
+      "scene": "scene_c3618ba55d159f7c",
+      "title": "砺志楼北侧",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_72196154d257a88b": {
+      "scene": "scene_72196154d257a88b",
+      "title": "砺志楼5",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_b1d3e69d6c7c62ab": {
+      "scene": "scene_b1d3e69d6c7c62ab",
+      "title": "砺志楼4",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_6c4f91358a051915": {
+      "scene": "scene_6c4f91358a051915",
+      "title": "砺志楼3",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_07c8e74cb2494ce1": {
+      "scene": "scene_07c8e74cb2494ce1",
+      "title": "致能楼2",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_c75c513f25818b6b": {
+      "scene": "scene_c75c513f25818b6b",
+      "title": "致能楼1",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_826098de4f24259d": {
+      "scene": "scene_826098de4f24259d",
+      "title": "致东路",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_d82e1ed36e8be7bd": {
+      "scene": "scene_d82e1ed36e8be7bd",
+      "title": "乐群楼（宿舍）",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_bbddbfd202e8965b": {
+      "scene": "scene_bbddbfd202e8965b",
+      "title": "校园北门口",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_936937a0effef637": {
+      "scene": "scene_936937a0effef637",
+      "title": "亭子",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_9d33bfd498327cf2": {
+      "scene": "scene_9d33bfd498327cf2",
+      "title": "味邦美食城外",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_9f4d093c2a78c406": {
+      "scene": "scene_9f4d093c2a78c406",
+      "title": "南大门航拍",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_153c98536fe07bea": {
+      "scene": "scene_153c98536fe07bea",
+      "title": "北大门航拍",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "library-aerial": {
+      "scene": "scene_c5fd9763ca141592",
+      "title": "图书馆航拍",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    },
+    "scene_7c605a34773a3496": {
+      "scene": "scene_7c605a34773a3496",
+      "title": "体育场航拍",
+      "yaw": 0.0,
+      "pitch": -0.0,
+      "fov": 90,
+      "width": 2560,
+      "height": 1600
+    }
+  },
+  "excluded": [
+    {
+      "scene": "scene_c445759d115b23d6",
+      "title": "a座大厅",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_83e7ff3cd4ef0d14",
+      "title": "b座大厅",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_ce7d108c961f96d4",
+      "title": "图书馆大厅",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_ebec26f2544053f8",
+      "title": "图书馆一楼阅读区",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_3f9ede8a142674c5",
+      "title": "图书馆电子阅览室_equi",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_722c8dab25953248",
+      "title": "图书馆3楼阅读区",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_be94b824903c62d8",
+      "title": "宿舍",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_81ab06ef2d0e0075",
+      "title": "办学成果展",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_5a1df9c2d051f27b",
+      "title": "办学成果展2",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_1b18ffeb0942c054",
+      "title": "味邦餐厅",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_4fec8bef99ed6043",
+      "title": "学术报告厅",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_01f4532844a151fb",
+      "title": "实训教室1",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_5124f94aae8f8c7c",
+      "title": "实训教室2",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_e45ca11620ab4546",
+      "title": "普通教室",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    },
+    {
+      "scene": "scene_1a0d9167e50490e4",
+      "title": "苹果教室",
+      "reason": "INDOOR_OR_AMBIGUOUS_NOT_EXTERNAL_MODEL_INPUT"
+    }
+  ],
+  "maximum_tile_cache_bytes": 314572800,
+  "sparse_options": {
+    "max_image_size": 2560,
+    "max_num_features": 6144,
+    "threads": 4,
+    "device": "CPU"
+  },
+  "full_campus_model_status": "NOT_COMPLETE_SOURCE_PREPARATION_ONLY"
+}
