@@ -1,0 +1,33 @@
+{
+  "url": "https://henan-jingmao-exterior-rebuild.earthyaspen11.chatgpt.site",
+  "native_publication": "SUCCEEDED",
+  "browser_gpu_validation": false,
+  "china_network_validation": false,
+  "files": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "35c8672f1d9853c34e3b26022e45804f87cc9ee0f813c69f1a71fec0591201b8",
+      "matches_current_source": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "sha256": "cef5e3931715338ee0e385e3f7d5d0540ba546e8d3c57fd14e4cfcc24d06b8d0",
+      "matches_current_source": true
+    },
+    {
+      "path": "assets/campus.json",
+      "status": 200,
+      "sha256": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
+      "matches_current_source": true
+    },
+    {
+      "path": "assets/campus.glb",
+      "status": 200,
+      "sha256": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
+      "matches_current_source": true
+    }
+  ],
+  "anonymous_asset_access": true
+}

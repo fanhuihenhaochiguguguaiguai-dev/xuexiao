@@ -1,0 +1,31 @@
+{
+  "id": "appgdep_6b1b6f60da4081918cb92647e1f786b0",
+  "project_id": "appgprj_6b1b689a24648191b04b62f94a80ad98",
+  "title": "河南经贸校园 · 独立外观重建",
+  "version_id": "appgprj_6b1b689a24648191b04b62f94a80ad98~appgver_236c0b9cccc8819190f80a90625dac72",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://henan-jingmao-exterior-rebuild.earthyaspen11.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b1b6f60da4081918cb92647e1f786b0",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-11T03:35:15.513728+00:00",
+  "site_version_number": 1,
+  "access_mode": "public",
+  "canonical_branch": "rebuild/exterior-20261211",
+  "canonical_source_commit": "da7392b6eb9c9358a9aa03e6c4157f10f18ca67f",
+  "site_source_commit": "84b1c8df068d9fcf5008e5b217fe44ed5fb0eb58",
+  "archive_sha256": "af08dd36319dbf158181df01886083dc0a14d72c4072986929eb1e3664ad64aa",
+  "verification": {
+    "native_publication": "SUCCEEDED",
+    "anonymous_http_assets": "reports/public-web-check.json; HTTP 200 and current source hashes matched",
+    "model_formats": "reports/campus-reimport.json",
+    "engine_resource_ingestion": "reports/web-engine-check.json; Null device, not GPU",
+    "browser_graphics": "NOT_VERIFIED",
+    "android_hardware_performance": "NOT_VERIFIED",
+    "china_network": "NOT_VERIFIED"
+  },
+  "quality": "WHOLE_CAMPUS_REFERENCE_EXTERIOR_WITH_ESTIMATES_NOT_SURVEYED_1_TO_1"
+}

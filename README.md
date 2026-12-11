@@ -2,7 +2,7 @@
 
 按用户最新要求直接批量组装，并交付独立网页。本工程从空场景重建，没有导入旧版main的校园网格或游戏代码。正式可编辑场景为 `models/HenanCampus.blend`；`LibraryExterior.blend` 为同一工程内的图书馆来源资产。
 
-当前是覆盖校园地图范围的外观浏览初版，**没有达到精确测绘1∶1或全校照片级真实的最终标准**。实际线上网址和版本以 `reports/web-deployment.json` 为准。
+当前是覆盖校园地图范围的外观浏览初版，**没有达到精确测绘1∶1或全校照片级真实的最终标准**。已发布独立新网页：[打开整校外观版](https://henan-jingmao-exterior-rebuild.earthyaspen11.chatgpt.site/)。当前保存版本1，公开匿名HTML、JS、JSON、GLB均返回200且与当前构建哈希一致；部署记录见 `reports/web-deployment.json`。
 
 ![整校模型实际Blender渲染](previews/campus-overview.png)
 

@@ -10,7 +10,8 @@
     "measured_1_to_1": "NOT_PASSED",
     "independent_multiview_reconstruction": "NOT_PASSED",
     "mobile_runtime": "NOT_TESTED",
-    "browser_runtime": "NOT_VERIFIED"
+    "browser_runtime": "NOT_VERIFIED",
+    "anonymous_static_asset_access": "PASSED_HTTP_200_AND_CURRENT_HASHES"
   },
   "current_format_validation": "reports/export-validation.json",
   "triangles": 5543,
@@ -31,5 +32,6 @@
       1380
     ],
     "geometry_completion": "UNCHANGED_PARTIAL_FRONT"
-  }
+  },
+  "public_deployment": "reports/web-deployment.json"
 }
