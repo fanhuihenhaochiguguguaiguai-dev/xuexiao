@@ -2,7 +2,11 @@
 
 按用户最新要求直接批量组装，并交付独立网页。本工程从空场景重建，没有导入旧版main的校园网格或游戏代码。正式可编辑场景为 `models/HenanCampus.blend`；`LibraryExterior.blend` 为同一工程内的图书馆来源资产。
 
-当前是覆盖校园地图范围的外观浏览初版，**没有达到精确测绘1∶1或全校照片级真实的最终标准**。已发布独立新网页：[打开整校外观版](https://henan-jingmao-exterior-rebuild.earthyaspen11.chatgpt.site/)。当前保存版本1，公开匿名HTML、JS、JSON、GLB均返回200且与当前构建哈希一致；部署记录见 `reports/web-deployment.json`。
+当前是覆盖校园地图范围的外观浏览初版，**没有达到精确测绘1∶1或全校照片级真实的最终标准**。已发布独立新网页：[打开整校外观版](https://henan-jingmao-exterior-rebuild.earthyaspen11.chatgpt.site/)。部署版本及公开资源校验见 `reports/web-deployment.json`、`reports/public-web-check.json`。
+
+本次修复了PlayCanvas雾效只读属性赋值导致的初始化中断，网页与回归检查现在共用场景初始化代码。入口调整为图书馆实拍前立面近景；保留全校总览、横屏全屏和兼容模式。清理52处广场或水域内错误树木位置，其余221处改用校园照片提取的树木贴片并进行GPU实例化；位置及树高仍为估计。树木替换发生在网页加载时，正式Blender底稿未覆盖。
+
+![图书馆入口相机的实际模型渲染，非网页截图](previews/entry-camera-model.png)
 
 ![整校模型实际Blender渲染](previews/campus-overview.png)
 
@@ -19,7 +23,7 @@
 | 检查 | 结果 |
 | --- | --- |
 | 整批模型实际导出与再导入 | GLB、FBX中20个建筑ID、纹理解码、有限坐标与1毫米导出边界一致性通过，见reports/campus-reimport.json |
-| 实际引擎资源加载 | PlayCanvas真实解析GLB、CPU解码纹理、创建实体、Null设备渲染遍历及导航逻辑通过，见reports/web-engine-check.json |
+| 实际引擎资源加载 | PlayCanvas真实解析GLB、CPU解码纹理、创建实体、共享初始化、Null设备渲染遍历及导航逻辑通过；三种横竖屏尺寸的取景计算通过，见reports/web-engine-check.json |
 | 实际模型画面 | 上图为Cycles CPU实际渲染，不冒充网页截图 |
 | 浏览器图形及实体安卓 | 此会话无可控制浏览器；未做真实GPU画面、手机FPS、温升耗电验收 |
 | 准确外观及尺寸 | 图书馆仍有缺失和推断，其余楼栋为参考风格复用；不可称全校实景完全还原 |

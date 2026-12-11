@@ -3,14 +3,80 @@
   "scope": "Actual PlayCanvas GLB parser, CPU image decoder, entity creation, null-device render traversal and navigation logic; no browser/GPU/Android performance acceptance",
   "buildingEntities": 20,
   "imagesDecoded": 2,
-  "renderComponents": 42,
+  "renderComponents": 43,
   "sourceAssetBytes": 6628052,
   "sourceHashes": {
     "dist/assets/campus.glb": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
     "dist/assets/campus.json": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
-    "dist/app.js": "cef5e3931715338ee0e385e3f7d5d0540ba546e8d3c57fd14e4cfcc24d06b8d0",
-    "navigation.js": "ea022dee786bb28ef71bf5754837b4a3c886713fc5b29d223ef414bee55f57fa"
+    "dist/app.js": "c2e15d8b2162b3532d316a36e71849eb6762a7f14ca49c75af05ab8df229a268",
+    "navigation.js": "ea022dee786bb28ef71bf5754837b4a3c886713fc5b29d223ef414bee55f57fa",
+    "scene-runtime.js": "3c7f4de7e4f4b5f22fedd704c0849648c4b1413d7deca853d41ec21fe7fc0f1b",
+    "dist/index.html": "a2fdb434058a7754f9972f3001c7f6cf061b7eaf01797d78673a83e3a827495d",
+    "dist/style.css": "b62f5cc927aed0c4f58b31ddc08be0d8b9b4b2868fcf6fd3cf79cbdb4f2510d3",
+    "photo-trees.js": "566ca77dd76fe6a8910f14fd0505fd1861ec5bbdeac28a617bad3eb2bacf43cd",
+    "dist/assets/trees.json": "f799c98b92a4fe37d2b5037edfa66fc08746e71a1ecdd40df1df11701da395ca",
+    "dist/assets/campus-tree.png": "94d0431112aa9d45b7718ddda46e38fe6180e6a4d7a1b6d4f7824882ed8e4b07"
   },
+  "photoTrees": {
+    "instances": 221,
+    "removed": 52,
+    "oldConesDisabled": true
+  },
+  "startupRegressionReproduced": "Cannot set property fog of #<Scene> which has only a getter",
+  "sharedStartupPassed": true,
+  "viewportChecks": [
+    {
+      "width": 915,
+      "height": 412,
+      "overviewFits": true,
+      "frontVisible": true,
+      "libraryHeading": 34.29584482237932,
+      "camera": [
+        115.69416809082031,
+        2,
+        141.09735107421875
+      ],
+      "target": [
+        75.62257766723633,
+        22.45682382583618,
+        82.34544944763184
+      ]
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "overviewFits": true,
+      "frontVisible": true,
+      "libraryHeading": 34.29584482237932,
+      "camera": [
+        194.2005615234375,
+        2,
+        256.20135498046875
+      ],
+      "target": [
+        75.62257766723633,
+        22.45682382583618,
+        82.34544944763184
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overviewFits": true,
+      "frontVisible": true,
+      "libraryHeading": 34.29584482237932,
+      "camera": [
+        115.69416809082031,
+        2,
+        141.09735107421875
+      ],
+      "target": [
+        75.62257766723633,
+        22.45682382583618,
+        82.34544944763184
+      ]
+    }
+  ],
   "webgpuPreferred": true,
   "hardwarePerformance": "NOT_VERIFIED",
   "browserInteraction": "NOT_VERIFIED_NO_BROWSER_CONTROL_IN_THIS_SESSION"

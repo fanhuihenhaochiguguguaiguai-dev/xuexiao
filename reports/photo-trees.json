@@ -1,0 +1,12 @@
+{
+  "photo_source_sha256": "26b940435df311e85ad6e7e4c5a08d62c5cf988181bbe8a46ef2d3a21db35b51",
+  "original_procedural_trees": 273,
+  "photo_tree_instances": 221,
+  "removed_from_plaza_or_water": 52,
+  "cutout_dimensions": [
+    250,
+    360
+  ],
+  "foreground_is_game_geometry": false,
+  "method": "Two crossed alpha-tested photo planes, hardware instanced; no claim of scanned trees"
+}

@@ -1,0 +1,75 @@
+{
+  "build": "scene-landscape-2",
+  "verified_at_utc": "2026-12-11T04:09:29.435802+00:00",
+  "root_cause": "PlayCanvas Scene.fog is getter-only; assigning a string interrupted page startup before model loading.",
+  "original_error_reproduced": "Cannot set property fog of #<Scene> which has only a getter",
+  "fix": "Shared scene-runtime.js sets scene.fog.type and is used by page and regression check.",
+  "shared_startup_passed": true,
+  "first_frame_gate": "Loading panel closes after postrender, with 15-second timeout and retry/compatible-mode controls.",
+  "viewport_checks": [
+    {
+      "width": 915,
+      "height": 412,
+      "overviewFits": true,
+      "frontVisible": true,
+      "libraryHeading": 34.29584482237932,
+      "camera": [
+        115.69416809082031,
+        2,
+        141.09735107421875
+      ],
+      "target": [
+        75.62257766723633,
+        22.45682382583618,
+        82.34544944763184
+      ]
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "overviewFits": true,
+      "frontVisible": true,
+      "libraryHeading": 34.29584482237932,
+      "camera": [
+        194.2005615234375,
+        2,
+        256.20135498046875
+      ],
+      "target": [
+        75.62257766723633,
+        22.45682382583618,
+        82.34544944763184
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overviewFits": true,
+      "frontVisible": true,
+      "libraryHeading": 34.29584482237932,
+      "camera": [
+        115.69416809082031,
+        2,
+        141.09735107421875
+      ],
+      "target": [
+        75.62257766723633,
+        22.45682382583618,
+        82.34544944763184
+      ]
+    }
+  ],
+  "fullscreen": "Fullscreen request plus optional landscape orientation lock; manual rotation remains supported if browser rejects lock.",
+  "photo_tree_instances": 221,
+  "erroneous_tree_positions_removed": 52,
+  "runtime_tree_geometry": "Two crossed alpha-tested photo planes per instance, not scanned tree meshes; original Blender bottom layer retained.",
+  "unchanged_campus_glb_sha256": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
+  "entry_preview": {
+    "path": "previews/entry-camera-model.png",
+    "type": "Actual Blender Cycles CPU model render, not browser screenshot",
+    "sha256": "30f907871537df9e73642346a0446fe874371d3ed8c5a0116501c3ff18b1aed0"
+  },
+  "browser_graphics": "NOT_VERIFIED_NO_BROWSER_CONTROL",
+  "android_hardware_performance": "NOT_VERIFIED",
+  "photorealistic_complete_1_to_1": "NOT_ACHIEVED"
+}
