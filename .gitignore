@@ -1,0 +1,7 @@
+.cache/
+.venv/
+node_modules/
+__pycache__/
+*.log
+*.blend1
+.env*

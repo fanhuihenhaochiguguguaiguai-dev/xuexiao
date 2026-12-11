@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "originals_public": false,
+  "entries": [
+    {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "face": "f",
+      "sha256": "22778a94bed0a38247034dbf8f2b2cc7b6f7a40cc506a4180ab0407b5dfc906c",
+      "cache_hit": false,
+      "bytes": 416622
+    },
+    {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "face": "b",
+      "sha256": "35f3847617e40ff1fe756606a4f0b8853069fc135ac9fe7e4661853b3fd8d95e",
+      "cache_hit": false,
+      "bytes": 518539
+    },
+    {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "face": "l",
+      "sha256": "03ab00350f1bb74455bc38c18abff644a150b986c5ba24d9c0877f40ad74e9ff",
+      "cache_hit": false,
+      "bytes": 500926
+    },
+    {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "face": "r",
+      "sha256": "61246e7103efe752816ab34dd0eba572b950dd29626b98c1fc65607c02a8fded",
+      "cache_hit": false,
+      "bytes": 469156
+    },
+    {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "face": "u",
+      "sha256": "a0ce9fb0adef666279968357ffa238b89fda437b25bfd0e0685a8ad7730cded8",
+      "cache_hit": false,
+      "bytes": 125199
+    },
+    {
+      "scene": "scene_ef8a1b1d35eefd7f",
+      "face": "d",
+      "sha256": "a4b0f80cf38d1da13f632fe896b670e3413f31e0da34c4b8b33843bf6f68d355",
+      "cache_hit": false,
+      "bytes": 829740
+    },
+    {
+      "scene": "scene_c5fd9763ca141592",
+      "face": "f",
+      "sha256": "3d328caf6f8f91be7d1eeced2b694ee6129a4d394647963dee80d80a291cd2be",
+      "cache_hit": false,
+      "bytes": 373412
+    },
+    {
+      "scene": "scene_c5fd9763ca141592",
+      "face": "b",
+      "sha256": "04559e9d065c911fca14621d5c74fd15a9ab9117842c969457291b7084fcc8f5",
+      "cache_hit": false,
+      "bytes": 373649
+    },
+    {
+      "scene": "scene_c5fd9763ca141592",
+      "face": "l",
+      "sha256": "cd2630f6c248779c6765a642f6e0d57a4a1bae55df75d722955a9ef851cd204c",
+      "cache_hit": false,
+      "bytes": 373529
+    },
+    {
+      "scene": "scene_c5fd9763ca141592",
+      "face": "r",
+      "sha256": "581e287fc1065a61ff9b4733baa9ba78e56c67e2e2b3422200253e6d4cd61ebd",
+      "cache_hit": false,
+      "bytes": 380752
+    },
+    {
+      "scene": "scene_c5fd9763ca141592",
+      "face": "u",
+      "sha256": "4cec8da5dd9148138a3066d3ab789abfb28947032c978afe37907de5478a9e02",
+      "cache_hit": false,
+      "bytes": 149629
+    },
+    {
+      "scene": "scene_c5fd9763ca141592",
+      "face": "d",
+      "sha256": "7a205ae3aa4b3559f03b1be8e354bd360d0138c942bf852f9c6cb519aa2cf7ff",
+      "cache_hit": false,
+      "bytes": 350944
+    }
+  ]
+}
