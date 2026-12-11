@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "f",
+      "ratio_matches": 104,
+      "fundamental_inliers": 54
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "b",
+      "ratio_matches": 146,
+      "fundamental_inliers": 85
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "l",
+      "ratio_matches": 82,
+      "fundamental_inliers": 44
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "r",
+      "ratio_matches": 89,
+      "fundamental_inliers": 43
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "f",
+      "ratio_matches": 33,
+      "fundamental_inliers": 15
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "b",
+      "ratio_matches": 15,
+      "fundamental_inliers": 10
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "l",
+      "ratio_matches": 87,
+      "fundamental_inliers": 36
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "r",
+      "ratio_matches": 297,
+      "fundamental_inliers": 200
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "f",
+      "ratio_matches": 60,
+      "fundamental_inliers": 28
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "b",
+      "ratio_matches": 84,
+      "fundamental_inliers": 20
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "l",
+      "ratio_matches": 156,
+      "fundamental_inliers": 48
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "r",
+      "ratio_matches": 112,
+      "fundamental_inliers": 57
+    }
+  ],
+  "scope": "New neighboring viewpoints only; 2D epipolar candidates, not a mesh or calibrated reconstruction",
+  "warning": "Raw forward ratio + fundamental counts include many-to-one repeated-window false matches; cannot be used as accepted 3D evidence",
+  "mutual_check_example": {
+    "scene": "scene_6f3716af6ea11621",
+    "face": "r",
+    "forward_fundamental_inliers": 200,
+    "mutual_unique_matches": 1
+  }
+}

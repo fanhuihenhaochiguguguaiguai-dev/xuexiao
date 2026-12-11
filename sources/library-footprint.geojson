@@ -1,0 +1,54 @@
+{
+  "type": "Feature",
+  "properties": {
+    "osm_way_id": 574483825,
+    "source_url": "https://www.openstreetmap.org/way/574483825",
+    "source_timestamp": "2018-03-29T13:10:19Z",
+    "license": "ODbL 1.0; OpenStreetMap contributors",
+    "identity": "LIBRARY_CANDIDATE_CONTEXT_AND_OLD_INDEX_MATCH_NOT_SURVEY",
+    "source_geometry": "ORIGINAL_2D_OSM_ONLY_NO_OLD_MESH"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          113.7918,
+          34.8016884
+        ],
+        [
+          113.7920479,
+          34.8016985
+        ],
+        [
+          113.7924179,
+          34.8019054
+        ],
+        [
+          113.7925317,
+          34.802089
+        ],
+        [
+          113.7930318,
+          34.8014848
+        ],
+        [
+          113.7928123,
+          34.8014948
+        ],
+        [
+          113.7924138,
+          34.8012879
+        ],
+        [
+          113.7923122,
+          34.8010775
+        ],
+        [
+          113.7918,
+          34.8016884
+        ]
+      ]
+    ]
+  }
+}

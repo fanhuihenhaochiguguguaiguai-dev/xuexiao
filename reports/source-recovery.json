@@ -1,6 +1,10 @@
 {
   "passed": true,
   "originals_public": false,
+  "current_call": {
+    "requested_faces": 18,
+    "new_downloads": 18
+  },
   "entries": [
     {
       "scene": "scene_6d97932898a28489",
@@ -169,6 +173,132 @@
       "sha256": "7a205ae3aa4b3559f03b1be8e354bd360d0138c942bf852f9c6cb519aa2cf7ff",
       "cache_hit": true,
       "bytes": 350944
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "f",
+      "sha256": "d1de10c8e76705aacfe3ec4ddb2e8c73b4e7800f489d09610915be00921cee34",
+      "cache_hit": false,
+      "bytes": 463266
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "b",
+      "sha256": "e6d75d540f1dae83280cae3e1b0335a2f341572e6be2b530c1a6b03aa87418e0",
+      "cache_hit": false,
+      "bytes": 466335
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "l",
+      "sha256": "e7342fd84f136de507c941df2df5616b6b328a2588637badf796e71c44bf7f72",
+      "cache_hit": false,
+      "bytes": 529785
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "r",
+      "sha256": "22f9540d95b8ca1e700ce9177abd5236c7fc8ea5b8b98a696e064c994bb66bbe",
+      "cache_hit": false,
+      "bytes": 470104
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "u",
+      "sha256": "789f54aaf32f6168af177012f41bcd9689e9a768dbcb7ff78248f6e68617b5f5",
+      "cache_hit": false,
+      "bytes": 128185
+    },
+    {
+      "scene": "scene_2aefcd89c89ae196",
+      "face": "d",
+      "sha256": "93803f98d76d5733f355003298b69ac0d2c0829847eaa845e4179a813863ed86",
+      "cache_hit": false,
+      "bytes": 743466
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "f",
+      "sha256": "ed67cc07b1051f6670d3a92fd2a306c6a937dda133a03b1f4b47eb3d8b583109",
+      "cache_hit": false,
+      "bytes": 516616
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "b",
+      "sha256": "2b28371fe48609eb1df6aa0237afa93723a7c95db62f5f822c618f7ae5db0866",
+      "cache_hit": false,
+      "bytes": 677528
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "l",
+      "sha256": "c00114288ecef5bb61711a598c306162c183ab5bd64af91f239a2c9e6e02cf44",
+      "cache_hit": false,
+      "bytes": 522232
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "r",
+      "sha256": "9b41c55ecf1c3e4a9b96f250db7f974ac42ab89704988029336110ea876cabc1",
+      "cache_hit": false,
+      "bytes": 711613
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "u",
+      "sha256": "f55250415e041ee52c20ab3d84391858619259f15b603f46d9da173663556d65",
+      "cache_hit": false,
+      "bytes": 273626
+    },
+    {
+      "scene": "scene_6f3716af6ea11621",
+      "face": "d",
+      "sha256": "97ee307d0db4311c22612842b339badba679efd687855e52bdba526de55af9bd",
+      "cache_hit": false,
+      "bytes": 594869
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "f",
+      "sha256": "057818272d1f4c9b6e02ba7f569203204bd0574c05be96310b46338407a0d460",
+      "cache_hit": false,
+      "bytes": 800446
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "b",
+      "sha256": "94a96ae649835187d3bb9f5d1ae7bece1dac531c6db3ec57465e626d0a414c36",
+      "cache_hit": false,
+      "bytes": 665343
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "l",
+      "sha256": "9e97bbc7be7e81bccb2eb52de07a47baf7f0ba9a06effd6721ec7a17e06b23d8",
+      "cache_hit": false,
+      "bytes": 640459
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "r",
+      "sha256": "fa8a1be7f11d55f999f28ae8c56b037ce45e4d9559af3fa5caecacee6f7bc1f1",
+      "cache_hit": false,
+      "bytes": 718273
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "u",
+      "sha256": "e9548c8b9148f65c9b5ff4c9d344aa8b9f07126988cfbc0f187c8c25040a0275",
+      "cache_hit": false,
+      "bytes": 151927
+    },
+    {
+      "scene": "scene_9c55ae29d225b8b9",
+      "face": "d",
+      "sha256": "7ead8b6b4781fd555385773917d96bc3e37a7964e09091bb63cec67e0f795910",
+      "cache_hit": false,
+      "bytes": 773109
     }
   ]
 }

@@ -1,0 +1,3991 @@
+{
+  "source_config_url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/xml/fbb5a1edcc5541a1aef1a8c02505ef64/2B89E1F8B87D40AD.xml",
+  "source_config_sha256": "c6934f611506e9eb5d1bf936f5ebc00a7fc86ea8bb3cd0dd26ffe7253fcf04ea",
+  "originals_redistributed": false,
+  "views": {
+    "library-ground": {
+      "spec": {
+        "scene": "scene_ef8a1b1d35eefd7f",
+        "yaw": -135,
+        "pitch": 10,
+        "fov": 90,
+        "width": 4000,
+        "height": 2400
+      },
+      "native_cube_edge": 3200,
+      "projection_focal_px": 2000.0000000000002,
+      "requested_tiles": 42,
+      "new_downloads": 0,
+      "all_required_tiles_decoded_and_covered": true,
+      "output_sha256": "26b940435df311e85ad6e7e4c5a08d62c5cf988181bbe8a46ef2d3a21db35b51",
+      "tiles": [
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/1/l3_b_1_4.jpg",
+          "sha256": "72d62d3d5765ad85598243d97d6ebbf534941eefe5b5947131eca401df12da5d",
+          "bytes": 23754,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/1/l3_b_1_5.jpg",
+          "sha256": "1e559ae78b34577931d76d93395b19ba9814dd3df4322f4b80eb6e9dbc5a60b8",
+          "bytes": 23638,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/1/l3_b_1_6.jpg",
+          "sha256": "aa88b0675a85024ba0a3d723631f335430110e4aa0c85b917a95c6693f0d5923",
+          "bytes": 19989,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/1/l3_b_1_7.jpg",
+          "sha256": "101db68a2e0108c9716e8e510b5ba6ae75a4fab513450bd9f66b59126f7d689e",
+          "bytes": 5251,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/2/l3_b_2_3.jpg",
+          "sha256": "6ce884596e024028b6adca3c1880f054423d50235a634587501aef48c03c289d",
+          "bytes": 20057,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/2/l3_b_2_4.jpg",
+          "sha256": "4674ffcff4aa4d7b4e5ed93e0a59993056425c286665bfbcabd766f1f5793652",
+          "bytes": 22277,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/2/l3_b_2_5.jpg",
+          "sha256": "3ef8df51c3d61d0d9b37798136bfdeb113cc70991ffd0275cdb4afad863d87ae",
+          "bytes": 31512,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/2/l3_b_2_6.jpg",
+          "sha256": "b0193db9ca7ee09a1c97ac3a597833e3de9cbc8499ebf814e6bd774ada504b39",
+          "bytes": 42150,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/2/l3_b_2_7.jpg",
+          "sha256": "2cc722e3daed941646e1766f5ae5e5e9d46480c63bd234b76ebad0bdbd5411b4",
+          "bytes": 12909,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/3/l3_b_3_4.jpg",
+          "sha256": "6b8f191677323f75c6d39a72bfc7825a0fea46c7bf677ffb30878d2b5374dc33",
+          "bytes": 40630,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/3/l3_b_3_5.jpg",
+          "sha256": "404eba74afac10d09e84993ba9df72c949c8bd35a26edf1961044344abd9de3d",
+          "bytes": 40502,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/3/l3_b_3_6.jpg",
+          "sha256": "c390e0cbdd86e688e4aac207c4483c99dfb7e2397986e6388555c7c7db0a04a1",
+          "bytes": 43825,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/3/l3_b_3_7.jpg",
+          "sha256": "74f0dc0dfa9a7287152eb2b6d891fe730f0c6d1575906305871ef02a26bac590",
+          "bytes": 12756,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/4/l3_b_4_4.jpg",
+          "sha256": "b14e2086af3aa1b2e25081cbd6f350f237f278e49cc16a96dd04e24d1aee4882",
+          "bytes": 46229,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/4/l3_b_4_5.jpg",
+          "sha256": "8e0f707dd3e12b8260523b142f8050e8ea526f35cfa7ff27479abb5dcb7355c5",
+          "bytes": 41227,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/4/l3_b_4_6.jpg",
+          "sha256": "c68eb171842daff42606782b4a40c19c0fa4e6cfbf2dd122b209e50a052c4fe3",
+          "bytes": 33393,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/4/l3_b_4_7.jpg",
+          "sha256": "ea547b13dccc32cdac8175d488e589d87037c0c1a0a0bb9b135196fbc1f58eb7",
+          "bytes": 7505,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/5/l3_b_5_4.jpg",
+          "sha256": "cd31b54f6d74a87dc808a8c7f6eb025716c3cfbf7195483a14de6b696237eaa3",
+          "bytes": 54212,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/5/l3_b_5_5.jpg",
+          "sha256": "a745824383e0e46270132c5a2a0c1d7098e10f85bb628bb2318789c75837a58f",
+          "bytes": 48155,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/5/l3_b_5_6.jpg",
+          "sha256": "b53a565d4dcbca57e1bb5b3df1f8c6bc80a59f5575a03044260d1cf879a0fd8d",
+          "bytes": 37965,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/b/l3/5/l3_b_5_7.jpg",
+          "sha256": "413becc5492a52c97e42901b09c36bb75700ea8064b9b050174d8d17ee6a0ec1",
+          "bytes": 8656,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/1/l3_l_1_1.jpg",
+          "sha256": "8708c46b010ff7bed0a38bf9d8f31784fd094d0010d0dc2c3cd467a448b3dd9b",
+          "bytes": 20920,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/1/l3_l_1_2.jpg",
+          "sha256": "3686269f6706850f0bca5ccfd40784cba717a5616f1e758e93e847e0ff84044d",
+          "bytes": 20696,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/1/l3_l_1_3.jpg",
+          "sha256": "9f6be98c3cc3561c053ef6c678bb7f9369d4f264ec4320c4eca8403042a714f4",
+          "bytes": 20114,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/2/l3_l_2_1.jpg",
+          "sha256": "0c20729bffd57e73c62787e275930eaca48506b92d257f212e4bd737cfd8280f",
+          "bytes": 47283,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/2/l3_l_2_2.jpg",
+          "sha256": "a8fd13fff65011174ae17f98b04652b9b62c95bf5d5965e65f70f300565413de",
+          "bytes": 43024,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/2/l3_l_2_3.jpg",
+          "sha256": "3efda03e6817584c9ef5b455cf71e54c5f15aff4343e0a46e577c4751e3ba951",
+          "bytes": 31485,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/2/l3_l_2_4.jpg",
+          "sha256": "12126f4e2a69805b7b2e599a1dd1aa0d3402e58f5bb1d25896473793ea30add8",
+          "bytes": 19152,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/3/l3_l_3_1.jpg",
+          "sha256": "9fe09a040ca0f3aca0eca3e64990c6130f6bfb7dcdb292d3f8b0ee3db33e462e",
+          "bytes": 49047,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/3/l3_l_3_2.jpg",
+          "sha256": "09d0b5824999d7efcf46249e004b22a427e27211ed7c3f006e00ab88651f8953",
+          "bytes": 55750,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/3/l3_l_3_3.jpg",
+          "sha256": "460131e106445387d873ed5f3c672f2eed957ea8dad170876a85c6de57a62d77",
+          "bytes": 46360,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/3/l3_l_3_4.jpg",
+          "sha256": "25422fb647e6d88422904ddfd3ab95eb170019611b072bee6865e4c85e4cb586",
+          "bytes": 33817,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/4/l3_l_4_1.jpg",
+          "sha256": "d541421c7fb62aafd2c8f5aec3a11f674e5db9f6fa361df72e716ff482db4b64",
+          "bytes": 29748,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/4/l3_l_4_2.jpg",
+          "sha256": "b996aaba7cd2495bc4cb7ab53d5fe8d08d07e51a41d81ade0bb9cfebf6718648",
+          "bytes": 33714,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/4/l3_l_4_3.jpg",
+          "sha256": "fa332ffa2ee219328a0f103162be5734b4c18322d00aa21847a77a7fc4edab6f",
+          "bytes": 41125,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/4/l3_l_4_4.jpg",
+          "sha256": "c1f70420dc7289f0bb7c9749339f8da17f8856a320044b716985147c9d165eb3",
+          "bytes": 42426,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/5/l3_l_5_1.jpg",
+          "sha256": "4b14c6684178648450c4c76dea315bf8c96340b324691bda4479b3f6409928ba",
+          "bytes": 34156,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/5/l3_l_5_2.jpg",
+          "sha256": "e43f79930886708ef7bc35804a5aebacc36cced13f52fe6411c25e764940c623",
+          "bytes": 42989,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/l/l3/5/l3_l_5_3.jpg",
+          "sha256": "42c263b2e4d1d51361637e372f9f20daad2f3545beb0a7faf4e466818c731d98",
+          "bytes": 54767,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/u/l3/1/l3_u_1_1.jpg",
+          "sha256": "c1ec7e92cf31e27bcf6eafd3dd602667b781d78792fd7985f22b18c8ea691bb9",
+          "bytes": 21832,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/u/l3/1/l3_u_1_2.jpg",
+          "sha256": "a030a3d05d9162814d9d5c64a33d40784001cd06e26ba2fa1c04483c7264d345",
+          "bytes": 24994,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/EF8A1B1D35EEFD7F.tiles/u/l3/2/l3_u_2_1.jpg",
+          "sha256": "530462997411411d144e5bdd5c8566678e3f3381710f52055b5f1ada366d5827",
+          "bytes": 23779,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": true,
+          "scene": "scene_ef8a1b1d35eefd7f"
+        }
+      ]
+    },
+    "library-aerial": {
+      "spec": {
+        "scene": "scene_c5fd9763ca141592",
+        "yaw": -45,
+        "pitch": -40,
+        "fov": 100,
+        "width": 4000,
+        "height": 3000
+      },
+      "native_cube_edge": 5760,
+      "projection_focal_px": 1678.19926235456,
+      "requested_tiles": 174,
+      "new_downloads": 174,
+      "all_required_tiles_decoded_and_covered": true,
+      "output_sha256": "c93b343a0d2ef7f4e5c8d1912e1c93d08d88b11c85cf3934ab6aaea6ec078adf",
+      "tiles": [
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/6/l4_f_6_1.jpg",
+          "sha256": "fa39a415967a5ae3437bbf1a0171f33528a0566157d7b311961c18bd135b1135",
+          "bytes": 23922,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/6/l4_f_6_2.jpg",
+          "sha256": "bbeed1a1cb1f91a4341e7b7859929fe4b5d870c4e426cbaafe037eaf88b5291a",
+          "bytes": 24948,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/6/l4_f_6_3.jpg",
+          "sha256": "aa3a11964cd16d13d7f4c199b493918d2e3deb0d46bf5c64b8dcdac3b912b645",
+          "bytes": 30433,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/6/l4_f_6_4.jpg",
+          "sha256": "cf50b2c7d53ff63a81c61d7fe8eacabba657ad12ef7c8c5ed47296fc50ac014c",
+          "bytes": 34828,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/6/l4_f_6_5.jpg",
+          "sha256": "977965d6273226f1f2891dd02a03522dc4117fa2333a2aa138430bf2e4bd84da",
+          "bytes": 32984,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/6/l4_f_6_6.jpg",
+          "sha256": "0b1a070ab8d62bc73be2ebbe51580bd65f20f98f6e725e742d1e34331e8937cb",
+          "bytes": 34590,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_1.jpg",
+          "sha256": "01e18b835eec6d34fd65f20fe2d830f06ec0702566dbbcafd5c4aa440b45b34d",
+          "bytes": 27793,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_2.jpg",
+          "sha256": "2eff12ada23acbf28c4a6cebb315dd0d04b4c7fd2271860216c37c4023e87154",
+          "bytes": 30780,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_3.jpg",
+          "sha256": "c925f5ce48827426ec676aba80b2d205fa902eceb2e563e4dd140b562101a8ce",
+          "bytes": 34108,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_4.jpg",
+          "sha256": "2e8d75940b354ae9a7165d84accd9bc0411974a3b425a95c1f210cffd30d32b9",
+          "bytes": 35740,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_5.jpg",
+          "sha256": "509722037265d5e24e56de89cf720c634407be3d49afe57270fe06e41cc67c91",
+          "bytes": 38195,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_6.jpg",
+          "sha256": "845d18f529bdb1a522537ab56482132f885a083163d46320aa97602f4e26515e",
+          "bytes": 39555,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/7/l4_f_7_7.jpg",
+          "sha256": "b6e405cef8711364ff5ff0f376cdd4f6e359b83b566e17bd36051160d02cd2bd",
+          "bytes": 38534,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_1.jpg",
+          "sha256": "bcd2543914d80ffbbccb91be5c022a55b558856759192746bb378d2103224a75",
+          "bytes": 32077,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_2.jpg",
+          "sha256": "cc7b60e11a1d37d0645c43428dae53f5d4d058870630fe6647cb87b22434c892",
+          "bytes": 28025,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_3.jpg",
+          "sha256": "c0014f139a33e61decc1906b35555b86d59e4759ae22d9884650b330ce2cbc05",
+          "bytes": 27849,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_4.jpg",
+          "sha256": "1f19918b97e103e985ec7d5ea1b5897bd3e31c5e32a315340db0f304c50ba58e",
+          "bytes": 33686,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_5.jpg",
+          "sha256": "2d919a3b32650cab8c245d331bed3d9a3d90f1080b42900537cb68da9a859ebc",
+          "bytes": 43165,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_6.jpg",
+          "sha256": "b9373a4bab688510deba01154277f7b265f4d5ffa646df8bbc7f4714a999ddc9",
+          "bytes": 36567,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/8/l4_f_8_7.jpg",
+          "sha256": "3fcf5514e478cce796150c407c359c1ebcfaab3bcc61cb19786a5d81efd940cb",
+          "bytes": 32521,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_1.jpg",
+          "sha256": "2f40c1e7ca497ebaa70186a647e52f28a236237647c3814f3f28b74c7eee8b62",
+          "bytes": 24119,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_2.jpg",
+          "sha256": "72b31b4a8ac85e1ffc290c94f8dc4421131e4e1df9737f9a68add7670e44cf14",
+          "bytes": 24000,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_3.jpg",
+          "sha256": "165d39fee7e6b87426cbce0f7062543d8a256c5a6887ffd042d83aa7bfea22a8",
+          "bytes": 23573,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_4.jpg",
+          "sha256": "cc8cf548c50841fe48f99117a05df6ba006c2554f5cd1d896c2c18b7ea34c3f5",
+          "bytes": 24234,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_5.jpg",
+          "sha256": "c857d6e218e304ee19e35e4bc1eb7857a7fe8fccc7074fcfe53f9a664fabd1d4",
+          "bytes": 28807,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_6.jpg",
+          "sha256": "bf9c4e32b79925bef50ddc374304090fab7392a829b3de31d5871af76f81a653",
+          "bytes": 37442,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_7.jpg",
+          "sha256": "9c4bfae1376a23a8c1c90ed000d96788bae1e26debd5498d936cb23062ffd3e5",
+          "bytes": 37079,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/9/l4_f_9_8.jpg",
+          "sha256": "4d0671eb9ac8bfb52381a267a986a915b2245ca143aeef15c759c3aabd47a536",
+          "bytes": 31428,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_1.jpg",
+          "sha256": "d1573da85d0cc341ed36417cee92939c7e268f3e9b74c65254fbe07008893e72",
+          "bytes": 23282,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_2.jpg",
+          "sha256": "be784a81387379cecc643fafc50d40dcf7d4f493325faba6d6c5ca6d92480fc5",
+          "bytes": 24225,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_3.jpg",
+          "sha256": "dfa9d0eaf957d46170be0dbb54501f5b078d773d9bf7f0fdca7efe067183dc33",
+          "bytes": 22438,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_4.jpg",
+          "sha256": "0dd39d6d839d4239adb66b3a26a91679e239a1a2e523522efb87313cb1016f79",
+          "bytes": 23121,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_5.jpg",
+          "sha256": "cf5731d94d006c02e1f147f16c99cc41ad5a9944f27d60246962271dd2e0c226",
+          "bytes": 25195,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_6.jpg",
+          "sha256": "31b6262cac0872be5038a06aee9ee5cc2a2e01cfcb2289c93672d2455b1fbfc3",
+          "bytes": 25869,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_7.jpg",
+          "sha256": "ebb4e74434a1fcc01500cdf7612a7d9aec274714f1742afc1c0f6baa4d98ab41",
+          "bytes": 27272,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/10/l4_f_10_8.jpg",
+          "sha256": "010aa0b4b098fd5420a7749c21ccb62eb3adf0014711069f2467a2e5fe4fc6ef",
+          "bytes": 29138,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_1.jpg",
+          "sha256": "a4a312c2730233f200161ad03a3d0ebc245013d45535615d9b7744ebd2df0f24",
+          "bytes": 22573,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_2.jpg",
+          "sha256": "dcd4fad03046a73a877f76c06b11a6c4a8eb08f09ca38eb855bd44043741446f",
+          "bytes": 23773,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_3.jpg",
+          "sha256": "da6c83343190fc73e92655efe9fd5975886ec50f4f1e4ad00f9df5efacb47e51",
+          "bytes": 19510,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_4.jpg",
+          "sha256": "a13fa273b9c70942e6d675ca2c79ae8c6c7ad73b8650bf27ac9c8d7e00e7f57a",
+          "bytes": 21666,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_5.jpg",
+          "sha256": "8bd2ae6ef0e4083efab589af9070ecb436d3470f632ba1cf0e5c336b71362564",
+          "bytes": 22302,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_6.jpg",
+          "sha256": "0970cef2aa31db502d2612287b0f402440d5483198425a4d1b65d14f3f939c68",
+          "bytes": 19358,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_7.jpg",
+          "sha256": "2dac8c3ab9bf627d22341d5431d9399b6f8c7c1852ca6d2c6e6f6a021629c689",
+          "bytes": 20556,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_8.jpg",
+          "sha256": "3c0278c046c3e2f066f0eaee64984d0ce98728f694a6a0f7331474928e101784",
+          "bytes": 23772,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/11/l4_f_11_9.jpg",
+          "sha256": "72aef328a5182ceadf6dd780fc3db87631f67360743e11035ac4a4ae9bcf1540",
+          "bytes": 22281,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_1.jpg",
+          "sha256": "d1a2f8858869f0ac4168411d78f75a6b0136e8a0bface2afc1eda99eaf467bcd",
+          "bytes": 5842,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_2.jpg",
+          "sha256": "7591d1680b0ec0c2a434a9f411b5a240e2d48cdecce2f606984e3b426aadd735",
+          "bytes": 5866,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_3.jpg",
+          "sha256": "4e51184b80a28d23f48ca08d5b0e66b77166ea9c019b01344d07f13d3eaa2f80",
+          "bytes": 5382,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_4.jpg",
+          "sha256": "acd5a5feac0d2251d575bddcef768958aac99fcd30fca359702db6a7ddb82a65",
+          "bytes": 5713,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_5.jpg",
+          "sha256": "fc03ab0eb28f921bc0547fd868fc1d2ca0f11cfaf493488514f9b0703a3f389b",
+          "bytes": 5623,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_6.jpg",
+          "sha256": "798a1faca2daf600a5e1d83b9090cc06098781bf842b87e1c420aecfff97750d",
+          "bytes": 4833,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_7.jpg",
+          "sha256": "55d19f98d4fb8e642c5d4de09c3fb3527f34dd7be0bd13daf9dc93e47bfd8bef",
+          "bytes": 4422,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_8.jpg",
+          "sha256": "138ca320963d29f120525c2dc5625bca8d9777ed1cc10eee34e74b88622b6da1",
+          "bytes": 5741,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/f/l4/12/l4_f_12_9.jpg",
+          "sha256": "0f0e894750a0912aa883a3401f07cae1eb19df9bfe6deb80e845dea85f86e538",
+          "bytes": 3647,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_6.jpg",
+          "sha256": "3284ff00bc9972790554423867b78f23915d7d8ab94b2cf4fe43933c041e8d42",
+          "bytes": 25519,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_7.jpg",
+          "sha256": "b3157d6866accd36d31a381c3a3ff145bc9d6d4c0e7c3428465629e30c69d56e",
+          "bytes": 25664,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_8.jpg",
+          "sha256": "c6e753bad2a77cc3464209e011f6503e6755180c7cda29650fd3579a1f420a05",
+          "bytes": 24228,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_9.jpg",
+          "sha256": "2d1678027db8aa5e6be5348f2002a8819cca8b1a6a3600f285e095bbb294e19e",
+          "bytes": 23672,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_10.jpg",
+          "sha256": "f347f7dc003405b97a1575c7a2e8875d2a5ff1169008e6fa7ea157ad51c67b9b",
+          "bytes": 21909,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_11.jpg",
+          "sha256": "1a6debd39d070065583f65958c2159ab7d58ad34265030484cf0bb563a730b07",
+          "bytes": 21078,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/6/l4_l_6_12.jpg",
+          "sha256": "ad0b078d8faf889c9927818e8a983c2e109007f53e0944d2fb4dffe965b3f425",
+          "bytes": 6176,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_6.jpg",
+          "sha256": "a0781823c31733023fb72f264368207cb226e905f156abc4de000214cde398ea",
+          "bytes": 36333,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_7.jpg",
+          "sha256": "fa13d486807bbbe354cf76ca3d9194c6f9832d7cbb68a1458286ffa501e38c16",
+          "bytes": 37539,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_8.jpg",
+          "sha256": "6fbf6a7e2964b67fcec4cfb4f767075ac16f4d3183221fc46285605b62c235d6",
+          "bytes": 34251,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_9.jpg",
+          "sha256": "56ed3d1d8343c755b8a76ae78b4402b74995a4438f15e230a81358637d12f7cf",
+          "bytes": 34262,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_10.jpg",
+          "sha256": "5548b97330b08abbd5247e0226576492a153bd35390ff4f81ac839305fd9ea41",
+          "bytes": 34165,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_11.jpg",
+          "sha256": "76fbe229d4ea71d9c89b37890bed0beb4308daac7cb97cb9c9a71c1d15398e40",
+          "bytes": 30566,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/7/l4_l_7_12.jpg",
+          "sha256": "a8380267cbb0d711065dcbb7039a76edd7175182a0a4ea4c271b9bd1b85b9e09",
+          "bytes": 7347,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_5.jpg",
+          "sha256": "6243362044c6729e978f30aafebb406cae95bdbf7b757486900db2fcc3394873",
+          "bytes": 32276,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_6.jpg",
+          "sha256": "cf200a8df7238aed21955b85cb4ac3f83b26b627f646e097cfe361318c9657ff",
+          "bytes": 33423,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_7.jpg",
+          "sha256": "39f7151c777fa809778a972cd250f35501f2fab334ec0a7a939326af7addcd4a",
+          "bytes": 31633,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_8.jpg",
+          "sha256": "3588feea3e8d34eaaaf5e15d72772a34540044cf56cf77e39f266493ad49f1d7",
+          "bytes": 27428,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_9.jpg",
+          "sha256": "6cc3a244d09253290fd29012255e7aecfec865c41c221d376aa9f24cd13467ef",
+          "bytes": 31281,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_10.jpg",
+          "sha256": "a9c5b926e8295ac3a14790ef67179446518d493eb07ea37e63852fb13e305484",
+          "bytes": 32865,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_11.jpg",
+          "sha256": "7976118c70ba5e6b5eed6a6f54a5f0f69c5158cb9af41791f8b9f25fafeb8bfc",
+          "bytes": 32177,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/8/l4_l_8_12.jpg",
+          "sha256": "9d044472e24e52bde992479888e9c03a89167b945bf453527c78a8d58147430b",
+          "bytes": 7935,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_4.jpg",
+          "sha256": "0e8b791c3883209c9fb13b022be6f708c4fc60ec1f11b695f73dfbb03ec80fd9",
+          "bytes": 25578,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_5.jpg",
+          "sha256": "c69731d35e0310a9101ae959146164d8c3a89d082ca6691502f3f8b7a6985a0e",
+          "bytes": 26669,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_6.jpg",
+          "sha256": "00bbc1c08af8ea11a7f62a170ce938b4109f80a31abb12d11971912287d8f3e4",
+          "bytes": 25396,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_7.jpg",
+          "sha256": "7fffc3c03d8581b461ba037de661f585dc29a4aae75b6855ee042ad523f3fdd4",
+          "bytes": 22018,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_8.jpg",
+          "sha256": "1057836fcdf448e3b8163c15382fd0d3dea7fc486f846c74ab20ac3ffe229101",
+          "bytes": 24983,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_9.jpg",
+          "sha256": "065908da1aa44d54f3154dc60547d8a301f31e1ce6171fcfdf1179d726bbfedf",
+          "bytes": 25843,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_10.jpg",
+          "sha256": "320abbe819540c61c2f269d916271ce2f2ef933687c8bd30cb85aad6f2c68e74",
+          "bytes": 24401,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_11.jpg",
+          "sha256": "71b851cdc871d5429587208fa8eff6bc0b5ef104a4a240e45391ddd1829fb370",
+          "bytes": 24169,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/9/l4_l_9_12.jpg",
+          "sha256": "7066386396a39329dc1eb84cd6c438440708a3e6ebed74b19257e0b162bf1df8",
+          "bytes": 5889,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_4.jpg",
+          "sha256": "691d629b9d4fb02b8f8c1dbffe68eb7f39359bcdb15ae03b617fe5413a2f6630",
+          "bytes": 24204,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_5.jpg",
+          "sha256": "c054f7340eec2cdac2a4e0ce86521fb86fdc41cca3d1fc4fa849363bf8a43ace",
+          "bytes": 27586,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_6.jpg",
+          "sha256": "faa763bbddf44541b1ed84d16f72e41d4c77b9f8f742d832be121432ab7d3f07",
+          "bytes": 27919,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_7.jpg",
+          "sha256": "7cfc4c216b8be5d6bad563c863b08361b46add5f47392bd99da524be700eae00",
+          "bytes": 22323,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_8.jpg",
+          "sha256": "8a1ea7500eaf7dabe1a2044eecdd5e9b1be6b8a0ef74a0080149fae8b71ab9b1",
+          "bytes": 24723,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_9.jpg",
+          "sha256": "87f4c7fe088d39dc87688a3f2d5aea339d5f2b9ab8ca45da006a4dcf83c7cd9d",
+          "bytes": 25580,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_10.jpg",
+          "sha256": "701f5fea0ca9de1bff20aadae20017c7ddcc001ca1e808c43a5de443aabf0c4e",
+          "bytes": 23996,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_11.jpg",
+          "sha256": "ecfc0cf484fadab8612e4456c8cdc9eb8462d2d5b6e3be468a94283d592e7faa",
+          "bytes": 23280,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/10/l4_l_10_12.jpg",
+          "sha256": "dadcf8536147c75a83b5c91a48a91cf71d0d320ab967dd133d69d6ed2f5aa987",
+          "bytes": 6081,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_3.jpg",
+          "sha256": "cb8cc0b3c7813690b748d7365f7d95a02639b4078a8a3fe8771cadd6c77e2680",
+          "bytes": 24058,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_4.jpg",
+          "sha256": "c4cdf58350eb3726c86ba610bdf2e18e4cfce0339cfad9b068c7bceb1ef299cb",
+          "bytes": 25198,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_5.jpg",
+          "sha256": "e8892db9ee3893101e6b11d1dbab3af459cafe4b30b338871aa0378bd0b1d576",
+          "bytes": 27086,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_6.jpg",
+          "sha256": "88458f7606f544463bd0f260f4d5270f1cbb9e231994a0bae98db54907eb6a65",
+          "bytes": 27524,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_7.jpg",
+          "sha256": "667123fbd9ef688d0de24218768aa1da5a808e737c701a4151d420ad43f76503",
+          "bytes": 21279,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_8.jpg",
+          "sha256": "b8546859c85f972fae091fd89d94100cb2331ef79b8d736baa8505f36fa5515b",
+          "bytes": 22005,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_9.jpg",
+          "sha256": "d0e842e7f3625fbaf12b98b7b942389ea46cb185ebf3b5977c129123a01fd58f",
+          "bytes": 23675,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_10.jpg",
+          "sha256": "1a9536f0716c3b9cd8eaab47865fd8df3d84315a3df2e9851e48c097a23237c1",
+          "bytes": 24489,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_11.jpg",
+          "sha256": "d622ae7f90d0be35f751ebac441bf0c9174873406756fdc05a91c0dda3daa7a7",
+          "bytes": 22555,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/11/l4_l_11_12.jpg",
+          "sha256": "2166ee229a6836e7eb2da69e7f91c2fec9711967ff912fa0a7fc52e70e86de84",
+          "bytes": 5840,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_3.jpg",
+          "sha256": "885538d7e9e142d8c903fd3608eda6cce5047768a73eca1a48d024a4dfb06311",
+          "bytes": 6436,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_4.jpg",
+          "sha256": "a756e1a60b73984bd75a2f14369e6504b0e91ebf921aebf2c5fa008fb08fdf38",
+          "bytes": 7049,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_5.jpg",
+          "sha256": "8ede32f5fa353ae92bc74d383d3409ca64367ea35f321056813d8d85dc782168",
+          "bytes": 6308,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_6.jpg",
+          "sha256": "d9b802c93e4d1f832fcf4df56e84d8ac3c9d54181a3d35a555b0ce6445e081ac",
+          "bytes": 5986,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_7.jpg",
+          "sha256": "d73e639990449b6f193bb712d94dbf36f4ced82694787ededa96675bb5a27043",
+          "bytes": 5055,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_8.jpg",
+          "sha256": "ef31fd5d50fc02e1eb2f5066e93a9a7673b151441010e1ce75315952734acd17",
+          "bytes": 5393,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_9.jpg",
+          "sha256": "a52d1c9311b5badf2bf06d2daa65d7a32f47e14712bfb65ac62a29a6acde5a61",
+          "bytes": 4992,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_10.jpg",
+          "sha256": "619943f42a265f95fa92a71f2dc1dcced570eb6fc248ad5873697ea62f461064",
+          "bytes": 6175,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_11.jpg",
+          "sha256": "5ec7923060f8c9151ed8517427d925c47c793121cb2a5e2e6bc30d0c1f6eadd4",
+          "bytes": 5788,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/l/l4/12/l4_l_12_12.jpg",
+          "sha256": "f20de1d51851be3281549919556745573885bf9e440744245823b5f8c1090732",
+          "bytes": 1653,
+          "dimensions": [
+            128,
+            128
+          ],
+          "expected_used_dimensions": [
+            128,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_1.jpg",
+          "sha256": "a886f140f5d2c1331172b7039be7decf0bc1038742713d1edfcb5a8fe0496444",
+          "bytes": 22697,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_2.jpg",
+          "sha256": "5ee64a9432048f44410d2f8b14303bb62d6d1c32f6191d07adb7631f7db6b78d",
+          "bytes": 20648,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_3.jpg",
+          "sha256": "85ae819d1fbdb3cfb1caae607e4b9c7a826804981333e1b2ba24ea2fe46c8dd8",
+          "bytes": 21702,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_4.jpg",
+          "sha256": "e8bd64269923eb69841bcc59a9b2848999de793fd157e0cdd97aa62919d684d7",
+          "bytes": 20592,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_5.jpg",
+          "sha256": "5f5b0decc20942a0d6a58dbd8655c88460ae4cd0a283ca0cd72452c7fb0542ad",
+          "bytes": 21838,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_6.jpg",
+          "sha256": "b3fd83530401106b08ab6e23b1e6ddc8cf495ad7ed1688734207644b93379378",
+          "bytes": 21100,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_7.jpg",
+          "sha256": "f2d1cddebfb76e325524cbe06b421ce16cbca2cf1dd32fde1b8c10e0f4c0d68d",
+          "bytes": 20271,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_8.jpg",
+          "sha256": "7f3b2de1e1471994bb71d21d0a097c348c9f630add153c1125799a294fd45adb",
+          "bytes": 20165,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/1/l4_d_1_9.jpg",
+          "sha256": "e953df7a4113f47a0c8ab243825370352b4557e0eb00fbc091ed60d7b30f3563",
+          "bytes": 19252,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_1.jpg",
+          "sha256": "28df862bde4a29a34275a43c2fbc56bc810cfea00b7655da8ebe3cb43ee7cfed",
+          "bytes": 20206,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_2.jpg",
+          "sha256": "926e6b1c27b22805628952f7fc84c7e38f20316c9ccf8c4f3d44a32357be880f",
+          "bytes": 20050,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_3.jpg",
+          "sha256": "571d5ba4432d5134097a917bdfda02c9197898edbd23866462140a078a1cdc85",
+          "bytes": 21220,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_4.jpg",
+          "sha256": "50226a154fb285c04c83bcc3a27ac9a022f76b44c94e0fe5d6a3b205d3d4d301",
+          "bytes": 25519,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_5.jpg",
+          "sha256": "41e6e8ab89819bf186ea96441b2478b19b8f71f11c539e0d30ee855b8418bbf7",
+          "bytes": 24727,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_6.jpg",
+          "sha256": "3764874e8d636a3354c95347103e63867a2852235500016766d33540582b2b46",
+          "bytes": 23674,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_7.jpg",
+          "sha256": "e014286322b792d7db5f363541eb89960b1b8e2296a6c46c35c7d51c26dd5652",
+          "bytes": 21884,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_8.jpg",
+          "sha256": "e7b42ff55021ebb0c5d0f3c7a2a1e92b92ee42b6aada03179c3b73bcea3208e9",
+          "bytes": 22666,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/2/l4_d_2_9.jpg",
+          "sha256": "196637b3ff8395bdc7ccb81b792bb740251930cd7559d239ed97c41af22eb0a2",
+          "bytes": 22265,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_1.jpg",
+          "sha256": "7177dc197ab16bf7329c27c9bf3950c27d7839ce7828d7da9ec5867740c2da40",
+          "bytes": 18788,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_2.jpg",
+          "sha256": "3ca2f51e66bcccc7981eff559e31898ba9e4a4b6f4b77dd9cbea7a75fb2e7af4",
+          "bytes": 20133,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_3.jpg",
+          "sha256": "80b1f6a95baebe467ece29b15ddc6224311ca915922fe5a2d33f4dc1d41c2e4c",
+          "bytes": 21136,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_4.jpg",
+          "sha256": "6ff30cd374f97a7b467fbcbd4ab5e60b7e92c9c58faf27186c49ce07b4264460",
+          "bytes": 22201,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_5.jpg",
+          "sha256": "92d3d6bdb210cdd9b13928afc54d12afddd38b33792f121649adbda9051e84f3",
+          "bytes": 23244,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_6.jpg",
+          "sha256": "132b8ba94c69809f1d1fb5f1d4c9c29e1eae85c8b1b764254a21e5ade3bbbe66",
+          "bytes": 22291,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_7.jpg",
+          "sha256": "3311d615ec566f65864476b77ac0bc1aea8da0b2521c29504b32a15861a9c982",
+          "bytes": 22180,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_8.jpg",
+          "sha256": "054dd1f5949e2aa82dc8ecbfbde3063a0bf96974c55815d3c3ea05f0d711838f",
+          "bytes": 28309,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/3/l4_d_3_9.jpg",
+          "sha256": "af40275376dcd2564b7b596fdd55dceb84189d5a6240000f33d3f6a38bbe7288",
+          "bytes": 29365,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_1.jpg",
+          "sha256": "32448e2eaa5683336041db3148e49c3fc7c11942f5994b13d06c78cda6c49361",
+          "bytes": 20260,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_2.jpg",
+          "sha256": "e7d692429d2ce435cf6f1f7382ea3e608e3fdae52cab2c30337fd765493f03c4",
+          "bytes": 19788,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_3.jpg",
+          "sha256": "8bae4f1dbf9bbaf88123ba99c8bc7e7756932f2167b8167c1f5a036e58703206",
+          "bytes": 23811,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_4.jpg",
+          "sha256": "13caca873db66e8934a5b550a96b896b2a6e93089960863f861b6ce89379d078",
+          "bytes": 24155,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_5.jpg",
+          "sha256": "b94c295adedca04da5f0b1cdc0f909d02a826bd734a03f954c60c1ff1b5bd788",
+          "bytes": 23438,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_6.jpg",
+          "sha256": "e9b2485f7ff166f6fa7522f4102974e8498fc6bfe580f79007f16eb5eb1dc61b",
+          "bytes": 21685,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_7.jpg",
+          "sha256": "14f38f1a52831fbdf2b5f930ca37a858dc52b5b00ef54f0669f9e040c963d735",
+          "bytes": 23987,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/4/l4_d_4_8.jpg",
+          "sha256": "152706f98a60d760aa9ce56912183a64f74398881db7913696f228b5c07c0c84",
+          "bytes": 25658,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_1.jpg",
+          "sha256": "8fef0c8c769b1c69eb7861c8053ad32e03d8c421234507533edb86bcd546557e",
+          "bytes": 23921,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_2.jpg",
+          "sha256": "8417094bb02924cf31f4f55bda5b036b7ea30daf6e8098638a9d976df8add59b",
+          "bytes": 24506,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_3.jpg",
+          "sha256": "e14bbda9c68ba9e66dbab495efc081ae30f71c393c5290f44dac21353ba575d6",
+          "bytes": 23780,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_4.jpg",
+          "sha256": "5985b37c7b084adbec1dc19b2f638b4a89cec5bda3308721316db999b49456fc",
+          "bytes": 24848,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_5.jpg",
+          "sha256": "f687b420a89a5043b9edfb67fc9e6f8fe6a308b60108a7735ed31cee1ba5a188",
+          "bytes": 24752,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_6.jpg",
+          "sha256": "6cb7a3e846ca38f7963fe9f0c6464bb6c4295e958dfb09d91c6da72bd9d9dbb6",
+          "bytes": 24125,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/5/l4_d_5_7.jpg",
+          "sha256": "b68b5cfbe148f41dbb57ea63e7131f9f18d6c81c16851bc80dbe36a66d6febb1",
+          "bytes": 25228,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/6/l4_d_6_1.jpg",
+          "sha256": "c56b3da50f8ba6202bc4eda77aef33fc48a87c0a8b5042820661bf16b31b6dd2",
+          "bytes": 25849,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/6/l4_d_6_2.jpg",
+          "sha256": "bbace9acd35d373667e1f2947478e81e14165146118b9d31272da953259f0af2",
+          "bytes": 26860,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/6/l4_d_6_3.jpg",
+          "sha256": "0081b16d8ab2eee5cf2517a005c8325e62d2ed20f81a9393a020d5b15c77a852",
+          "bytes": 24440,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/6/l4_d_6_4.jpg",
+          "sha256": "19320f651678d3f16dd649ebdc792814127c002f02e434e514ec8692797b1312",
+          "bytes": 26138,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/6/l4_d_6_5.jpg",
+          "sha256": "8d1d565de9e7cd49df490384bd2f316cb73ff750f7f95d8ed16ecea044cf93c4",
+          "bytes": 28263,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/6/l4_d_6_6.jpg",
+          "sha256": "0cfb0931b8a1a388b8b8a01b34b0a0408c7cf1b392e463f3804ec111e5e315a7",
+          "bytes": 30025,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/7/l4_d_7_1.jpg",
+          "sha256": "78896beced1f3c985a71fd7323be7c483640f7d7bfc39a8c4c9f2ae75d4a387e",
+          "bytes": 23766,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/7/l4_d_7_2.jpg",
+          "sha256": "aa49c862faebd7596d607f8e6481cde5998d418b28a3e6957c66c10a56f11693",
+          "bytes": 25267,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/7/l4_d_7_3.jpg",
+          "sha256": "11bbe70d6f6cb342baeaf52fb3206e6e886ef8948ef1d1c44259bc15f3e51fc1",
+          "bytes": 26728,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/7/l4_d_7_4.jpg",
+          "sha256": "af5d615b3107b88c6c4e8e4c8c5c1f3fc229defa778c0165b2c6176eb69360a5",
+          "bytes": 28201,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/7/l4_d_7_5.jpg",
+          "sha256": "72f9c00a557ac3dd96bcf49c4695c7584610a55eb22235e02e991cbf8406f5c6",
+          "bytes": 28657,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/8/l4_d_8_1.jpg",
+          "sha256": "4864333f01bd063d99e946228538312eacebde1b3c03cb21b210689b5fa1ff20",
+          "bytes": 24361,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/8/l4_d_8_2.jpg",
+          "sha256": "ab3a6530caeecbb5b58d18082587c252131295339ceadfac0fdf017632b6e1d7",
+          "bytes": 26625,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/8/l4_d_8_3.jpg",
+          "sha256": "ddb6edd2e5e6bfb3c276acd1fa1a34bc40a6441943d97230fb77a75a089c93c2",
+          "bytes": 26289,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/8/l4_d_8_4.jpg",
+          "sha256": "fc60696b8520e3f0ad0112cb4773fb7d49260cdfcb55def612479b41316bc8d2",
+          "bytes": 27800,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/9/l4_d_9_1.jpg",
+          "sha256": "83237ff05460e537cea132e9c291974188d8676b7532002f3655dfecd40fbd00",
+          "bytes": 24679,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/9/l4_d_9_2.jpg",
+          "sha256": "52110a054567863249b1036e6d104b8b552b1aa128f57f39414cde77fcda87a1",
+          "bytes": 26935,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/C5FD9763CA141592.tiles/d/l4/9/l4_d_9_3.jpg",
+          "sha256": "03e20e075ba6ab207da0a3c11d4352f7fa9c0e2f0d1517eb5961e576dc056311",
+          "bytes": 26201,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_c5fd9763ca141592"
+        }
+      ]
+    },
+    "bridge-library": {
+      "spec": {
+        "scene": "scene_9c55ae29d225b8b9",
+        "yaw": 45,
+        "pitch": 5,
+        "fov": 90,
+        "width": 3200,
+        "height": 2000
+      },
+      "native_cube_edge": 3200,
+      "projection_focal_px": 1600.0000000000002,
+      "requested_tiles": 46,
+      "new_downloads": 46,
+      "all_required_tiles_decoded_and_covered": true,
+      "output_sha256": "107a032fe9802d357c59c2c88c69c812adb114b7c0130059b9e1889c3ca4d7c7",
+      "tiles": [
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/1/l3_f_1_4.jpg",
+          "sha256": "90b7600cb35edbc5c1efc3ae363351c0dc55e22a06f3d0005c2dce745705bf80",
+          "bytes": 13804,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/1/l3_f_1_5.jpg",
+          "sha256": "0596627607899de7c39e5a1e5343b249894ccfa418d61e717adc6add3043bc2a",
+          "bytes": 7582,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/1/l3_f_1_6.jpg",
+          "sha256": "3fc8cfbaa134eae52c392bef5cc83267db4067afe5918eab76b855bbd2c09881",
+          "bytes": 7027,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/1/l3_f_1_7.jpg",
+          "sha256": "c1bca453e3d991c2c88949eba02240a39684da38afd87b99f4907cba4114d803",
+          "bytes": 2160,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/2/l3_f_2_4.jpg",
+          "sha256": "1454a319583c160812b1c04d37c756d1bd7f5c6a1636430791dfe69c3de84eb9",
+          "bytes": 8195,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/2/l3_f_2_5.jpg",
+          "sha256": "eef51a5bba3e9e9cc2e3f2cd0c31bac73fe8c2178c4519239833738803b00953",
+          "bytes": 10901,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/2/l3_f_2_6.jpg",
+          "sha256": "a38886578e7eed295424551b9f0b765df503b1e6ac6143af869660df116da937",
+          "bytes": 38832,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/2/l3_f_2_7.jpg",
+          "sha256": "09b55965174ca8e9810e72f10c09277f566471c903734c488950281dd5cb3b78",
+          "bytes": 15021,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/3/l3_f_3_4.jpg",
+          "sha256": "b21ad04c7ff3ebff253558bec990db1e9c04b2e368cbe66a85154843eac806e5",
+          "bytes": 26844,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/3/l3_f_3_5.jpg",
+          "sha256": "9d2dadd375e9a8a256b682d584288a8ffad540a05998a28bc7501ea6eff8d9cc",
+          "bytes": 43152,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/3/l3_f_3_6.jpg",
+          "sha256": "2993d00e757048aee80b22cde13a92ff880540f4e1265eb4e226371f7b6008bc",
+          "bytes": 98040,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/3/l3_f_3_7.jpg",
+          "sha256": "d32db157bef3526a94c49db7539354e6de77fa769d756f48f883b711e20a1d6f",
+          "bytes": 23832,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/4/l3_f_4_4.jpg",
+          "sha256": "a92cdcad45a48396829a9b4505dcf72059000f4bf869446575b20492b7d8f7be",
+          "bytes": 50793,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/4/l3_f_4_5.jpg",
+          "sha256": "d494d313b65988e506fe7df2bd8a8beb18082fa404ee5adae968d9cfddfd944c",
+          "bytes": 83196,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/4/l3_f_4_6.jpg",
+          "sha256": "6595dd783b215e706a8d328677ca53348fc0376017af688af37c9a1fc393e9de",
+          "bytes": 76043,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/4/l3_f_4_7.jpg",
+          "sha256": "ffb07019c6a16eb2c9b30aa6d01ff867ae2b816f7ad16a438afbe22e57412293",
+          "bytes": 18021,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/5/l3_f_5_4.jpg",
+          "sha256": "f9ecac89cfb4bc91933f3502c426615215239486a85f47dcecb6ab3a25bc83fe",
+          "bytes": 44496,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/5/l3_f_5_5.jpg",
+          "sha256": "9e621fab105ee2347638ead7d44c00d4e688aeef4deb219e6b19433b1143331d",
+          "bytes": 39899,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/5/l3_f_5_6.jpg",
+          "sha256": "d73cda197254fa4d93c5f0656ce767eea9137c988fb36002eab8cec961f5ce2f",
+          "bytes": 44128,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/5/l3_f_5_7.jpg",
+          "sha256": "1d9b30806f46de61d839daa63a354b2c8f512809f96a0c8453fe72fe2380d75f",
+          "bytes": 12258,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/6/l3_f_6_6.jpg",
+          "sha256": "df4cb3b9919cfe8534c79a57da7ee88c6d2899e5899bf05136b64ed00a8d2719",
+          "bytes": 42765,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/f/l3/6/l3_f_6_7.jpg",
+          "sha256": "98499182bb8abd797a15fc036e2cf90e36302487aeb9deeb2f16478873a5c122",
+          "bytes": 10145,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/1/l3_r_1_1.jpg",
+          "sha256": "48bccf2e0925a9687b5c227f3a78acf0652c8d7a273aa55b1a0201a924782807",
+          "bytes": 11418,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/1/l3_r_1_2.jpg",
+          "sha256": "3f081434ed973e0c6ad136a16be69ab8333171596c761fbaa618be24fa10f1e2",
+          "bytes": 25170,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/1/l3_r_1_3.jpg",
+          "sha256": "0db24206a7a3b8f4ed42a69d6d127c31b1bade98cffc9996283847a1b273bb3a",
+          "bytes": 12609,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/2/l3_r_2_1.jpg",
+          "sha256": "7821c4e4daffaff1ff64b01c7939de292f12ee7eecc20bc39c9715ba0080d3b9",
+          "bytes": 58347,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/2/l3_r_2_2.jpg",
+          "sha256": "7dfc7788069d0ad413ce89d519ba119b356c4dd14ed410de84659481dea6fd4c",
+          "bytes": 47666,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/2/l3_r_2_3.jpg",
+          "sha256": "5e598f8f3955e97e7b2ebcd97d59d728e90a4ec142c6cb42c24a05d2c92df252",
+          "bytes": 32042,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/2/l3_r_2_4.jpg",
+          "sha256": "3cd702e26feb3f5cfe0c3b833bdfcc8ff81e77bd3294dc186eed5114fbec6c44",
+          "bytes": 5613,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/3/l3_r_3_1.jpg",
+          "sha256": "2350293d36c59805b43f63ee7b9def945880db30c4b75e478d2ed8a045e54adb",
+          "bytes": 87162,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/3/l3_r_3_2.jpg",
+          "sha256": "0cb9e82e222b57e4fd4471fb3e75e14e854f4b32353b2dc6729cfa0b09fbe4b7",
+          "bytes": 80197,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/3/l3_r_3_3.jpg",
+          "sha256": "7de288c8d4c8b51286d58cb24ee252f273c88981cb9ef09d5d638acffcad658e",
+          "bytes": 55736,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/3/l3_r_3_4.jpg",
+          "sha256": "d56f6d4c3cba07ee104e37a04d51744bc76537df3708bfa64d22fc41de11afb2",
+          "bytes": 27840,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/4/l3_r_4_1.jpg",
+          "sha256": "f7f2dba09471d179e403a32c50044091665fa48574b28fdb61de0a02db33dba2",
+          "bytes": 75534,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/4/l3_r_4_2.jpg",
+          "sha256": "e631313e7e4eeee445c8e4a5e72f555c0b107b7cf14af7ae56486c6189170808",
+          "bytes": 99746,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/4/l3_r_4_3.jpg",
+          "sha256": "f8265c30086a7c76e306d3d1495dd9331ca45c416c8ccb4d250bea14371a0e5f",
+          "bytes": 86952,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/4/l3_r_4_4.jpg",
+          "sha256": "8889f32144150b51cdd5634a6fac0c7070158bd0a6a95ddd1ca032f344890c08",
+          "bytes": 98011,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/5/l3_r_5_1.jpg",
+          "sha256": "43b8b382c8c0d6676db96f61f6a968fa4a2f2d79addf7d62a27de6477edb1077",
+          "bytes": 49265,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/5/l3_r_5_2.jpg",
+          "sha256": "aca22952c1e3133357017fc656a1a19e2cf77b8505f5883c870a9af29e6ee803",
+          "bytes": 57578,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/5/l3_r_5_3.jpg",
+          "sha256": "d284d2fd5b138b4cae8f758b50b03fc61e2ba53328d5745c2e94872d3c65ce57",
+          "bytes": 60863,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/5/l3_r_5_4.jpg",
+          "sha256": "89214dbc77a11dd696bcc2cb0e5ccae0405fc5fa9664c5dd3f0a798f7213881f",
+          "bytes": 60650,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/6/l3_r_6_1.jpg",
+          "sha256": "ad00eda8ef705fd76edb6df3364568f0224aa8088da9d9b45b36dd26c52bbced",
+          "bytes": 42544,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/r/l3/6/l3_r_6_2.jpg",
+          "sha256": "023daa0bb91d822f582afc017bc29d387491577fd17c3292aba616d61b9df09e",
+          "bytes": 45170,
+          "dimensions": [
+            512,
+            512
+          ],
+          "expected_used_dimensions": [
+            512,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/u/l3/6/l3_u_6_7.jpg",
+          "sha256": "c6c275e69cab862e84187ae7a6f6cdedafc814ca7308964be855cc941e588ab8",
+          "bytes": 1680,
+          "dimensions": [
+            128,
+            512
+          ],
+          "expected_used_dimensions": [
+            128,
+            512
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/u/l3/7/l3_u_7_6.jpg",
+          "sha256": "0626b2617460f1708c3b11fbef8d30bef1b010a11c650f766d9adaa15501e760",
+          "bytes": 1869,
+          "dimensions": [
+            512,
+            128
+          ],
+          "expected_used_dimensions": [
+            512,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        },
+        {
+          "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/panos/9C55AE29D225B8B9.tiles/u/l3/7/l3_u_7_7.jpg",
+          "sha256": "348cc019f0bd3966018e09dd89ee6925cfdb27dbf0556919535e0ea6ce8798ef",
+          "bytes": 780,
+          "dimensions": [
+            128,
+            128
+          ],
+          "expected_used_dimensions": [
+            128,
+            128
+          ],
+          "cache_hit": false,
+          "scene": "scene_9c55ae29d225b8b9"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "purpose": "Find original multiresolution image references only, not repeat model/network scan",
+  "requests": [
+    {
+      "url": "https://www.ivrpano.com/p/2b89e1f8b87d40ad",
+      "code": 200,
+      "bytes": 11061
+    },
+    {
+      "url": "https://l1.img2.ivrpano.com/panos/04211AF766DFDD3F/vtour/tour.xml",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ]
+}
