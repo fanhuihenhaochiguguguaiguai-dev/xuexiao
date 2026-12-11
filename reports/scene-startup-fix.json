@@ -1,5 +1,5 @@
 {
-  "build": "scene-landscape-2",
+  "build": "scene-landscape-3",
   "verified_at_utc": "2026-12-11T04:09:29.435802+00:00",
   "root_cause": "PlayCanvas Scene.fog is getter-only; assigning a string interrupted page startup before model loading.",
   "original_error_reproduced": "Cannot set property fog of #<Scene> which has only a getter",
@@ -71,5 +71,6 @@
   },
   "browser_graphics": "NOT_VERIFIED_NO_BROWSER_CONTROL",
   "android_hardware_performance": "NOT_VERIFIED",
-  "photorealistic_complete_1_to_1": "NOT_ACHIEVED"
+  "photorealistic_complete_1_to_1": "NOT_ACHIEVED",
+  "public_gateway_regression": "Version-query asset URLs returned HTTP 403 error code 1010; canonical static paths returned 200. HTML now references canonical paths; compatibility selection uses a fragment, avoiding a query request."
 }

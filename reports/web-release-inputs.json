@@ -1,13 +1,13 @@
 {
-  "build": "scene-landscape-2",
+  "build": "scene-landscape-3",
   "runtime_sha256": {
-    "app.js": "c2e15d8b2162b3532d316a36e71849eb6762a7f14ca49c75af05ab8df229a268",
+    "app.js": "31dc7c23c98b229d7a9e5dfe2be12851a1ac82893d23238b1cd4ea43cb177342",
     "assets/PlayCanvas-LICENSE.txt": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
     "assets/campus-tree.png": "94d0431112aa9d45b7718ddda46e38fe6180e6a4d7a1b6d4f7824882ed8e4b07",
     "assets/campus.glb": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
     "assets/campus.json": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
     "assets/trees.json": "f799c98b92a4fe37d2b5037edfa66fc08746e71a1ecdd40df1df11701da395ca",
-    "index.html": "a2fdb434058a7754f9972f3001c7f6cf061b7eaf01797d78673a83e3a827495d",
+    "index.html": "09eb12dc8dcf6b47fd3ff427cb402b655e4553ba34a4a3ca2930a21e566ec7ff",
     "style.css": "b62f5cc927aed0c4f58b31ddc08be0d8b9b4b2868fcf6fd3cf79cbdb4f2510d3"
   },
   "browser_gpu_validated": false,

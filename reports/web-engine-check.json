@@ -8,10 +8,10 @@
   "sourceHashes": {
     "dist/assets/campus.glb": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
     "dist/assets/campus.json": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
-    "dist/app.js": "c2e15d8b2162b3532d316a36e71849eb6762a7f14ca49c75af05ab8df229a268",
+    "dist/app.js": "31dc7c23c98b229d7a9e5dfe2be12851a1ac82893d23238b1cd4ea43cb177342",
     "navigation.js": "ea022dee786bb28ef71bf5754837b4a3c886713fc5b29d223ef414bee55f57fa",
     "scene-runtime.js": "3c7f4de7e4f4b5f22fedd704c0849648c4b1413d7deca853d41ec21fe7fc0f1b",
-    "dist/index.html": "a2fdb434058a7754f9972f3001c7f6cf061b7eaf01797d78673a83e3a827495d",
+    "dist/index.html": "09eb12dc8dcf6b47fd3ff427cb402b655e4553ba34a4a3ca2930a21e566ec7ff",
     "dist/style.css": "b62f5cc927aed0c4f58b31ddc08be0d8b9b4b2868fcf6fd3cf79cbdb4f2510d3",
     "photo-trees.js": "566ca77dd76fe6a8910f14fd0505fd1861ec5bbdeac28a617bad3eb2bacf43cd",
     "dist/assets/trees.json": "f799c98b92a4fe37d2b5037edfa66fc08746e71a1ecdd40df1df11701da395ca",
