@@ -2,6 +2,8 @@
 from pathlib import Path
 import hashlib,json,shutil,pycolmap
 ROOT=Path(__file__).resolve().parents[1];H=ROOT/'.cache/highres';cfg=json.loads((ROOT/'configs/exterior-batch.json').read_text());inputs=json.loads((ROOT/'reports/highres-inputs.json').read_text())['views'];source_batch=json.loads((ROOT/'reports/exterior-source-batch.json').read_text());names=[r['view'] for r in source_batch['results'] if r['status']=='READY'];assert len(names)>=3
+if not cfg.get('run_sparse',True):
+    (ROOT/'reports/colmap-exterior-batch.json').write_text(json.dumps({'status':'DEFERRED_FOR_USER_REQUESTED_WEB_DELIVERY','ready_source_views':len(names),'reason':'User requested whole campus assembly and web delivery now; no further sparse experiment on delivery critical path','complete_campus_mesh':False},indent=2)+'\n');print('BATCH_SPARSE_DEFERRED_FOR_WEB_DELIVERY',flush=True);raise SystemExit(0)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 identity={'tool':pycolmap.__version__,'driver':sha(Path(__file__)),'options':cfg['sparse_options'],'inputs':{n:sha(H/(n+'.jpg')) for n in names}}
 for n in names:assert identity['inputs'][n]==inputs[n]['output_sha256']

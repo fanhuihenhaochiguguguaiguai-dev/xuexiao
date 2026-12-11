@@ -1,0 +1,41 @@
+{
+  "building_count": 20,
+  "building_ids": [
+    574483813,
+    574483814,
+    574483815,
+    574483816,
+    574483817,
+    574483818,
+    574483819,
+    574483820,
+    574483821,
+    574483822,
+    574483823,
+    574483824,
+    574483825,
+    574483826,
+    574483827,
+    574483828,
+    574483829,
+    574483830,
+    574483831,
+    1029883032
+  ],
+  "roads": 5,
+  "water_areas": 6,
+  "courts": 2,
+  "trees": 273,
+  "mesh_triangles": 78422,
+  "old_campus_imported": false,
+  "new_library_asset_reused": true,
+  "quality": {
+    "layout": "Original OSM map reference",
+    "heights": "ESTIMATED; floor spacing nominal 3.9m",
+    "facades": "Library native photo front; other facades reused reference-inspired templates",
+    "pathsAndTrees": "ESTIMATED",
+    "surveyed1to1": false,
+    "completeInteriors": false
+  },
+  "glb_sha256": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab"
+}

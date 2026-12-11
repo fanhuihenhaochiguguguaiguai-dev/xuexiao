@@ -1,0 +1,3 @@
+export function inside(x,z,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>-z)!==(b[1]>-z)&&x<(b[0]-a[0])*(-z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+export function canWalk(x,z,data){return inside(x,z,data.boundary)&&!data.buildings.some(b=>inside(x,z,b.footprint))&&!data.waters.some(w=>inside(x,z,w.points));}
+export function moveWalk(position,x,y,yaw,dt,data){const a=yaw*Math.PI/180,s=Math.sin(a),c=Math.cos(a),scale=12*Math.min(dt,.08),dx=(c*x-s*y)*scale,dz=(-s*x-c*y)*scale;const n={...position};if(canWalk(n.x+dx,n.z,data))n.x+=dx;if(canWalk(n.x,n.z+dz,data))n.z+=dz;return n;}

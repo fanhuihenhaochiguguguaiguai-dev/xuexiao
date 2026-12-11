@@ -1,0 +1,8 @@
+{
+  "status": "CANCELLED_FOR_USER_REQUESTED_WEB_DELIVERY",
+  "stopped_processes": [
+    2111
+  ],
+  "reason": "User prioritised whole-school modelling and new webpage; cached photos and extracted features retained",
+  "complete_campus_mesh": false
+}

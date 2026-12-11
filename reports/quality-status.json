@@ -1,21 +1,22 @@
 {
-  "overall": "PILOT_ONLY_NOT_APPROVED_FOR_FULL_CAMPUS_EXPANSION",
-  "scope": "Independent newly generated library front, partial roof and 80 recessed windows; not complete building",
+  "overall": "WHOLE_CAMPUS_REFERENCE_EXTERIOR_WITH_ESTIMATES_NOT_FINAL_PHOTOREAL_ACCEPTANCE",
+  "scope": "All 20 mapped campus buildings and exterior grounds; partial photographic library plus reusable estimated facades",
   "old_model_or_game_used": false,
-  "source_faces_recovered": 24,
+  "source_faces_recovered": 42,
   "gates": {
     "file_integrity_and_actual_reimport": "PASSED",
     "matching_original_front_appearance": "LOCAL_SAME_CAMERA_SAMPLE_ONLY_NOT_INDEPENDENT_VALIDATION",
-    "complete_external_geometry": "NOT_PASSED",
+    "complete_external_geometry": "MAP_COVERAGE_COMPLETE_REAL_DETAIL_INCOMPLETE",
     "measured_1_to_1": "NOT_PASSED",
     "independent_multiview_reconstruction": "NOT_PASSED",
-    "mobile_runtime": "NOT_TESTED"
+    "mobile_runtime": "NOT_TESTED",
+    "browser_runtime": "NOT_VERIFIED"
   },
   "current_format_validation": "reports/export-validation.json",
   "triangles": 5543,
   "colmap_sparse_created": false,
-  "batch_expansion": "USER_AUTHORIZED_DIRECT_BATCH_SOURCE_PREPARATION_AND_RECONSTRUCTION; COMPLETE_MESH_NOT_IMPLIED",
-  "next_high_value_task": "Use documented nearby independent ground stations and publicly available dimensional anchors to constrain the first building; do not repeat unchanged failed four-view reconstruction",
+  "batch_expansion": "DIRECT_WHOLE_BATCH_EXECUTED",
+  "next_high_value_task": "Improve uncertain geometry and independently align facades while preserving delivered whole-school webpage",
   "retained_limitations": [
     "photo foreground is still present in parts of texture",
     "captured light is static",

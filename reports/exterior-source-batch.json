@@ -1,0 +1,165 @@
+{
+  "mode": "DIRECT_BATCH",
+  "requested": 39,
+  "ready": 39,
+  "results": [
+    {
+      "view": "scene_a449101eb4c7b224",
+      "status": "READY"
+    },
+    {
+      "view": "scene_2aefcd89c89ae196",
+      "status": "READY"
+    },
+    {
+      "view": "scene_6f3716af6ea11621",
+      "status": "READY"
+    },
+    {
+      "view": "scene_cfa8557492f97467",
+      "status": "READY"
+    },
+    {
+      "view": "scene_6a250e445730578a",
+      "status": "READY"
+    },
+    {
+      "view": "scene_6d97932898a28489",
+      "status": "READY"
+    },
+    {
+      "view": "scene_14639954a942a1c0",
+      "status": "READY"
+    },
+    {
+      "view": "library-ground",
+      "status": "READY"
+    },
+    {
+      "view": "scene_b23e3d2ca51be88c",
+      "status": "READY"
+    },
+    {
+      "view": "scene_87cc780c51a72754",
+      "status": "READY"
+    },
+    {
+      "view": "scene_bbfe911158d01021",
+      "status": "READY"
+    },
+    {
+      "view": "scene_82fe897aff65a686",
+      "status": "READY"
+    },
+    {
+      "view": "scene_640a2ecc3a93f967",
+      "status": "READY"
+    },
+    {
+      "view": "scene_4ced676a1d8f3afd",
+      "status": "READY"
+    },
+    {
+      "view": "scene_af10c52a75313397",
+      "status": "READY"
+    },
+    {
+      "view": "scene_34656fcf113110f3",
+      "status": "READY"
+    },
+    {
+      "view": "scene_28ea3e6c013eab33",
+      "status": "READY"
+    },
+    {
+      "view": "scene_3540f3f08689a340",
+      "status": "READY"
+    },
+    {
+      "view": "scene_c5206e274222f4aa",
+      "status": "READY"
+    },
+    {
+      "view": "scene_5bebc6fd823a058b",
+      "status": "READY"
+    },
+    {
+      "view": "scene_268bfa81cf17c0aa",
+      "status": "READY"
+    },
+    {
+      "view": "scene_7de3eee09535b3bd",
+      "status": "READY"
+    },
+    {
+      "view": "scene_beb5603a649ec2d3",
+      "status": "READY"
+    },
+    {
+      "view": "bridge-library",
+      "status": "READY"
+    },
+    {
+      "view": "scene_c3618ba55d159f7c",
+      "status": "READY"
+    },
+    {
+      "view": "scene_72196154d257a88b",
+      "status": "READY"
+    },
+    {
+      "view": "scene_b1d3e69d6c7c62ab",
+      "status": "READY"
+    },
+    {
+      "view": "scene_6c4f91358a051915",
+      "status": "READY"
+    },
+    {
+      "view": "scene_07c8e74cb2494ce1",
+      "status": "READY"
+    },
+    {
+      "view": "scene_c75c513f25818b6b",
+      "status": "READY"
+    },
+    {
+      "view": "scene_826098de4f24259d",
+      "status": "READY"
+    },
+    {
+      "view": "scene_d82e1ed36e8be7bd",
+      "status": "READY"
+    },
+    {
+      "view": "scene_bbddbfd202e8965b",
+      "status": "READY"
+    },
+    {
+      "view": "scene_936937a0effef637",
+      "status": "READY"
+    },
+    {
+      "view": "scene_9d33bfd498327cf2",
+      "status": "READY"
+    },
+    {
+      "view": "scene_9f4d093c2a78c406",
+      "status": "READY"
+    },
+    {
+      "view": "scene_153c98536fe07bea",
+      "status": "READY"
+    },
+    {
+      "view": "library-aerial",
+      "status": "READY"
+    },
+    {
+      "view": "scene_7c605a34773a3496",
+      "status": "READY"
+    }
+  ],
+  "originals_redistributed": false,
+  "model_building_completion": "NOT_IMPLIED"
+}

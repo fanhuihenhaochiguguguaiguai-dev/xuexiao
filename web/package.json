@@ -1,0 +1,7 @@
+{
+  "name": "henan-campus-exterior-rebuild",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "esbuild app.js --bundle --format=esm --target=es2022 --minify --outfile=dist/app.js"},
+  "dependencies": {"playcanvas": "2.23.3", "esbuild": "0.25.11"}
+}

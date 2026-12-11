@@ -438,5 +438,7 @@
     "threads": 4,
     "device": "CPU"
   },
-  "full_campus_model_status": "NOT_COMPLETE_SOURCE_PREPARATION_ONLY"
+  "full_campus_model_status": "NOT_COMPLETE_SOURCE_PREPARATION_ONLY",
+  "run_sparse": false,
+  "priority": "DIRECT_COMPLETE_SITE_SCENE_AND_WEB_DELIVERY"
 }

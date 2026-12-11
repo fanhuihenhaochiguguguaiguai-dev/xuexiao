@@ -38,7 +38,7 @@ def render(name):
  receipts_path=CACHE/'tiles.json';receipts=json.loads(receipts_path.read_text()) if receipts_path.exists() else {};stop=threading.Event()
  def get(code):
   if stop.is_set():raise RuntimeError('Stopped after source access failure')
-  face='fblrud'[code//10000];row=(code%10000)//100;col=code%100;url=template.replace('%s',face).replace('%v',str(row+1)).replace('%h',str(col+1));path=CACHE/spec['scene']/f'{face}-{size}-{row+1}-{col+1}.jpg';path.parent.mkdir(parents=True,exist_ok=True);key=hashlib.sha256(url.encode()).hexdigest();prior=receipts.get(key);cached=bool(path.exists() and prior and digest(path)==prior['sha256'])
+  face='fblrud'[code//10000];row=(code%10000)//100;col=code%100;url=template.replace('%s',face).replace('%0v',f'{row+1:02d}').replace('%0h',f'{col+1:02d}').replace('%v',str(row+1)).replace('%h',str(col+1));path=CACHE/spec['scene']/f'{face}-{size}-{row+1}-{col+1}.jpg';path.parent.mkdir(parents=True,exist_ok=True);key=hashlib.sha256(url.encode()).hexdigest();prior=receipts.get(key);cached=bool(path.exists() and prior and digest(path)==prior['sha256'])
   if not cached:
    try:
     with urllib.request.urlopen(url,timeout=35) as response:data=response.read()

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#152731"><title>河南经贸校园 · 全校外观重建</title><meta name="description" content="独立重建的河南经贸职业学院校园外观浏览场景。按原始地图组装全校建筑、道路、水域和运动区域；未核实尺寸及外观保留估算标记。"><link rel="stylesheet" href="style.css"></head>
+<body><canvas id="scene" aria-label="可拖动和缩放的三维校园"></canvas>
+<header><div class="brand"><span class="emblem">经贸</span><div><h1>河南经贸校园</h1><p>全校外观重建 <span>独立新版</span></p></div></div><div class="top-actions"><button id="quality">均衡画质</button><button id="fullscreen" aria-label="全屏横屏浏览">全屏</button></div></header>
+<div id="loading"><span class="spinner"></span><strong>正在载入校园场景</strong><p>首次打开需要下载三维资源</p></div>
+<aside id="places"><button data-place="overview" class="active">全校总览</button><button data-place="library">图书馆</button><button data-place="teaching">教学区</button><button data-place="dorm">生活区</button><button data-place="stadium">运动场</button></aside>
+<div class="bottom"><div class="mode-controls"><button id="walk">进入漫游</button><button id="home">返回总览</button></div><p id="hint">拖动旋转 · 双指缩放 · 点击建筑查看</p></div>
+<div id="joystick" hidden><div id="stick"></div></div>
+<aside id="building" hidden><button id="close-building" aria-label="关闭建筑信息">×</button><p class="eyebrow">校园地点</p><h2 id="building-name"></h2><p id="building-detail"></p><p class="note">位置参考公开地图；楼层、侧后立面及细节仍含估算，尚非测绘级 1∶1。</p><button id="approach">近处查看</button></aside>
+<footer><button id="about">外观说明</button><span>© OpenStreetMap contributors</span><button id="device">设备报告</button></footer>
+<dialog id="about-dialog"><button class="dialog-close" aria-label="关闭">×</button><h2>全校外观浏览版</h2><p>本版从空场景独立制作，覆盖学校边界内可定位的建筑与校园外景。图书馆正面使用实拍衍生材质，其余楼栋参考照片采用同类立面复用。</p><p>场景使用米制坐标和每层 3.9 米规则。楼层数、背面、绿化和部分通路仍为估算，室内及人物玩法尚未制作。</p><p><a href="https://www.ivrpano.com/p/2b89e1f8b87d40ad" target="_blank" rel="noopener">打开学校参考全景</a></p><p><a href="https://github.com/fanhuihenhaochiguguguaiguai-dev/xuexiao/tree/rebuild/exterior-20261211" target="_blank" rel="noopener">模型、来源与当前验收记录</a></p></dialog>
+<div id="toast" role="status"></div><script type="module" src="app.js"></script></body></html>

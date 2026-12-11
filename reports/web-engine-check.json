@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Actual PlayCanvas GLB parser, CPU image decoder, entity creation, null-device render traversal and navigation logic; no browser/GPU/Android performance acceptance",
+  "buildingEntities": 20,
+  "imagesDecoded": 2,
+  "renderComponents": 42,
+  "sourceAssetBytes": 6628184,
+  "webgpuPreferred": true,
+  "hardwarePerformance": "NOT_VERIFIED",
+  "browserInteraction": "NOT_VERIFIED_NO_BROWSER_CONTROL_IN_THIS_SESSION"
+}
