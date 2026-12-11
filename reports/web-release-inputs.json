@@ -1,0 +1,12 @@
+{
+  "runtime_sha256": {
+    "app.js": "cef5e3931715338ee0e385e3f7d5d0540ba546e8d3c57fd14e4cfcc24d06b8d0",
+    "assets/PlayCanvas-LICENSE.txt": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+    "assets/campus.glb": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
+    "assets/campus.json": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
+    "index.html": "35c8672f1d9853c34e3b26022e45804f87cc9ee0f813c69f1a71fec0591201b8",
+    "style.css": "949c311776f7ec6adc6a3ea5492df8cc09019996328ff2dc662312fc2f0cf600"
+  },
+  "browser_gpu_validated": false,
+  "engine_resource_check": "reports/web-engine-check.json"
+}

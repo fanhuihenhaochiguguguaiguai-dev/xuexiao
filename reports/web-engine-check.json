@@ -4,7 +4,13 @@
   "buildingEntities": 20,
   "imagesDecoded": 2,
   "renderComponents": 42,
-  "sourceAssetBytes": 6628184,
+  "sourceAssetBytes": 6628052,
+  "sourceHashes": {
+    "dist/assets/campus.glb": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
+    "dist/assets/campus.json": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
+    "dist/app.js": "cef5e3931715338ee0e385e3f7d5d0540ba546e8d3c57fd14e4cfcc24d06b8d0",
+    "navigation.js": "ea022dee786bb28ef71bf5754837b4a3c886713fc5b29d223ef414bee55f57fa"
+  },
   "webgpuPreferred": true,
   "hardwarePerformance": "NOT_VERIFIED",
   "browserInteraction": "NOT_VERIFIED_NO_BROWSER_CONTROL_IN_THIS_SESSION"
