@@ -1,31 +1,66 @@
 {
   "url": "https://henan-jingmao-exterior-rebuild.earthyaspen11.chatgpt.site",
-  "native_publication": "SUCCEEDED",
+  "build": "scene-landscape-3",
+  "site_version": 3,
+  "checked_at_utc": "2026-12-11T04:13:58.179394+00:00",
+  "native_publication": "succeeded",
   "browser_gpu_validation": false,
   "china_network_validation": false,
   "files": [
     {
-      "path": "index.html",
-      "status": 200,
-      "sha256": "35c8672f1d9853c34e3b26022e45804f87cc9ee0f813c69f1a71fec0591201b8",
-      "matches_current_source": true
-    },
-    {
       "path": "app.js",
       "status": 200,
-      "sha256": "cef5e3931715338ee0e385e3f7d5d0540ba546e8d3c57fd14e4cfcc24d06b8d0",
+      "sha256": "31dc7c23c98b229d7a9e5dfe2be12851a1ac82893d23238b1cd4ea43cb177342",
+      "bytes": 2114496,
       "matches_current_source": true
     },
     {
-      "path": "assets/campus.json",
+      "path": "assets/PlayCanvas-LICENSE.txt",
       "status": 200,
-      "sha256": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
+      "sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+      "bytes": 1064,
+      "matches_current_source": true
+    },
+    {
+      "path": "assets/campus-tree.png",
+      "status": 200,
+      "sha256": "94d0431112aa9d45b7718ddda46e38fe6180e6a4d7a1b6d4f7824882ed8e4b07",
+      "bytes": 213327,
       "matches_current_source": true
     },
     {
       "path": "assets/campus.glb",
       "status": 200,
       "sha256": "d7d4511d6dc0b45bd9eea6ca728a9aebe81efcc6395f7cde5c29c8eab2d7d6ab",
+      "bytes": 6628052,
+      "matches_current_source": true
+    },
+    {
+      "path": "assets/campus.json",
+      "status": 200,
+      "sha256": "c87eda7bba57e642df89f78686c539d8aa4964f15b0b43bdb4c308c24a227fd1",
+      "bytes": 25429,
+      "matches_current_source": true
+    },
+    {
+      "path": "assets/trees.json",
+      "status": 200,
+      "sha256": "f799c98b92a4fe37d2b5037edfa66fc08746e71a1ecdd40df1df11701da395ca",
+      "bytes": 5795,
+      "matches_current_source": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "09eb12dc8dcf6b47fd3ff427cb402b655e4553ba34a4a3ca2930a21e566ec7ff",
+      "bytes": 3069,
+      "matches_current_source": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "sha256": "b62f5cc927aed0c4f58b31ddc08be0d8b9b4b2868fcf6fd3cf79cbdb4f2510d3",
+      "bytes": 5686,
       "matches_current_source": true
     }
   ],

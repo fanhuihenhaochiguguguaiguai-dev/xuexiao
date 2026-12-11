@@ -6,6 +6,8 @@
 
 本次修复了PlayCanvas雾效只读属性赋值导致的初始化中断，网页与回归检查现在共用场景初始化代码。入口调整为图书馆实拍前立面近景；保留全校总览、横屏全屏和兼容模式。清理52处广场或水域内错误树木位置，其余221处改用校园照片提取的树木贴片并进行GPU实例化；位置及树高仍为估计。树木替换发生在网页加载时，正式Blender底稿未覆盖。
 
+当前发布版本3（`scene-landscape-3`）。发现公开托管入口对带版本查询参数的脚本地址返回403，已改为普通静态路径，兼容模式选择改用URL片段。公开HTML、脚本、样式和全部5项资源共8个文件匿名请求均为200且与构建哈希一致；这项检查没有验证真实GPU画面。
+
 ![图书馆入口相机的实际模型渲染，非网页截图](previews/entry-camera-model.png)
 
 ![整校模型实际Blender渲染](previews/campus-overview.png)
@@ -52,6 +54,7 @@ blender -b --python tools/build_campus.py
 blender -b --python tools/validate_campus.py
 npm run build --prefix web
 node web/check-engine.mjs
+python tools/check_public_web.py
 ```
 
 原生分块照片处理依赖本工程Python环境和已有公开配置缓存；输入清单保留来源。网页检查使用云环境已安装的Sharp解码器和Null设备，其通过结果不代表浏览器/安卓性能通过。
