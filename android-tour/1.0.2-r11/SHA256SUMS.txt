@@ -1,0 +1,2 @@
+f7046aea1af93d6b5c960e68d2c2ca37714a6e588fc9b55eead7bbd3713d6ac9  Longhu-1.0.2-r11-Android.apk
+46bf32863abf1594fdf210d7dd6269fd64eba9f4e993500f303fe9a6852c606f  Longhu-1.0.2-r11-Source.zip

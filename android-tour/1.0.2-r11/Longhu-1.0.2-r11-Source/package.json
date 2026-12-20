@@ -1,0 +1,25 @@
+{
+  "name": "longhu-afterlight",
+  "version": "1.0.2",
+  "description": "龙湖余晖 · 龙子湖校区离线三维游戏",
+  "scripts": {
+    "build": "node tools/bundle.cjs",
+    "test": "eslint src && node tools/playtest.cjs",
+    "check": "CHECK=1 node tools/bundle.cjs && node tools/shots.cjs home play map",
+    "android": "bash tools/apk.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0"
+  },
+  "private": true
+}
