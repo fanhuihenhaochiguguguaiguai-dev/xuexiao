@@ -1,0 +1,2 @@
+70c749e2783280c9ed7690ed5f8f8df405c3f1a871d1a33879d44d1457f5bba7  Longhu-1.0.5-r14-Android.apk
+f5935685e9707a1e18af2fdd7d1a741f8ef0ff91c85fffec680b1094cee3fb70  Longhu-1.0.5-r14-Source.zip
