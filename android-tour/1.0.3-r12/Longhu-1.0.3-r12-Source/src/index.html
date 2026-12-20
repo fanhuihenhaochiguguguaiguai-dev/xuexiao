@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src blob: data:; font-src data: blob:; worker-src blob:">
+<link rel="icon" href="data:,">
+<title>龙湖余晖 · 河南经贸职业学院</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#152729">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="gl" aria-label="三维校园"></canvas>
+<div id="grade"></div>
+<div id="home" hidden>
+ <div class="home-bar">
+  <div class="campus"><span class="crest" data-icon="crest"></span><div>河南经贸职业学院<span>龙 子 湖 校 区</span></div></div>
+  <div class="actions"><button data-action="audio" aria-label="声音" data-icon="sound"></button><button data-action="options" aria-label="设置" data-icon="setting"></button></div>
+ </div>
+ <div class="home-main">
+  <div class="edition"><i></i> 龙 子 湖  ·  校 园 漫 游 <i></i></div>
+  <h1>龙湖余晖</h1>
+  <div class="tagline">漫步湖畔，遇见四季。</div>
+  <div class="playrow"><button class="primary" id="free" data-action="free"><span data-icon="walk"></span>自由漫游</button><button class="free" id="play" data-action="start"><span id="enter">校园探索</span><span data-icon="arrow"></span></button><button class="free" id="realm" data-action="realm"><span data-icon="wave"></span>校园幻境</button><button class="free" id="cloud" data-action="cloud"><span data-icon="pulse"></span>云港破坏场</button></div>
+ </div>
+ <div class="home-foot"><button data-action="guide"><span data-icon="book"></span> 操作指引</button><button id="fresh" data-action="fresh" hidden>重新开始</button><span class="build">1.0.3</span></div>
+</div>
+<div id="playHUD" hidden>
+ <div class="top">
+   <button id="radar" data-action="map" aria-label="校园地图"><canvas id="mini" width="320" height="320"></canvas><i data-icon="expand"></i></button>
+   <div class="where">
+     <strong id="location"></strong><div class="mission"><i></i><span id="count"></span></div>
+     <div id="info"></div>
+   </div>
+ </div>
+ <div id="bearing"><span id="heading"></span><i></i></div>
+ <div class="hud-ops actions">
+   <button aria-label="相机" data-action="photo" data-icon="photo"></button><button aria-label="暂停" data-action="pause" data-icon="pause"></button>
+ </div>
+ <div id="goal" hidden><span id="diamond" data-icon="marker"></span><span id="distance"></span></div>
+ <div id="message" hidden></div>
+ <div id="status">
+  <div id="speed" hidden><b id="speedval">00</b><span>km/h</span><em id="gear">前进</em></div>
+ </div>
+ <i id="reticle" hidden></i><div id="realmBar" hidden>
+  <button id="shape" data-action="shapes"></button><button id="spell" data-action="spell"></button>
+ </div>
+ <div id="joystick"><div></div><i id="knob"></i></div>
+ <div id="buttons">
+   <button hidden id="rain" data-action="rain" aria-label="行云布雨"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 0-8 6 6 0 0 1 11 1 4 4 0 1 1 1 7M13 9l-4 7h5l-4 6M5 17l-1 2m15-2-1 2"/></svg></button>
+   <button hidden id="aim"  data-action="aim" data-icon="aim" aria-label="切换近景"></button>
+   <button hidden id="fire" data-action="shoot" data-icon="pulse" aria-label="连续施放"></button>
+   <button id="jump" data-action="jump" data-icon="jump" aria-label="跳跃"></button>
+   <button id="fly" data-action="fly" data-icon="fly" aria-label="飞行" hidden></button>
+   <button id="up" data-action="up" data-icon="up" aria-label="上升" hidden></button>
+   <button id="down" data-action="down" data-icon="down" aria-label="下降" hidden></button>
+   <button id="dash" data-action="dash" data-icon="sprint" aria-label="持续疾跑"></button>
+   <button id="brake" data-action="brake" data-icon="brake" aria-label="制动" hidden></button>
+   <button id="boost" data-action="boost" data-icon="boost" aria-label="加速" hidden></button>
+ </div>
+ <button id="use" data-action="use" hidden><kbd>E</kbd><span data-icon="palm"></span><span id="useText"></span></button>
+ <div id="desktop"></div>
+</div>
+<div id="photoHUD" hidden><span>自由取景</span><button data-action="hide" data-icon="eye" aria-label="隐藏界面"></button><button data-action="photo" data-icon="close" aria-label="退出取景"></button></div>
+<div id="panel" hidden>
+ <section id="sheet">
+  <div class="sheetTitle"><h2 id="panelTitle"></h2><button aria-label="关闭" data-action="back" data-icon="close"></button></div>
+  <div id="panelContent"></div>
+ </section>
+</div>
+<div id="bigmap" hidden>
+ <div class="mapLeft"><canvas id="chart" width="880" height="1032"></canvas></div>
+ <div id="metric"><span>校园导航</span><button data-action="map" data-icon="close" aria-label="关闭地图"></button></div>
+ <div id="mapLegend"><h2>龙子湖校区</h2><p>点按地图标记目的地</p><ul id="legend"></ul><div id="mapTarget"></div><button data-action="resetmark">取消标记</button><button data-action="map" class="primary">返回校园</button></div>
+</div>
+<div id="boot"><div id="intro"><span class="crest" data-icon="crest"></span><strong>龙湖余晖</strong><div id="loadline"><i></i></div><span id="loading">正在准备校园</span></div></div>
+<div id="rotate"><span data-icon="rotate"></span><b>请将手机横过来</b><button class="primary" data-action="full">横屏游玩</button></div>
+<script>/*ASSETS*/</script>
+<script>/*APP*/</script>
+</body></html>
