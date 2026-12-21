@@ -1,0 +1,91 @@
+name: 龙湖余晖 · 安卓 APK
+on:
+  push:
+    branches: [codex/campus-tour-r14]
+    paths:
+      - '.github/workflows/longhu-android.yml'
+      - 'android-tour/1.0.5-r14/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_DIR: android-tour/1.0.5-r14
+  GAME_DIR: android-tour/1.0.5-r14/Longhu-1.0.5-r14-Source
+  APK: Longhu-1.0.5-r14-Android.apk
+  TAG: longhu-v1.0.5-r14
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: android-tour/1.0.5-r14
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: 准备安卓工具
+        run: |
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt" || ! -s "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: 安装锁定依赖并运行游戏测试
+        working-directory: ${{ env.GAME_DIR }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: 用一次性证书独立构建并验证 APK
+        working-directory: ${{ env.GAME_DIR }}
+        run: |
+          export AFTERLIGHT_KEY="$RUNNER_TEMP/ci.p12"
+          export AFTERLIGHT_PASSWORD="$(openssl rand -hex 26)"
+          echo "::add-mask::$AFTERLIGHT_PASSWORD"
+          trap 'rm -f "$AFTERLIGHT_KEY"' EXIT
+          keytool -genkeypair -keystore "$AFTERLIGHT_KEY" -storetype PKCS12 -storepass:env AFTERLIGHT_PASSWORD -alias ci -keyalg RSA -keysize 2048 -validity 7 -dname "CN=Longhu CI Test"
+          bash tools/release-android.sh || { tail -40 android-release/1.0.5-r14/build.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Longhu-r14-CI-test-only
+          path: ${{ env.GAME_DIR }}/android-release/1.0.5-r14/Longhu-1.0.5-r14-Android.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: 核对原签名版本和重建的游戏内容
+        run: |
+          cd "$RELEASE_DIR"
+          sha256sum -c SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$APK"
+          unzip -p "$APK" assets/campus.dat | gzip -dc | cmp - Longhu-1.0.5-r14-Source/dist/index.html
+          (cd Longhu-1.0.5-r14-Source && sha256sum -c --quiet SHA256SUMS)
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/codex/campus-tour-r14'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+          sparse-checkout: android-tour/1.0.5-r14
+      - name: 只向公开发行页补充已签名的原版附件
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RELEASE_DIR"
+          sha256sum -c SHA256SUMS.txt
+          echo "70c749e2783280c9ed7690ed5f8f8df405c3f1a871d1a33879d44d1457f5bba7  $APK" | sha256sum -c -
+          files="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          for file in "$APK" Longhu-1.0.5-r14-Source.zip SHA256SUMS.txt; do
+            if ! grep -Fxq "$file" <<<"$files"; then
+              gh release upload "$TAG" "$file"
+            fi
+          done
